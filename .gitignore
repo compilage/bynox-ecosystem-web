@@ -1,0 +1,17 @@
+*local.md
+*local.*
+
+# Dependencies and generated output
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment and deployment state
+.env*
+!.env.example
+.vercel/
