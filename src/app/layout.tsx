@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import "@fontsource-variable/geist/wght.css";
 import "@fontsource-variable/merriweather/wght.css";
 import "./globals.css";
@@ -34,8 +35,11 @@ export default function RootLayout({
         {children}
         <footer className="site-footer">
           <div className="site-shell footer-content">
-            <span>Bynox Ecosystem</span>
-            <span>Product information and resources</span>
+            <span className="footer-brand">Bynox Ecosystem</span>
+            <nav className="footer-nav" aria-label="Footer navigation">
+              <Link href="/">Home</Link>
+              <Link href="/#site-purpose-title">About this site</Link>
+            </nav>
           </div>
         </footer>
       </body>

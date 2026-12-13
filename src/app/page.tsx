@@ -8,6 +8,9 @@ export default function HomePage() {
           Find product information, documentation, downloads, and support for
           Bynox products.
         </p>
+        <a className="button" href="#site-purpose-title">
+          Explore this site
+        </a>
       </section>
 
       <section className="intro-section" aria-labelledby="site-purpose-title">

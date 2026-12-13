@@ -31,4 +31,36 @@ describe("SiteHeader theme preference", () => {
     expect(document.documentElement).not.toHaveAttribute("data-theme");
     expect(window.localStorage.getItem("bynox-theme")).toBe("system");
   });
+
+  it("opens the mobile navigation and closes on Escape with focus restored", () => {
+    render(<SiteHeader />);
+
+    const menuButton = screen.getByRole("button", { name: "Open navigation menu" });
+    fireEvent.click(menuButton);
+
+    expect(menuButton).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("navigation", { name: "Primary navigation" })).toHaveAttribute(
+      "data-open",
+      "true",
+    );
+
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    expect(screen.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+    expect(document.activeElement).toBe(menuButton);
+  });
+
+  it("closes the mobile navigation after choosing a destination", () => {
+    render(<SiteHeader />);
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
+    fireEvent.click(screen.getByRole("link", { name: "About this site" }));
+
+    expect(screen.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
 });
