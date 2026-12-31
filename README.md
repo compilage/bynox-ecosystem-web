@@ -1,16 +1,21 @@
-# React + Vite
+# Bynox website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The public website for Bynox Password Manager and the upcoming Bynox Authenticator. Built with React, Vite
+and [Motion](https://motion.dev).
 
-Currently, two official plugins are available:
+```
+npm install
+npm run dev      # local server
+npm run lint
+npm run build    # output in dist/
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Where things are
 
-## React Compiler
+- `src/components/`: one file per page section
+- `src/styles/tokens.css`: colours, type and spacing for both themes
+- `src/lib/links.js`: navigation, store and contact links
+- `src/lib/seal.js`: AES-256-GCM helper for the two on-page demos, which only encrypt fixed sample text
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Animations show something the app does, such as locking or a failed integrity check. They respect the
+visitor's reduced motion setting.

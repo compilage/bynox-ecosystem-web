@@ -1,0 +1,110 @@
+/* Bynox colours, type and spacing. Values come from the Bynox web design system. */
+:root {
+  color-scheme: light;
+
+  --accent: #167c80;
+  --on-accent: #ffffff;
+  --accent-highlight: #dceff0;
+
+  /* The deep teal surface keeps the same text colours in both themes. */
+  --hero: #0d3a4a;
+  --hero-raised: #14495b;
+  --hero-inset: #0a2e3b;
+  --hero-stroke: rgb(255 255 255 / 14%);
+  --on-hero: #ffffff;
+  --on-hero-muted: #bdd5da;
+  --hero-accent: #54c8b5;
+  --on-hero-accent: #111820;
+  --hero-mint: #a4f2e6;
+  --hero-danger: #fca5a5;
+
+  --bg-primary: #f4f8f9;
+  --bg-secondary: #ffffff;
+  --bg-inset: #eaf2f4;
+  --bg-overlay: #ffffff;
+  --bg-hover: rgb(12 28 34 / 4%);
+
+  --text-primary: #0c1c22;
+  --text-secondary: #52636a;
+  --text-warning: #92600a;
+  --text-danger: #991b1b;
+
+  --stroke-primary: rgb(12 28 34 / 10%);
+  --stroke-strong: rgb(12 28 34 / 24%);
+  --focus-ring: #167c80;
+  --glass-bar: rgb(244 248 249 / 95%);
+
+  --font-body: 'Geist Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Merriweather Variable', Georgia, 'Times New Roman', serif;
+  --font-code: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  --shell: 75rem;
+  --gutter: 1rem;
+  --header-height: 4rem;
+  --section-gap: clamp(5rem, 10vw, 8.5rem);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --accent: #54c8b5;
+    --on-accent: #111820;
+    --accent-highlight: rgb(84 200 181 / 14%);
+    --hero: #0f2a3c;
+    --hero-raised: #17384d;
+    --hero-inset: #0b2030;
+    --bg-primary: #111820;
+    --bg-secondary: #1d2933;
+    --bg-inset: #263d45;
+    --bg-overlay: #24333d;
+    --bg-hover: rgb(255 255 255 / 5%);
+    --text-primary: #ebf5f7;
+    --text-secondary: #b2bec3;
+    --text-warning: #fcd270;
+    --text-danger: #fca5a5;
+    --stroke-primary: rgb(255 255 255 / 12%);
+    --stroke-strong: rgb(255 255 255 / 28%);
+    --focus-ring: #54c8b5;
+    --glass-bar: rgb(17 24 32 / 94%);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --accent: #54c8b5;
+  --on-accent: #111820;
+  --accent-highlight: rgb(84 200 181 / 14%);
+  --hero: #0f2a3c;
+  --hero-raised: #17384d;
+  --hero-inset: #0b2030;
+  --bg-primary: #111820;
+  --bg-secondary: #1d2933;
+  --bg-inset: #263d45;
+  --bg-overlay: #24333d;
+  --bg-hover: rgb(255 255 255 / 5%);
+  --text-primary: #ebf5f7;
+  --text-secondary: #b2bec3;
+  --text-warning: #fcd270;
+  --text-danger: #fca5a5;
+  --stroke-primary: rgb(255 255 255 / 12%);
+  --stroke-strong: rgb(255 255 255 / 28%);
+  --focus-ring: #54c8b5;
+  --glass-bar: rgb(17 24 32 / 94%);
+}

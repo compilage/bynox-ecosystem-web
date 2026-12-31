@@ -4,10 +4,26 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>bynox-ecosystem-web</title>
+    <title>Bynox: an offline password manager for Android</title>
+    <meta
+      name="description"
+      content="Bynox Password Manager keeps passwords and payment cards encrypted on your Android phone. No account and no cloud sync."
+    />
+    <meta name="theme-color" content="#0d3a4a" />
+    <script>
+      // Apply a saved theme before first paint. Without one, CSS follows the system.
+      try {
+        const theme = localStorage.getItem('theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      Bynox Password Manager is an offline password manager for Android. This page needs JavaScript to show
+      the full site.
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
