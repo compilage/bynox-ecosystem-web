@@ -1,128 +1,102 @@
-import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { NAV, PLAY_URL } from '../lib/links.js'
-import { BrandMark, MenuIcon, MoonIcon, SunIcon } from './Icons.jsx'
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink } from 'react-router';
+import logo from '../assets/app-icon.webp';
+import { PLAY_URL } from '../lib/links.js';
+import { toggleTheme } from '../motion/theme.js';
+import { ROUTES } from '../routes.js';
+import { Icon } from './Icon.jsx';
 
-const currentTheme = () =>
-  document.documentElement.dataset.theme ??
-  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+const LINKS = ROUTES.filter(({ nav }) => nav);
 
-function ThemeToggle() {
-  const [theme, setTheme] = useState(currentTheme)
-
-  // Follow the system until the visitor chooses a theme.
-  useEffect(() => {
-    const query = matchMedia('(prefers-color-scheme: dark)')
-    const update = () => setTheme(currentTheme())
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-
-  const next = theme === 'dark' ? 'light' : 'dark'
-
-  function toggle() {
-    document.documentElement.dataset.theme = next
-    try {
-      localStorage.setItem('theme', next)
-    } catch {
-      // Storage can be blocked. The choice still applies to this visit.
-    }
-    setTheme(next)
-  }
-
+export function Brand() {
   return (
-    <button type="button" className="icon-button" onClick={toggle} aria-label={`Use ${next} theme`}>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ opacity: 0, rotate: -40 }}
-          animate={{ opacity: 1, rotate: 0 }}
-          exit={{ opacity: 0, rotate: 40 }}
-          transition={{ duration: 0.12 }}
-        >
-          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-        </motion.span>
-      </AnimatePresence>
-    </button>
-  )
+    <Link className="brand" to="/" aria-label="BYNOX home">
+      <img className="brand-icon" src={logo} alt="" width="34" height="34" />
+      <span>
+        <span className="brand-name">BYNOX</span>
+        <span className="brand-sub">Security Ecosystem</span>
+      </span>
+    </Link>
+  );
 }
 
-export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 8)
-  const menuButton = useRef(null)
-  const { scrollY } = useScroll()
-  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8))
+export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const sheet = useRef(null);
+  const menu = useRef(null);
 
   useEffect(() => {
-    if (!menuOpen) return
-    const onKeyDown = (event) => {
-      if (event.key !== 'Escape') return
-      setMenuOpen(false)
-      menuButton.current?.focus()
-    }
-    // The menu button is hidden on wide screens, so the menu must not stay open there.
-    const wide = matchMedia('(min-width: 64rem)')
-    const onWide = () => wide.matches && setMenuOpen(false)
-    window.addEventListener('keydown', onKeyDown)
-    wide.addEventListener('change', onWide)
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      menu.current?.focus();
+    };
+    const onClick = (e) => {
+      if (!sheet.current?.contains(e.target) && !menu.current?.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('click', onClick);
     return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      wide.removeEventListener('change', onWide)
-    }
-  }, [menuOpen])
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onClick);
+    };
+  }, [open]);
 
   return (
-    <header className="site-header" data-solid={scrolled || menuOpen}>
-      <div className="shell header-row">
-        <a className="brand" href="#top">
-          <BrandMark />
-          Bynox
-        </a>
-        <nav className="header-nav" aria-label="Main">
-          {NAV.map(({ href, label }) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="header-actions">
-          <ThemeToggle />
-          <a className="button button-small header-cta" href={PLAY_URL}>
-            Google Play
+    <>
+      <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
+        <div className="wrap header-inner">
+          <Brand />
+          <nav className="nav-links" aria-label="Main">
+            {LINKS.map(({ path, label }) => (
+              <NavLink key={path} to={path}>
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <button className="theme-btn" type="button" aria-label="Switch between dark and light theme" onClick={(e) => toggleTheme(e.currentTarget)}>
+            <Icon name="moon" className="icon ic-moon" />
+            <Icon name="sun" className="icon ic-sun" />
+          </button>
+          <a className="btn btn-ghost btn-sm header-cta" href={PLAY_URL}>
+            Get it on Google Play
           </a>
           <button
-            ref={menuButton}
+            className="menu-btn"
             type="button"
-            className="icon-button menu-button"
-            aria-label="Menu"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((open) => !open)}
+            ref={menu}
+            aria-expanded={open}
+            aria-controls="nav-sheet"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen(!open)}
           >
-            <MenuIcon open={menuOpen} />
+            <Icon name={open ? 'x' : 'menu'} />
           </button>
         </div>
-      </div>
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            id="mobile-menu"
-            className="mobile-menu"
-            aria-label="Main"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-          >
-            {[...NAV, { href: PLAY_URL, label: 'Get it on Google Play' }].map(({ href, label }) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)}>
-                {label}
-              </a>
-            ))}
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </header>
-  )
+      </header>
+
+      <nav className={open ? 'nav-sheet glass-strong glass open' : 'nav-sheet glass-strong glass'} id="nav-sheet" aria-label="Menu" ref={sheet}>
+        {LINKS.map(({ path, label, icon }, i) => (
+          <NavLink key={path} to={path} style={{ '--i': i }} onClick={() => setOpen(false)}>
+            <Icon name={icon} />
+            {label}
+          </NavLink>
+        ))}
+        <a href={PLAY_URL} style={{ '--i': LINKS.length }}>
+          <Icon name="download" />
+          Get it on Google Play
+        </a>
+        <p className="sheet-note">Offline-first · Privacy by design</p>
+      </nav>
+    </>
+  );
 }

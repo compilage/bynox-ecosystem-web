@@ -1,0 +1,167 @@
+/* ============================================================
+   Motion upgrades. The original motion lives in 05-motion.css.
+   Everything here runs only when the visitor allows motion.
+   ============================================================ */
+
+:root {
+  --spring: linear(0, 0.0271, 0.0939, 0.1831, 0.2824, 0.3833, 0.4801, 0.5693, 0.6491, 0.7188, 0.7783, 0.8282, 0.8694, 0.9027, 0.9294, 0.9503, 0.9664, 0.9785, 0.9875, 0.994, 0.9985, 1.0016, 1.0034, 1.0045, 1.005, 1.005, 1.0048, 1.0044, 1.0039, 1.0034, 1.0029, 1.0024, 1);
+  --spring-pop: linear(0, 0.0704, 0.2366, 0.4419, 0.6451, 0.8205, 0.9552, 1.0466, 1.0984, 1.1185, 1.1157, 1.0988, 1.0751, 1.0503, 1.028, 1.0102, 0.9975, 0.9898, 0.9863, 0.9858, 0.9874, 0.99, 0.993, 0.9958, 0.9981, 0.9999, 1.001, 1.0015, 1.0017, 1.0016, 1.0013, 1.001, 1);
+}
+
+/* Loops outside the screen rest */
+.offscreen,
+.offscreen *,
+.offscreen *::before,
+.offscreen *::after { animation-play-state: paused !important; }
+
+/* The strip and the tilt are driven from React */
+.ticker-track { animation: none; will-change: transform; }
+.stage3d-in { transition: none; }
+
+/* Word sweep: every word has its own progress, --p */
+html.js .ws .w {
+  transition: none;
+  color: color-mix(in srgb, var(--ink) var(--p, 0%), var(--ink-3));
+}
+html.js .ws em .w {
+  --a: color-mix(in srgb, var(--acc) var(--p, 0%), var(--ink-3));
+  --b: color-mix(in srgb, var(--acc-2) var(--p, 0%), var(--ink-3));
+  background: linear-gradient(100deg, var(--a) 12%, var(--b) 50%, var(--a) 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Theme change: a circle opens from the button (motion/theme.ts) */
+html.theme-swap *,
+html.theme-swap *::before,
+html.theme-swap *::after { transition: none !important; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Hero ---------- */
+
+  @keyframes line-up {
+    from { transform: translateY(118%) rotate(5deg); }
+    to   { transform: none; }
+  }
+  .wm-in { transform-origin: 0 100%; }
+  h1.mask:not(.mask-ready) .wm-in { transform: translateY(118%); }
+  .mask-ready .wm-in { animation-duration: 1.15s; animation-timing-function: var(--spring); }
+  [data-enter] { animation-duration: 1.1s; animation-timing-function: var(--spring); }
+
+  /* The instrument assembles: rings turn in, the core lands, labels move out to their orbits */
+  @keyframes rings-in { from { scale: 0.78; rotate: -50deg; opacity: 0; } }
+  @keyframes core-in  { from { scale: 0.4; opacity: 0; } 35% { opacity: 1; } }
+  @keyframes orbit-in { from { scale: 0.45; rotate: -40deg; opacity: 0; } 45% { opacity: 1; } }
+  @keyframes fade-in  { from { opacity: 0; } }
+  .cs-rings { animation: rings-in 1.8s var(--spring) 0.3s backwards; }
+  .cs-core  { animation: core-in 1.1s var(--spring-pop) 0.55s backwards; }
+  .cs-ow    { animation: orbit-in 1.5s var(--spring) 0.85s backwards; }
+  .cs-ow.o2 { animation-delay: 1s; }
+  .cs-ow.o3 { animation-delay: 1.15s; }
+  .cs-sw, .cs-pings { animation: fade-in 1.2s ease 1.3s backwards; }
+
+  /* ---------- Reveals ---------- */
+
+  html.js .reveal {
+    transition:
+      opacity 0.7s ease var(--d, 0ms),
+      transform 1.05s var(--spring) var(--d, 0ms);
+    transform: translateY(34px);
+  }
+  html.js .reveal-r { transform: translateX(40px); }
+  html.js .reveal.in { transform: none; }
+  html.js .reveal.settled { will-change: auto; }
+
+  /* Section headings use the hero's word masks */
+  html.js .reveal-w .wm-in {
+    transform: translateY(118%) rotate(4deg);
+    transition: transform 1s var(--spring) var(--d, 0ms);
+  }
+  html.js .reveal-w.in .wm-in { transform: none; }
+
+  /* Frame corners close in on the panel */
+  .hud::after { transition: inset 0.9s var(--spring) 0.25s, opacity 0.6s ease 0.25s; }
+  html.js .hud.reveal:not(.in)::after { inset: -30px; opacity: 0; }
+  .hud.lift.settled::after { transition: inset 0.45s var(--spring), opacity 0.3s; }
+  .hud.lift.settled:hover::after { inset: -13px; opacity: 0.8; }
+
+  /* Ticks and crosses draw themselves */
+  html.js li.reveal .icon { stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset 0.6s ease calc(var(--d, 0ms) + 260ms); }
+  html.js li.reveal.in .icon { stroke-dashoffset: 0; }
+
+  /* ---------- The tether, cut ---------- */
+
+  @keyframes draw-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes recoil-a  { 25% { transform: translateX(-13px); } 60% { transform: translateX(3px); } }
+  @keyframes recoil-b  { 25% { transform: translateX(13px); }  60% { transform: translateX(-3px); } }
+  @keyframes cut-in    { from { scale: 0; rotate: -120deg; opacity: 0; } }
+  @keyframes cloud-off { from { opacity: 1; border-color: var(--acc2-line); } }
+  html.js .th-link.seq:not(.in) > * { visibility: hidden; }
+  .th-link.seq.in { --t: 0.35s; }
+  .th-link.cut.seq.in { --t: 1.15s; }
+  .th-link.seq.in svg { animation: draw-line 0.7s ease-in-out var(--t) backwards; }
+  .th-link.cut.in .icon { animation: none; }
+  .th-link.seq.in .th-tag { animation: fade-in 0.5s ease calc(var(--t) + 0.7s) backwards; }
+  .th-link.cut.in .sev-line { animation: recoil-a 0.7s ease-out calc(var(--t) + 0.8s); }
+  .th-link.cut.in .sev-line.b { animation-name: recoil-b; }
+  .th-link.cut.in .th-x {
+    animation:
+      cut-in 0.6s var(--spring-pop) calc(var(--t) + 0.72s) backwards,
+      glow-breathe-x 4.5s ease-in-out calc(var(--t) + 1.4s) infinite;
+  }
+  html.js .th-link.cut:not(.in) + .th-node.cloud { opacity: 1; }
+  .th-link.cut.in + .th-node.cloud { animation: cloud-off 0.9s ease 2.05s backwards; }
+
+  /* ---------- Phones ---------- */
+
+  @keyframes phone-in { from { translate: 0 70px; opacity: 0; } }
+  @keyframes row-in   { from { translate: 0 18px; opacity: 0; } }
+  @keyframes chip-in  { from { scale: 0.7; opacity: 0; } }
+  html.js .stage3d:not(.in) :is(.pw-main, .float-chip) { opacity: 0; }
+  .stage3d.in .pw-main { animation: phone-in 1.2s var(--spring) backwards; }
+  .stage3d.in .p-app > * { animation: row-in 0.8s var(--spring) calc(0.3s + var(--n, 0) * 70ms) backwards; }
+  .p-app > :nth-child(2) { --n: 1; }
+  .p-app > :nth-child(3) { --n: 2; }
+  .p-app > :nth-child(4) { --n: 3; }
+  .p-app > :nth-child(5) { --n: 4; }
+  .p-app > :nth-child(6) { --n: 5; }
+  .p-app > :nth-child(7) { --n: 6; }
+  .p-app > :nth-child(n + 8) { --n: 7; }
+  .stage3d.in .fc-a { animation: chip-in 0.7s var(--spring-pop) 0.8s backwards, float-y 6.5s ease-in-out infinite alternate; }
+  .stage3d.in .fc-b { animation: chip-in 0.7s var(--spring-pop) 0.95s backwards, float-y 8s ease-in-out -2.4s infinite alternate; }
+  .stage3d.in .fc-c { animation: chip-in 0.7s var(--spring-pop) 1.1s backwards, float-y 7.2s ease-in-out -4.6s infinite alternate; }
+
+  /* New sample code: digits roll in one by one */
+  @keyframes digit-in { from { transform: translateY(70%); opacity: 0; } }
+  .dg { animation: digit-in 0.45s var(--spring) calc(var(--i) * 40ms) backwards; }
+
+  /* ---------- Generator and controls ---------- */
+
+  .gen-meter .bars span { transition-delay: calc(var(--i, 0) * 60ms); }
+  .regen .icon { transition: rotate 0.6s var(--spring); }
+  .regen:hover .icon { rotate: 60deg; }
+  .regen:active .icon { rotate: 200deg; transition-duration: 0.1s; }
+  @keyframes tick-in { from { scale: 0.3; } }
+  .btn.copied .ic-check { animation: tick-in 0.45s var(--spring-pop); }
+
+  /* The menu fades both ways, and its links follow */
+  @keyframes link-in { from { opacity: 0; translate: 0 -8px; } }
+  .nav-sheet.open a { animation: link-in 0.4s var(--spring) calc(var(--i) * 35ms) backwards; }
+
+  .rail a { transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s, scale 0.5s var(--spring-pop); }
+  .rail a.on { scale: 1.3; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 980px) {
+  /* Stacked layout: each link plays when it is reached */
+  .th-link.cut.seq.in { --t: 0.35s; }
+  .th-link.cut.in + .th-node.cloud { animation-delay: 1.25s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .cs-glow, .cs-pulse, .float-chip { animation: none !important; }
+}

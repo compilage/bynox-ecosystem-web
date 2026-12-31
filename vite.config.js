@@ -8,4 +8,6 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  // scripts/prerender.js reads the list of files to preload each page's script, then deletes it.
+  build: { manifest: true },
 })

@@ -1,0 +1,395 @@
+/* ============================================================
+   BYNOX ALT — Design tokens & foundations
+   Identity: "quiet instrument" — near-black teal glass, phosphor
+   accents, hairline HUD details. Dark is the default experience.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces — deep instrument black-teal */
+  --bg-0: #04090C;
+  --bg-1: #071114;
+  --bg-2: #0C181C;
+
+  /* Ink */
+  --ink: #EAF5F3;
+  --ink-2: #9FB4B6;
+  --ink-3: #6D848A;
+
+  /* Phosphor teal + signal cyan */
+  --acc: #3BE3C4;
+  --acc-2: #74CBE8;
+  --deep: #0B3B44;
+  --on-acc: #04231D;
+  --acc-soft: rgba(59, 227, 196, 0.10);
+  --acc-line: rgba(59, 227, 196, 0.26);
+  --acc-glow: rgba(59, 227, 196, 0.22);
+
+  /* Authenticator hue */
+  --acc2-soft: rgba(116, 203, 232, 0.10);
+  --acc2-line: rgba(116, 203, 232, 0.28);
+  --acc2-glow: rgba(116, 203, 232, 0.22);
+
+  /* Semantic */
+  --c-good: #3BE3C4;
+  --c-warn: #E8C15A;
+  --c-bad: #E2735E;
+  --warn-soft: rgba(232, 193, 90, 0.08);
+  --warn-line: rgba(232, 193, 90, 0.30);
+
+  /* Glass system — layered, saturating, hairline-edged */
+  --glass-bg: rgba(13, 24, 28, 0.52);
+  --glass-bg-strong: rgba(13, 24, 28, 0.78);
+  --glass-soft: rgba(18, 32, 37, 0.34);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --glass-line-strong: rgba(255, 255, 255, 0.16);
+  --glass-hi: rgba(255, 255, 255, 0.07);
+  --glass-spec: rgba(255, 255, 255, 0.09);
+
+  /* Elevation */
+  --shadow-1: 0 10px 34px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 34px 90px rgba(0, 0, 0, 0.60);
+
+  /* Atmosphere */
+  --orb-opacity: 0.50;
+  --noise-opacity: 0.045;
+  --grid-line: rgba(148, 190, 192, 0.055);
+  --dust: rgba(59, 227, 196, 0.5);
+  --line: rgba(167, 182, 188, 0.14);
+
+  /* Instrument rings */
+  --ring: rgba(148, 196, 192, 0.24);
+  --ring-faint: rgba(148, 196, 192, 0.10);
+  --ring-tick: rgba(148, 196, 192, 0.17);
+
+  /* Shape & rhythm */
+  --r1: 12px;
+  --r2: 20px;
+  --r3: 26px;
+  --nav-h: 72px;
+  --wrap: 1200px;
+
+  /* Type */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.44, 1);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-0: #EFF5F6;
+  --bg-1: #FFFFFF;
+  --bg-2: #E4EDEE;
+
+  --ink: #0C1A20;
+  --ink-2: #4E636B;
+  --ink-3: #5B7178;
+
+  --acc: #0B8C7A;
+  --acc-2: #14719A;
+  --on-acc: #FFFFFF;
+  --acc-soft: rgba(11, 140, 122, 0.09);
+  --acc-line: rgba(11, 140, 122, 0.28);
+  --acc-glow: rgba(11, 140, 122, 0.18);
+
+  --acc2-soft: rgba(20, 113, 154, 0.09);
+  --acc2-line: rgba(20, 113, 154, 0.28);
+  --acc2-glow: rgba(20, 113, 154, 0.16);
+
+  --c-good: #0B8C7A;
+  --c-warn: #A97A22;
+  --c-bad: #B84A36;
+  --warn-soft: rgba(169, 122, 34, 0.08);
+  --warn-line: rgba(169, 122, 34, 0.30);
+
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.85);
+  --glass-soft: rgba(255, 255, 255, 0.46);
+  --glass-line: rgba(12, 26, 32, 0.10);
+  --glass-line-strong: rgba(12, 26, 32, 0.18);
+  --glass-hi: rgba(255, 255, 255, 0.85);
+  --glass-spec: rgba(255, 255, 255, 0.6);
+
+  --shadow-1: 0 10px 30px rgba(12, 42, 52, 0.10);
+  --shadow-2: 0 34px 80px rgba(12, 42, 52, 0.16);
+
+  --orb-opacity: 0.30;
+  --noise-opacity: 0.03;
+  --grid-line: rgba(12, 42, 52, 0.06);
+  --dust: rgba(11, 140, 122, 0.30);
+  --line: rgba(12, 26, 32, 0.12);
+
+  --ring: rgba(12, 59, 68, 0.26);
+  --ring-faint: rgba(12, 59, 68, 0.11);
+  --ring-tick: rgba(12, 59, 68, 0.18);
+}
+
+/* ------------------------------------------------------------
+   Reset & base
+   ------------------------------------------------------------ */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html, body { overflow-x: clip; }
+
+body {
+  background: var(--bg-0);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100svh;
+}
+
+body.no-scroll { overflow: hidden; }
+
+img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--acc); }
+
+::selection { background: var(--acc-line); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1:focus-visible { outline: none; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--glass-line-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--glass-line-strong); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--acc);
+  color: var(--on-acc);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease-out);
+}
+.skip-link:focus-visible { transform: translateY(0); }
+
+/* ------------------------------------------------------------
+   Atmosphere — blueprint grid + aurora orbs + film grain
+   ------------------------------------------------------------ */
+
+.atmo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.atmo-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 110% 78% at 50% 0%, black 20%, transparent 76%);
+  mask-image: radial-gradient(ellipse 110% 78% at 50% 0%, black 20%, transparent 76%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: var(--orb-opacity);
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 62vmax; height: 62vmax;
+  top: -24vmax; right: -18vmax;
+  background: radial-gradient(circle at 38% 38%, rgba(59, 227, 196, 0.30), rgba(11, 59, 68, 0.34) 46%, transparent 72%);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 52vmax; height: 52vmax;
+  bottom: -26vmax; left: -20vmax;
+  background: radial-gradient(circle at 62% 40%, rgba(11, 59, 68, 0.80), rgba(11, 59, 68, 0.22) 50%, transparent 74%);
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 40vmax; height: 40vmax;
+  top: 34%; left: 30%;
+  background: radial-gradient(circle at 50% 50%, rgba(116, 203, 232, 0.12), transparent 66%);
+  animation: drift-c 46s ease-in-out infinite alternate;
+}
+
+[data-theme="light"] .orb-1 { background: radial-gradient(circle at 38% 38%, rgba(11, 140, 122, 0.20), rgba(20, 113, 154, 0.10) 48%, transparent 72%); }
+[data-theme="light"] .orb-2 { background: radial-gradient(circle at 62% 40%, rgba(20, 113, 154, 0.16), transparent 74%); }
+[data-theme="light"] .orb-3 { background: radial-gradient(circle at 50% 50%, rgba(11, 140, 122, 0.10), transparent 66%); }
+
+.atmo-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+  mix-blend-mode: soft-light;
+}
+
+/* ------------------------------------------------------------
+   Typography
+   ------------------------------------------------------------ */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.7rem, 1rem + 5.6vw, 4.1rem); font-weight: 600; letter-spacing: -0.036em; }
+h2 { font-size: clamp(2rem, 1.1rem + 3.4vw, 3.2rem); }
+h3 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); }
+h4 { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+
+p { color: var(--ink-2); }
+
+.grad-text {
+  background: linear-gradient(100deg, var(--acc) 12%, var(--acc-2) 50%, var(--acc) 88%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: grad-pan 9s ease-in-out infinite alternate;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.kicker::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--acc));
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.22rem);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.small { font-size: 0.88rem; }
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--ink-3); }
+.center { text-align: center; }
+
+code:not([class]) {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.14rem 0.42rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--ink);
+}
+
+hr.divider { border: 0; border-top: 1px solid var(--line); margin: clamp(2rem, 5vw, 3.5rem) 0; }
+
+/* ------------------------------------------------------------
+   Layout primitives
+   ------------------------------------------------------------ */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 44px);
+}
+
+.section {
+  padding-block: clamp(76px, 10vw, 132px);
+  position: relative;
+  scroll-margin-top: calc(var(--nav-h) + 8px);
+}
+.section-tight { padding-block: clamp(52px, 7vw, 92px); scroll-margin-top: calc(var(--nav-h) + 8px); }
+
+.section-head { max-width: 780px; margin-bottom: clamp(2.2rem, 5vw, 3.6rem); position: relative; }
+.section-head.center { margin-inline: auto; }
+.section-head .kicker { margin-bottom: 1.1rem; }
+.section-head h2 { margin-bottom: 1rem; }
+
+/* Ghost section index — instrument plate numbering */
+.sec-num {
+  position: absolute;
+  top: -1.1em;
+  right: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(4.6rem, 9vw, 8.5rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--glass-line-strong);
+  opacity: 0.55;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   Icons
+   ------------------------------------------------------------ */
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.icon-sm { width: 16px; height: 16px; }
+.icon-lg { width: 26px; height: 26px; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

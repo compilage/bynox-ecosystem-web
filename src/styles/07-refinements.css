@@ -1,0 +1,63 @@
+/* ============================================================
+   Small refinements to the original page
+   ============================================================ */
+
+/* One control for all text and spacing. 95% makes the whole page slightly smaller. */
+html { font-size: 100%; }
+
+/* Section numbers never appeared: the hidden state was stronger than the visible one */
+html.js .sec-num.in { opacity: 0.55; transform: none; }
+
+/* Background glows fade out instead of ending at a hard circle */
+.orb-1 { background: radial-gradient(closest-side, rgba(40, 170, 152, 0.34), rgba(11, 59, 68, 0.30) 48%, transparent); }
+.orb-2 { background: radial-gradient(closest-side, rgba(11, 59, 68, 0.85), rgba(11, 59, 68, 0.34) 50%, transparent); }
+.orb-3 { background: radial-gradient(closest-side, rgba(116, 203, 232, 0.14), transparent); }
+[data-theme="light"] .orb-1 { background: radial-gradient(closest-side, rgba(11, 140, 122, 0.22), rgba(20, 113, 154, 0.10) 52%, transparent); }
+[data-theme="light"] .orb-2 { background: radial-gradient(closest-side, rgba(20, 113, 154, 0.18), transparent); }
+[data-theme="light"] .orb-3 { background: radial-gradient(closest-side, rgba(11, 140, 122, 0.11), transparent); }
+
+/* The "No cloud" label was hidden behind the core. It now rides the outer ring, opposite "Vault" */
+.cs-ow.o3 { inset: 9.2%; }
+.cs-ow.o3 .cs-pos { top: 100%; }
+.cs-orbit.o3,
+.cs-orbit.o3 .cs-chip { animation-duration: 38s; }
+
+/* Labels sit beside the phones instead of covering the screens */
+.fc-a { top: -2%; left: auto; right: calc(100% - 84px); }
+.fc-b { top: 60%; right: auto; left: calc(100% - 76px); }
+.fc-b.ice { top: 74%; }
+.fc-c { bottom: 3%; left: auto; right: calc(100% - 84px); }
+
+/* Cards lift on hover again: the reveal was overriding it */
+html.js .reveal.settled.lift {
+  transition:
+    transform 0.45s var(--spring, ease-out),
+    box-shadow 0.38s var(--ease-out),
+    border-color 0.38s;
+}
+html.js .reveal.settled.lift:hover { transform: translateY(-5px); }
+
+/* The mobile menu can fade out as well as in */
+.nav-sheet { display: block; visibility: hidden; transition: opacity 0.25s ease, transform 0.25s var(--ease-out), visibility 0s 0.25s; }
+.nav-sheet.open { visibility: visible; transition-delay: 0s; }
+
+.nav-links a[aria-current="true"] { background: var(--acc-soft); }
+
+.dg { display: inline-block; white-space: pre; }
+
+/* Sample codes stay on one line */
+.p-code { white-space: nowrap; }
+
+@media (max-width: 660px) {
+  .fc-a { top: -16px; right: auto; left: -30px; }
+  .fc-b { display: none; }
+  .fc-c { bottom: 14px; right: auto; left: -30px; }
+}
+@media (max-width: 560px) {
+  .phone-sm .p-row { gap: 7px; padding-inline: 8px; }
+  .phone-sm .p-code { font-size: 12px; letter-spacing: 0; }
+}
+@media (min-width: 981px) and (max-width: 1140px) {
+  .float-chip .sub { display: none; }
+  .fc-b { left: calc(100% - 104px); }
+}

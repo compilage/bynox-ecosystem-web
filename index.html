@@ -1,29 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bynox: an offline password manager for Android</title>
-    <meta
-      name="description"
-      content="Bynox Password Manager keeps passwords and payment cards encrypted on your Android phone. No account and no cloud sync."
-    />
-    <meta name="theme-color" content="#0d3a4a" />
+    <title>BYNOX: offline-first security apps for Android</title>
+    <meta name="description" content="Offline-first security apps for Android." />
+    <meta name="theme-color" content="#04090C" />
     <script>
-      // Apply a saved theme before first paint. Without one, CSS follows the system.
-      try {
-        const theme = localStorage.getItem('theme')
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
-      } catch {}
+      // Theme and motion before the first paint. src/motion/theme.js and env.js use the same keys.
+      ;(function () {
+        var root = document.documentElement
+        var theme, motion
+        try {
+          theme = localStorage.getItem('theme')
+          motion = localStorage.getItem('motion')
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark')
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        root.dataset.theme = theme
+        if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#EFF5F6'
+        root.classList.add(motion === 'off' ? 'still' : 'js')
+        // "js" hides what scrolling will reveal. If the site's script never arrives, show everything.
+        window.revealTimer = setTimeout(function () {
+          root.classList.remove('js')
+        }, 5000)
+      })()
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      Bynox Password Manager is an offline password manager for Android. This page needs JavaScript to show
-      the full site.
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
