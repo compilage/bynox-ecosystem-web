@@ -8,6 +8,8 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  // Lets a Cloudflare quick tunnel show the local site. Its address is new each time, so the whole domain is allowed.
+  server: { allowedHosts: ['.trycloudflare.com'] },
   // scripts/prerender.js reads the list of files to preload each page's script, then deletes it.
   build: { manifest: true },
 })
