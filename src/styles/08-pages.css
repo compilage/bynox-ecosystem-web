@@ -180,6 +180,16 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   html.js .iris:not(.ready) { visibility: hidden; }
 }
+/* Small phones: all three labels share one ring, a third of a turn apart */
+@media (max-width: 560px) {
+  .cs-ow.cs-ow { inset: 15%; }
+  .cs-ow.o3 .cs-pos { top: 0; }
+  .cs-orbit, .cs-orbit .cs-chip { animation-duration: 38s !important; }
+  .cs-orbit.o2 { animation-direction: normal; }
+  .cs-orbit.o2 .cs-chip { animation-direction: reverse; }
+  .cs-orbit.o2, .cs-orbit.o2 .cs-chip { animation-delay: -12.667s; }
+  .cs-orbit.o3, .cs-orbit.o3 .cs-chip { animation-delay: -25.333s; }
+}
 .hero h1 { font-size: clamp(2.9rem, 1rem + 6.4vw, 5.1rem); line-height: 1.04; }
 
 /* Same look as the approved headings, one level lower or higher in the outline */

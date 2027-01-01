@@ -17,17 +17,19 @@ import { rememberPlaces } from './motion/usePlace.js'
 import { routeFor } from './routes.js'
 
 // Keep in step with src/prerender.jsx.
-const pages = {
-  '/': lazy(() => import('./pages/Home.jsx')),
-  '/password-manager': lazy(() => import('./pages/PasswordManager.jsx')),
-  '/authenticator': lazy(() => import('./pages/Authenticator.jsx')),
-  '/security': lazy(() => import('./pages/Security.jsx')),
-  '/backups': lazy(() => import('./pages/Backups.jsx')),
-  '/pricing': lazy(() => import('./pages/Pricing.jsx')),
-  '/updates': lazy(() => import('./pages/Updates.jsx')),
-  '/support': lazy(() => import('./pages/Support.jsx')),
-  '*': lazy(() => import('./pages/NotFound.jsx')),
+const loaders = {
+  '/': () => import('./pages/Home.jsx'),
+  '/password-manager': () => import('./pages/PasswordManager.jsx'),
+  '/authenticator': () => import('./pages/Authenticator.jsx'),
+  '/security': () => import('./pages/Security.jsx'),
+  '/backups': () => import('./pages/Backups.jsx'),
+  '/pricing': () => import('./pages/Pricing.jsx'),
+  '/updates': () => import('./pages/Updates.jsx'),
+  '/support': () => import('./pages/Support.jsx'),
+  '*': () => import('./pages/NotFound.jsx'),
 }
+
+const pages = Object.fromEntries(Object.entries(loaders).map(([path, load]) => [path, lazy(load)]))
 
 // index.html shows everything if this script never arrives. It did.
 clearTimeout(window.revealTimer)
@@ -35,15 +37,25 @@ followSystemTheme()
 rememberPlaces()
 
 const root = document.getElementById('root')
-const app = (
-  <StrictMode>
-    <BrowserRouter>
-      <App pages={pages} />
-    </BrowserRouter>
-  </StrictMode>
-)
+const { path } = routeFor(location.pathname)
 
-// The build puts finished HTML in each page. Reuse it, unless it is missing (the dev server) or belongs to
-// another page (hosts that answer every address with the home page).
-if (root.dataset.page === routeFor(location.pathname).path) hydrateRoot(root, app)
-else createRoot(root).render(app)
+function start() {
+  const app = (
+    <StrictMode>
+      <BrowserRouter>
+        <App pages={pages} />
+      </BrowserRouter>
+    </StrictMode>
+  )
+  // The build puts finished HTML in each page. Reuse it, unless it is missing (the dev server) or belongs to
+  // another page (hosts that answer every address with the home page).
+  if (root.dataset.page === path) hydrateRoot(root, app)
+  else createRoot(root).render(app)
+}
+
+// The first page is ready before the site starts, so it never gives way to an empty one.
+// If it cannot load, the lazy version above tries again.
+loaders[path]()
+  .then((page) => { pages[path] = page.default })
+  .catch(() => {})
+  .then(start)

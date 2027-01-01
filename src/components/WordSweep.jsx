@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { canMove } from '../motion/env.js';
-import { follow, sleep, wake } from '../motion/frame.js';
+import { follow, sleep, wake, watchScroll } from '../motion/frame.js';
 
 /** Words light up one after another as the visitor scrolls. Parts marked "accent" use the gradient. */
 export function WordSweep({ parts }) {
@@ -27,12 +27,11 @@ export function WordSweep({ parts }) {
       if (goal !== now) wake(step);
     };
     paint(0);
-    measure();
-    window.addEventListener('scroll', measure, { passive: true });
+    const unwatch = watchScroll(measure);
     window.addEventListener('resize', measure);
     return () => {
+      unwatch();
       sleep(step);
-      window.removeEventListener('scroll', measure);
       window.removeEventListener('resize', measure);
     };
   }, []);

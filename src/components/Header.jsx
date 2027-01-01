@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import logo from '../assets/app-icon.webp';
+import { watchScroll } from '../motion/frame.js';
 import { toggleTheme } from '../motion/theme.js';
 import { ROUTES } from '../routes.js';
 import { Icon } from './Icon.jsx';
@@ -36,12 +37,7 @@ export function Header() {
   const sheet = useRef(null);
   const menu = useRef(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useEffect(() => watchScroll((y) => setScrolled(y > 8)), []);
 
   useEffect(() => {
     if (!open) return;

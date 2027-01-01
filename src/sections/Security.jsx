@@ -14,7 +14,7 @@ export function Security() {
           </h2>
           <p className="lead reveal">No “100% secure” claims. Here is what BYNOX stands for, and what it refuses to do.</p>
         </div>
-        <div className="yn glass hud dim reveal">
+        <div className="yn sides glass hud dim reveal">
           <div className="yn-col yes">
             <h3><Icon name="shield-check" className="icon icon-lg" />What we do</h3>
             <ul className="yn-list" data-stagger>

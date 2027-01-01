@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { canMove, hasMouse } from './env.js';
-import { follow, sleep, wake } from './frame.js';
+import { follow, sleep, wake, watchScroll } from './frame.js';
 
 /**
  * Pointer parallax and scroll-away depth for the hero.
@@ -39,8 +39,8 @@ export function useHeroDepth(ref) {
       return x !== goal.x || y !== goal.y || scroll !== goal.scroll;
     };
 
-    const onScroll = () => {
-      goal.scroll = Math.min(window.scrollY / 700, 1);
+    const onScroll = (y) => {
+      goal.scroll = Math.min(y / 700, 1);
       if (goal.scroll !== now.scroll) wake(step);
     };
     const onMove = (e) => {
@@ -55,16 +55,15 @@ export function useHeroDepth(ref) {
     };
 
     const mouse = hasMouse();
-    window.addEventListener('scroll', onScroll, { passive: true });
     wide.addEventListener('change', onLeave);
     if (mouse) {
       hero.addEventListener('pointermove', onMove);
       hero.addEventListener('pointerleave', onLeave);
     }
-    onScroll();
+    const unwatch = watchScroll(onScroll);
     return () => {
+      unwatch();
       sleep(step);
-      window.removeEventListener('scroll', onScroll);
       wide.removeEventListener('change', onLeave);
       hero.removeEventListener('pointermove', onMove);
       hero.removeEventListener('pointerleave', onLeave);

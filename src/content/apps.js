@@ -36,8 +36,8 @@ export const APPS = [
     text: 'Your password is the first step of signing in, and a code is the second. Each app looks after one.',
     steps: [{ title: 'Together' }],
     points: [
-      { title: 'Nothing shared', text: 'Separate vaults, databases and keys.' },
-      { title: 'Built alike', text: 'The same encryption code and design.' },
+      { title: 'Nothing shared', text: 'Separate vaults and keys.' },
+      { title: 'Built alike', text: 'The same encryption code.' },
       { title: 'No sign-up', text: 'No BYNOX account to create.' },
     ],
   },

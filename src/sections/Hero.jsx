@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { Icon } from '../components/Icon.jsx';
 import { Iris } from '../components/Iris.jsx';
 import { Words } from '../components/Words.jsx';
+import { watchScroll } from '../motion/frame.js';
 import { useHeroDepth } from '../motion/useHeroDepth.js';
 
 export function Hero() {
@@ -78,12 +79,7 @@ export function Hero() {
 
 function ScrollCue() {
   const [gone, setGone] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setGone(window.scrollY > 60);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useEffect(() => watchScroll((y) => setGone(y > 60)), []);
   return (
     <div className={gone ? 'scroll-cue gone' : 'scroll-cue'} aria-hidden="true">
       <span>Scroll</span>

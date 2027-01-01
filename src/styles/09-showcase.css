@@ -6,20 +6,33 @@
 
 /* ---------- Stage ---------- */
 
-.ap-track { --teal: var(--acc); --teal-glow: var(--acc-glow); }
-
 .ap-pin {
-  --screen: #56E7CB;
   --k: 0.9;
+  --pair: 0.84;
   display: grid;
-  grid-template: "tabs tabs" auto "copy stage" minmax(0, 1fr) / minmax(0, 0.92fr) minmax(0, 1.08fr);
-  /* It stays on screen for a while, so a plain background instead of a blurred one */
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  grid-template: "tabs tabs" auto "copy stage" minmax(0, 1fr) "foot foot" auto / minmax(0, 0.92fr) minmax(0, 1.08fr);
+  border-color: transparent;
 }
 .ap-pin::before { opacity: 0.3; }
+
+/* The edge, glow and corner marks, once in teal and once in ice. Crossfading two finished layers is much
+   lighter than changing the accent colour, which made the browser restyle everything inside. */
+.ap-frame { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 44px var(--acc-glow); }
+.ap-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, var(--acc-line), rgba(116, 203, 232, 0.20) 42%, var(--glass-line-strong) 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+:is(.ap-frame, .ap-panel, .ap-label).ice { --acc: var(--acc-2); --acc-soft: var(--acc2-soft); --acc-line: var(--acc2-line); --acc-glow: var(--acc2-glow); }
+.ap-frame.ice, .ap-pin[data-app="codes"] > .ap-frame { opacity: 0; }
+.ap-pin[data-app="codes"] > .ap-frame.ice { opacity: 1; }
 .ap-short { display: none; }
-.ap-pin[data-app="codes"] { --acc: var(--acc-2); --acc-soft: var(--acc2-soft); --acc-line: var(--acc2-line); --acc-glow: var(--acc2-glow); --screen: #8FD8E6; }
 
 .ap-tabs { grid-area: tabs; display: flex; gap: 0.4rem; padding: 0.7rem 0.8rem 0; border-bottom: 1px solid var(--glass-line); }
 .ap-tab {
@@ -37,17 +50,17 @@
   font-weight: 600;
   cursor: pointer;
   transition: color 0.3s;
-  --line-on: var(--teal);
+  --line-on: var(--acc);
 }
 .ap-tab:nth-child(2) { --line-on: var(--acc-2); }
 .ap-tab .icon { width: 16px; height: 16px; }
 .ap-tab:hover, .ap-tab[aria-pressed="true"] { color: var(--ink); }
 .ap-tab[aria-pressed="true"] .icon { color: var(--line-on); }
-.ap-tab::before, .ap-tab::after { content: ""; position: absolute; left: 1rem; right: 1rem; bottom: -1px; height: 2px; border-radius: 2px; }
+.ap-tab::before, .ap-line { content: ""; position: absolute; left: 1rem; right: 1rem; bottom: -1px; height: 2px; border-radius: 2px; }
 .ap-tab::before { background: var(--glass-line); opacity: 0; transition: opacity 0.3s; }
 .ap-tab:hover::before { opacity: 1; }
-.ap-tab::after { background: var(--line-on); transform: scaleX(0); transform-origin: left; }
-.ap-tab[aria-pressed="true"]::after { transform: none; }
+.ap-line { background: var(--line-on); transform: scaleX(0); transform-origin: left; will-change: transform; }
+.ap-tab[aria-pressed="true"] .ap-line { transform: none; }
 
 /* ---------- Text ---------- */
 
@@ -69,6 +82,12 @@
 .ap-list li[data-on="true"] .ap-more { grid-template-rows: 1fr; }
 .ap-list li[data-on="true"] .ap-more p { padding-bottom: 0.6rem; }
 .ap-list li:not([data-on="true"]) .ap-more p { visibility: hidden; }
+/* With enough room every feature keeps its description, so nothing below it has to move */
+@media (min-width: 981px) and (min-height: 821px) {
+  .ap-list li .ap-more.ap-more { grid-template-rows: 1fr; }
+  .ap-list li .ap-more.ap-more p { visibility: visible; padding-bottom: 0.6rem; }
+  .ap-list li:not([data-on="true"]) .ap-more p { color: var(--ink-3); }
+}
 .ap-points { display: grid; gap: 0.8rem; }
 .ap-points li { display: flex; gap: 0.7rem; padding: 0; color: var(--ink-2); font-size: 0.92rem; }
 .ap-points li::before, .ap-points li::after { display: none; }
@@ -85,36 +104,46 @@
   place-items: center;
   min-height: 0;
   overflow: clip;
-  border-radius: 0 0 var(--r2) 0;
 }
 /* Two glows, one per app. They crossfade, which is much lighter than animating the accent itself. */
-.ap-stage::before, .ap-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 50% at 50% 45%, var(--teal-glow), transparent 72%); }
+.ap-stage::before, .ap-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 50% at 50% 45%, var(--acc-glow), transparent 72%); }
 .ap-stage::after { background: radial-gradient(58% 50% at 50% 45%, var(--acc2-glow), transparent 72%); opacity: 0; }
 .ap-pin[data-app="codes"] .ap-stage::before { opacity: 0; }
 .ap-pin[data-app="codes"] .ap-stage::after { opacity: 1; }
-.ap-phones { position: relative; width: calc(296px * var(--k)); height: calc(610px * var(--k)); }
+.ap-phones { --tall: 610; position: relative; width: calc(296px * var(--k)); height: calc(var(--tall) * 1px * var(--k)); will-change: transform; }
 .ap-device { position: absolute; inset: 0; transform-style: preserve-3d; }
-.ap-device .phone { width: 296px; transform: scale(var(--k)); transform-origin: 0 0; }
+.ap-device .phone { width: 296px; aspect-ratio: 296 / var(--tall); box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05); transform: scale(var(--k)); transform-origin: 0 0; }
 .ap-front { transform: rotate(1.6deg); }
 .ap-pin[data-step="1"] .ap-front { transform: rotate(-1.2deg); }
 .ap-pin[data-step="2"] .ap-front { transform: rotate(0.8deg) scale(1.02); }
 .ap-pin[data-step="3"] .ap-front { transform: rotate(-1.6deg); }
 .ap-pin[data-step="4"] .ap-front { transform: rotate(1deg) scale(1.02); }
 .ap-back { opacity: 0; visibility: hidden; transform: scale(0.74); }
-.ap-pin[data-step="5"] .ap-front { transform: translateX(47%) scale(0.84) rotate(2.4deg); }
-.ap-pin[data-step="5"] .ap-back { opacity: 1; visibility: visible; transform: translateX(-47%) scale(0.84) rotate(-2.4deg); }
+.ap-pin[data-step="5"] .ap-front { transform: translateX(calc(var(--pair) * 56%)) scale(var(--pair)) rotate(2.4deg); }
+.ap-pin[data-step="5"] .ap-back { opacity: 1; visibility: visible; transform: translateX(calc(var(--pair) * -56%)) scale(var(--pair)) rotate(-2.4deg); }
 .ap-pin .stage3d.in .ap-back .pw-main, .ap-pin .stage3d.in .ap-back .p-app > * { animation: none; }
 
-.ap-label { top: 21%; right: calc(100% - 24px); left: auto; animation: float-y 6.5s ease-in-out infinite alternate; }
+.ap-label { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, var(--glass-hi) 0%, transparent 40%), var(--bg-1); translate: 0 0 40px; top: 21%; right: calc(100% - 24px); left: auto; animation: float-y 6.5s ease-in-out infinite alternate; }
 .ap-label.ap-right { top: 66%; right: auto; left: calc(100% - 24px); animation-duration: 8s; animation-delay: -2.4s; }
 .ap-label[data-on="false"] { opacity: 0; visibility: hidden; scale: 0.86; }
 .ap-label.ap-middle { top: 2%; right: auto; left: 50%; translate: -50% 0 60px; }
 .ap-label.ap-middle.ap-right { top: auto; bottom: 3%; }
-.ap-caption { position: absolute; z-index: 2; right: 1.2rem; bottom: 0.7rem; margin: 0; font-size: 0.6rem; }
+
+/* ---------- Bottom bar: how far the story is, and what the drawing is ---------- */
+
+.ap-foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 46px; padding: 0.35rem 1.2rem; border-top: 1px solid var(--glass-line); }
+.ap-caption { margin: 0 0 0 auto; font-size: 0.6rem; }
+.ap-hint { display: none; align-items: center; gap: 0.6rem; color: var(--ink); font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+.ap-down { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--acc); background: var(--acc-soft); box-shadow: inset 0 0 0 1px var(--acc-line); }
+.ap-down .icon { width: 14px; height: 14px; }
+/* One bar, cut into six pieces: a single layer to move */
+.ap-bars { --piece: 24px; width: calc(var(--piece) * 6 - 4px); height: 3px; margin-left: 0.3rem; background: var(--glass-line-strong); -webkit-mask: linear-gradient(90deg, #000 calc(100% - 4px), transparent 0) 0 0 / var(--piece) 100%; mask: linear-gradient(90deg, #000 calc(100% - 4px), transparent 0) 0 0 / var(--piece) 100%; }
+.ap-bars b { display: block; height: 100%; background: linear-gradient(90deg, var(--acc) 50%, var(--acc-2) 0 83.3%, var(--acc) 0); transform: scaleX(0); transform-origin: left; will-change: transform; }
 
 /* ---------- The phone's screen ---------- */
 
-.sp-app { position: relative; }
+.sp-app { --screen: #56E7CB; position: relative; }
+.sp-ice, .sp-row[data-face="code"] { --screen: #8FD8E6; }
 .sp-titles { position: relative; height: 32px; }
 .sp-titles .p-appbar-t { position: absolute; left: 0; top: 6px; }
 .sp-titles .p-avatar { margin-left: auto; }
@@ -176,45 +205,52 @@
 
 /* ---------- Pinned: the story follows the page ---------- */
 
-@media (prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 560px) {
-  html.js .ap-track { height: calc(var(--sh) + var(--steps) * 46svh); --sh: min(700px, 100svh - var(--nav-h) - 44px); }
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 600px) {
+  html.js .ap-track { height: calc(var(--sh) + var(--steps) * 38svh); --sh: min(700px, 100svh - var(--nav-h) - 44px); }
   html.js .ap-pin { position: sticky; top: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--sh)) / 2); height: var(--sh); }
-  html.js .ap-tab::after { transform: scaleX(var(--p, 0)); }
+  html.js .ap-hint { display: flex; }
 }
 @media (max-height: 820px) { .ap-pin { --k: 0.8; } }
+@media (min-width: 981px) and (max-height: 700px) {
+  html.js .ap-copy { padding-block: 0.8rem; }
+  html.js .ap-panel > p { display: none; }
+}
 @media (max-height: 700px) { .ap-pin { --k: 0.7; } .ap-list { margin-top: 0.9rem; } .ap-actions { margin-top: 1rem; } }
 
-@media (min-width: 981px) and (max-height: 700px) { .ap-stage { place-items: start center; padding-top: 0.8rem; } }
-
 /* Not pinned (reduced motion, motion off, a very low screen): the same stage, changed by its buttons */
-.ap-stage { min-height: calc(610px * var(--k) + 40px); }
-@media (prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 560px) {
+.ap-stage { min-height: calc(610px * var(--k) + 48px); }
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 600px) {
   html.js .ap-stage { min-height: 0; }
 }
 
 /* ---------- Movement between the steps ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .ap-pin { transition: box-shadow 0.7s ease, opacity 0.7s ease, transform 1.05s var(--spring); }
+  html.js .ap-pin { transition: opacity 0.7s ease, transform 1.05s var(--spring); }
+  .ap-frame { transition: opacity 0.7s ease; }
+  html.js .ap-pin:not(.in) > .ap-frame::after { inset: -30px; opacity: 0; }
   .ap-stage::before, .ap-stage::after { transition: opacity 0.7s ease; }
-  .ap-device .phone { transition: box-shadow 0.7s ease; }
 
-  .ap-panel { transition: opacity 0.25s ease, visibility 0s 0.25s; }
-  .ap-panel[data-place="on"] { transition: opacity 0.45s ease 0.18s, visibility 0s; }
-  .ap-panel > * { transition: translate 0.8s var(--spring); }
-  .ap-panel[data-place="on"] > :nth-child(2) { transition-delay: 0.05s; }
-  .ap-panel[data-place="on"] > :nth-child(3) { transition-delay: 0.1s; }
-  .ap-panel[data-place="on"] > :nth-child(4) { transition-delay: 0.15s; }
-  .ap-panel[data-place="on"] > :nth-child(5) { transition-delay: 0.2s; }
-  .ap-panel[data-place="before"] > * { translate: 0 -26px; }
-  .ap-panel[data-place="after"] > * { translate: 0 26px; }
+  /* The hint: a dropping arrow, with two rings around it until the story has started */
+  @keyframes drop { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 2.5px; } }
+  @keyframes ring-out { from { opacity: 0.9; } to { scale: 2; opacity: 0; } }
+  @keyframes hint-in { from { translate: 0 8px; opacity: 0; } }
+  .ap-down .icon { animation: drop 1.5s ease-in-out infinite; }
+  .ap-down::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--acc); opacity: 0; }
+  .ap-hint[data-first="true"] .ap-down::after { animation: ring-out 1.8s ease-out infinite; }
+  .ap-hint-text { animation: hint-in 0.45s var(--spring); }
+
+
+  /* A panel moves as one piece. Separate parts would each need their own layer. */
+  .ap-panel { will-change: transform, opacity; transition: opacity 0.25s ease, transform 0.8s var(--spring), visibility 0s 0.25s; }
+  .ap-panel[data-place="on"] { transition: opacity 0.45s ease 0.15s, transform 0.8s var(--spring) 0.05s, visibility 0s; }
+  .ap-panel[data-place="before"] { transform: translateY(-30px); }
+  .ap-panel[data-place="after"] { transform: translateY(30px); }
   .ap-list button { transition: color 0.3s; }
   .ap-list li::after { transition: transform 0.55s var(--ease-out); }
-  .ap-more { transition: grid-template-rows 0.5s var(--ease-out); }
-  .ap-more p { transition: opacity 0.35s ease, visibility 0.35s; }
-  .ap-list li:not([data-on="true"]) .ap-more p { opacity: 0; }
+  .ap-more p { transition: color 0.3s; }
 
-  .ap-device { transition: transform 1.1s var(--spring), opacity 0.4s ease, visibility 0s 0.4s; }
+  .ap-device { will-change: transform; transition: transform 1.1s var(--spring), opacity 0.4s ease, visibility 0s 0.4s; }
   .ap-pin[data-step="5"] .ap-back { transition-delay: 0s, 0.1s, 0s; }
   .ap-label { transition: opacity 0.3s ease, scale 0.6s var(--spring-pop), visibility 0s 0.3s; }
   .ap-label[data-on="true"] { transition: opacity 0.4s ease 0.35s, scale 0.6s var(--spring-pop) 0.35s, visibility 0s 0.35s; }
@@ -238,8 +274,8 @@
   .sp-field b { clip-path: inset(0 100% 0 0); transition: clip-path 0.2s; }
   .sp-form[data-on="true"] .sp-field b { clip-path: inset(0); transition: clip-path 0.45s steps(6) 0.95s; }
   .sp-form[data-on="true"] .sp-field:nth-of-type(3) b { transition: clip-path 0.55s steps(12) 1.35s; }
-  .sp-button { transition: filter 0.4s; filter: saturate(0.4) brightness(0.6); }
-  .sp-form[data-on="true"] .sp-button { filter: none; transition-delay: 1.9s; }
+  .sp-button { transition: opacity 0.4s; opacity: 0.45; }
+  .sp-form[data-on="true"] .sp-button { opacity: 1; transition-delay: 1.9s; }
 
   /* The phone arrives with the panel. Waiting until a third of it shows would be too long where it is cut off. */
   html.js .ap-pin .stage3d .pw-main { opacity: 1; }
@@ -255,18 +291,15 @@
 /* ---------- Small screens: text above, phone below ---------- */
 
 @media (max-width: 980px) {
-  .ap-pin { --k: 0.84; grid-template: "tabs" auto "copy" auto "stage" minmax(0, 1fr) / minmax(0, 1fr); }
+  .ap-pin { --k: 0.84; grid-template: "tabs" auto "copy" auto "stage" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); }
   .ap-tabs { padding-inline: 0.5rem; justify-content: space-between; }
   .ap-tab { padding-inline: 0.7rem; }
-  .ap-tab::before, .ap-tab::after { left: 0.7rem; right: 0.7rem; }
+  .ap-tab::before, .ap-line { left: 0.7rem; right: 0.7rem; }
   .ap-copy { padding: 1.3rem; }
   .ap-panel { align-self: start; }
-  .ap-stage { place-items: start center; padding-top: 1.2rem; border-radius: 0 0 var(--r2) var(--r2); }
-  .ap-caption { left: 0; right: 0; bottom: 0; padding: 1.6rem 0.5rem 0.6rem; background: linear-gradient(transparent, var(--bg-0) 75%); border-radius: 0 0 var(--r2) var(--r2); letter-spacing: 0.1em; }
-  [data-theme="light"] .ap-caption { background: linear-gradient(transparent, var(--bg-1) 75%); }
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (max-width: 980px) {
-  html.js .ap-track { --sh: min(940px, 100svh - var(--nav-h) - 16px); height: calc(var(--sh) + var(--steps) * 40svh); }
+  html.js .ap-track { --sh: min(940px, 100svh - var(--nav-h) - 16px); height: calc(var(--sh) + var(--steps) * 38svh); }
   /* Scrolling shows one feature at a time, so the phone keeps its space */
   html.js .ap-panel .ap-list:not(.ap-points) { display: grid; }
   html.js .ap-list:not(.ap-points) li { grid-area: 1 / 1; }
@@ -277,7 +310,7 @@
 @media (max-width: 660px) {
   .ap-tab { font-size: 0.8rem; gap: 0.35rem; padding-inline: 0.35rem; }
   .ap-tab .icon { width: 14px; height: 14px; }
-  .ap-tab::before, .ap-tab::after { left: 0.35rem; right: 0.35rem; }
+  .ap-tab::before, .ap-line { left: 0.35rem; right: 0.35rem; }
   .ap-copy { padding: 1rem 1.1rem 0.6rem; }
   .ap-panel .badges { margin-bottom: 0.7rem; }
   .ap-panel .badge { font-size: 0.62rem; letter-spacing: 0.08em; }
@@ -295,27 +328,50 @@
   .ap-long, .ap-name { display: none; }
   .ap-panel .badges:not(:has(> :nth-child(2))) { display: none; }
   .ap-short { display: inline; }
-  .ap-pin[data-step="5"] .ap-front { transform: translateX(34%) scale(0.66) rotate(2.4deg); }
-  .ap-pin[data-step="5"] .ap-back { transform: translateX(-34%) scale(0.66) rotate(-2.4deg); }
-  .ap-pin[data-step="5"] .ap-device { transform-origin: 50% 0; }
+  /* A shorter phone than the real one, so it can be larger. Everything in it still fits. */
+  .ap-phones { --tall: 500; }
+  .ap-stage { min-height: calc(500px * var(--k) + 48px); }
+  .ap-pin { --pair: 0.58; }
+  .ap-back .p-row:nth-of-type(n + 7) { display: none; }
+  .ap-foot { min-height: 42px; padding-inline: 1.1rem; gap: 0.5rem; }
+  .ap-caption { white-space: nowrap; letter-spacing: 0.04em; }
+  .ap-caption .icon { display: none; }
+  .ap-hint { gap: 0.45rem; font-size: 0.78rem; }
+  .ap-bars { --piece: 13px; margin-left: 0.1rem; }
 }
-@media (max-width: 660px) and (min-height: 640px) and (max-height: 800px) {
-  /* The feature says enough; the phone needs the room */
-  html.js .ap-panel > p:not(:has(~ .ap-points)) { display: none; }
-  .ap-points b, .ap-points span { display: inline; }
-  .ap-points b::after { content: ": "; }
-  .ap-points li { line-height: 1.4; }
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (max-width: 660px) {
+  /* While pinned, the heading and one feature say enough: the phone needs the room. The status sits beside the button. */
+  html.js .ap-copy { padding-bottom: 0; }
+  html.js .ap-panel { display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; align-items: center; }
+  html.js .ap-panel > :is(h3, ul) { grid-column: 1 / -1; }
+  html.js .ap-panel > p { display: none; }
+  html.js .ap-panel .badges { order: 2; margin: 0.7rem 0 0; }
+  html.js .ap-panel:first-child .badges { display: none; }
+  html.js .ap-panel:first-child .ap-actions { grid-column: 1 / -1; }
+  html.js .ap-actions { order: 1; flex-wrap: nowrap; gap: 0.4rem; margin-top: 0.7rem; }
+  html.js .ap-actions .btn { padding-inline: 0.75rem; font-size: 0.82rem; white-space: nowrap; }
+  html.js .ap-panel .badge { white-space: nowrap; }
+  html.js .ap-list { margin-top: 0.2rem; }
+  html.js .ap-list button { margin-bottom: -0.55rem; }
+  html.js .ap-list li[data-on="true"] .ap-more p { padding-bottom: 0.2rem; }
+  html.js .ap-points { gap: 0.35rem; margin-top: 0.5rem; }
+  html.js .ap-points :is(b, span) { display: inline; }
+  html.js .ap-points b::after { content: ": "; }
+}
+@media (max-width: 380px) {
+  .ap-points li { font-size: 0.79rem; }
+  .ap-points b { font-size: 0.82rem; }
 }
 @media (max-width: 360px) {
   .ap-tab { font-size: 0.72rem; }
-  .ap-tab .icon { display: none; }
+  .ap-tab .icon, .ap-panel.ice .badge .icon { display: none; }
 }
 
 /* Without JavaScript, both apps are listed and nothing hides */
 html:not(.js):not(.still) .ap-tabs { display: none; }
 html:not(.js):not(.still) .ap-copy { gap: 2.4rem; }
 html:not(.js):not(.still) .ap-panel { grid-area: auto; visibility: visible; opacity: 1; }
-html:not(.js):not(.still) .ap-panel > * { translate: none; }
+html:not(.js):not(.still) .ap-panel { transform: none; }
 html:not(.js):not(.still) .ap-more { grid-template-rows: 1fr; }
 html:not(.js):not(.still) .ap-list li .ap-more p { visibility: visible; opacity: 1; }
 
@@ -369,8 +425,9 @@ html:not(.js):not(.still) .ap-list li .ap-more p { visibility: visible; opacity:
   .lift:hover::before { --lit: 1; }
 }
 
-/* What does not show in the showcase rests: hidden labels, hidden screens and the countdown of hidden codes */
+/* What does not show in the showcase rests: hidden labels and the countdown of hidden codes */
 .ap-label[data-on="false"],
-.sp-app [data-on="false"] *,
-.sp-row[data-face="login"] .sp-code *,
-.ap-pin:not([data-step="5"]) .ap-back * { animation-play-state: paused !important; }
+.sp-row:is([data-on="false"], [data-face="login"]) .fg { animation-play-state: paused !important; }
+
+/* The phone menu lies over text, so it is solid */
+.nav-sheet.glass { background: linear-gradient(160deg, var(--glass-hi) 0%, transparent 42%), var(--bg-1); }

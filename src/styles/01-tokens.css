@@ -53,7 +53,7 @@
 
   /* Atmosphere */
   --orb-opacity: 0.50;
-  --noise-opacity: 0.045;
+  --noise-opacity: 0.03;
   --grid-line: rgba(148, 190, 192, 0.055);
   --dust: rgba(59, 227, 196, 0.5);
   --line: rgba(167, 182, 188, 0.14);
@@ -120,7 +120,7 @@
   --shadow-2: 0 34px 80px rgba(12, 42, 52, 0.16);
 
   --orb-opacity: 0.30;
-  --noise-opacity: 0.03;
+  --noise-opacity: 0.025;
   --grid-line: rgba(12, 42, 52, 0.06);
   --dust: rgba(11, 140, 122, 0.30);
   --line: rgba(12, 26, 32, 0.12);
@@ -254,8 +254,8 @@ h1:focus-visible { outline: none; }
   position: absolute;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* No blend mode: blending with the moving glows redrew the whole screen in every frame */
   opacity: var(--noise-opacity);
-  mix-blend-mode: soft-light;
 }
 
 /* ------------------------------------------------------------

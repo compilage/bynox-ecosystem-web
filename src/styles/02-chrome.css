@@ -3,7 +3,9 @@
    ============================================================ */
 
 /* ------------------------------------------------------------
-   Glass system v3 — layered transparency + specular detail
+   Glass system v3 — layered transparency + specular detail.
+   No backdrop blur: behind the panels there are only soft glows, and blurring
+   those again in every frame made scrolling slow.
    ------------------------------------------------------------ */
 
 .glass {
@@ -11,8 +13,6 @@
   background:
     linear-gradient(160deg, var(--glass-hi) 0%, transparent 42%),
     var(--glass-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid var(--glass-line);
   border-radius: var(--r2);
   box-shadow:
@@ -53,8 +53,6 @@
 
 .glass-soft {
   background: var(--glass-soft);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-  backdrop-filter: blur(12px) saturate(130%);
   border: 1px solid var(--glass-line);
   border-radius: var(--r2);
 }
@@ -168,8 +166,6 @@
 
 .btn-ghost {
   background: var(--glass-soft);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   border-color: var(--glass-line-strong);
   color: var(--ink);
 }
@@ -208,8 +204,6 @@
   border-radius: 10px;
   border: 1px solid var(--glass-line);
   background: var(--glass-soft);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   font-size: 0.83rem;
   font-weight: 500;
   color: var(--ink-2);
@@ -291,9 +285,7 @@
   border-bottom: 1px solid transparent;
 }
 .site-header.scrolled {
-  background: color-mix(in srgb, var(--bg-0) 72%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+  background: color-mix(in srgb, var(--bg-0) 95%, transparent);
   border-bottom-color: var(--glass-line);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }

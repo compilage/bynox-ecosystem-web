@@ -125,7 +125,7 @@ export function StoryPhone({ step }) {
             <span className="sp-button">Sign in</span>
           </View>
 
-          <View on={screen === 4} className="sp-scan">
+          <View on={screen === 4} className="sp-scan sp-ice">
             <div className="sp-finder">
               <svg viewBox="0 0 15 15">
                 {[[0, 0], [10, 0], [0, 10]].map(([x, y]) => (
@@ -144,7 +144,7 @@ export function StoryPhone({ step }) {
 
         <div className="sp-tabs">
           <div data-on={screen < 2}><VaultTabs /></div>
-          <div data-on={screen > 2}><CodeTabs /></div>
+          <div className="sp-ice" data-on={screen > 2}><CodeTabs /></div>
         </div>
       </div>
     </Device>

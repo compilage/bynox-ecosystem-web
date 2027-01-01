@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react';
 import { useLocation, useNavigationType } from 'react-router';
 import { canMove } from './env.js';
+import { watchScroll } from './frame.js';
 
 const STORE = 'scroll';
 let positions = {};
@@ -14,7 +15,7 @@ export function rememberPlaces() {
   } catch {
     /* private mode */
   }
-  window.addEventListener('scroll', () => place && (positions[place.id] = window.scrollY), { passive: true });
+  watchScroll((y) => place && (positions[place.id] = y));
   window.addEventListener('pagehide', () => {
     try {
       sessionStorage.setItem(STORE, JSON.stringify(positions));

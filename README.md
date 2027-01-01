@@ -20,7 +20,7 @@ Product facts come only from `BYNOX_ECOSYSTEM.md`.
 - `src/components/`: shared parts
 - `src/content/`: questions and answers, and the Free and Premium table
 - `src/motion/`: motion logic. `frame.js` is one shared loop that stops when nothing moves
-- `src/styles/00` to `07`: the approved styles, unchanged. `08-pages.css` adds the inner pages and this site's own parts,
+- `src/styles/00` to `07`: the approved styles, with small changes for speed. `08-pages.css` adds the inner pages and this site's own parts,
   and `09-showcase.css` the app showcase and small movements
 
 To add a page, add it to `src/routes.js`, `src/main.jsx` and `src/prerender.jsx`, and wrap it in `<Page>`.
@@ -32,11 +32,18 @@ One drawn phone plays both apps while its stage stays in view.
 - `src/content/apps.js`: the text, the steps and the labels beside the phone
 - `src/components/StoryPhone.jsx`: the phone's screens, and the rows that move from one screen to the next
 - `src/motion/usePinnedSteps.js`: turns scrolling, or a tap on a tab or feature, into a step
+- `src/motion/useFittedPhone.js`: scales the drawn phone so that all of it is in view
 - `src/styles/09-showcase.css`: the layout and every transition
 
 On very low screens and with reduced motion the stage is not pinned, and its buttons change the step.
 
 ## Motion
+
+To keep scrolling smooth:
+
+- Use `watchScroll` from `frame.js` instead of a scroll listener, so the page reads its position once per frame.
+- Animate `transform` and `opacity` only, and avoid `backdrop-filter` and blend modes on large areas.
+- Do not change the accent variables on a large element while scrolling. Crossfade two finished layers instead.
 
 All motion follows the visitor's reduced-motion setting, and the footer has a switch to turn it off.
 
