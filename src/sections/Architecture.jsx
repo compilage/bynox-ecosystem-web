@@ -7,11 +7,11 @@ export function Architecture() {
       <div className="wrap">
         <div className="section-head" style={{ maxWidth: '820px', position: 'relative' }}>
           <div className="sec-num" aria-hidden="true">02</div>
-          <p className="kicker reveal">The architecture</p>
+          <p className="kicker reveal">How it works</p>
           <h2 className="reveal-w">
-            <Words text="The tether, cut." step={45} />
+            <Words text="Your vault stays on your phone." step={45} />
           </h2>
-          <p className="lead reveal">Your vault lives on your device. The cloud sync you would expect from other tools isn't just switched off — it was never built. That is the whole trick: there is no server holding your vault, no synced copy to expose, no account to lose.</p>
+          <p className="lead reveal">There is no cloud sync, no server holding your vault, and no account to lose.</p>
         </div>
         <div className="tether glass prism hud dim reveal">
           <div className="tether-grid">

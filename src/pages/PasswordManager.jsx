@@ -79,7 +79,7 @@ export default function PasswordManager() {
           <div className="showcase glass prism hud reveal">
             <div className="showcase-copy">
               <span className="badge badge-teal"><Icon name="check" className="icon icon-sm" />Version 3.0.0</span>
-              <h2>Open the vault, find it, fill it.</h2>
+              <h2>Open, find, fill.</h2>
               <p>The vault opens with your master password or a PIN, and locks itself again when you stop using it. Finding and filling a login works without a connection.</p>
               <ul className="showcase-feats" data-stagger>
                 <li><Icon name="check" />Passwords, usernames and card numbers are encrypted</li>
@@ -96,7 +96,7 @@ export default function PasswordManager() {
         </div>
       </section>
 
-      <Section id="features" kicker="Features" title="What it does.">
+      <Section id="features" kicker="Features" title="What you can do.">
         <div className="bento" data-stagger>
           {MAIN.map(({ icon, title, text }) => (
             <div key={title} className="tile card glass reveal">
@@ -120,7 +120,7 @@ export default function PasswordManager() {
         </div>
       </section>
 
-      <Section id="screens" kicker="Real screens" title="Straight from the app." lead="Real screenshots of the settings, with no vault data in them.">
+      <Section id="screens" kicker="Real screens" title="See the real app." lead="Settings screens, with no vault data in them.">
         <ul className="screens" data-stagger tabIndex={0} aria-label="App screenshots">
           {SCREENS.map(({ src, name, alt }) => (
             <li key={name}>
@@ -131,7 +131,7 @@ export default function PasswordManager() {
         </ul>
       </Section>
 
-      <Section id="plans" kicker="Free and Premium" title="Free to use. Premium once." lead="Premium is a one-time purchase through Google Play, not a subscription. Google Play shows the price in your currency.">
+      <Section id="plans" kicker="Free and Premium" title="Free to use. Pay once for Premium." lead="Premium is a one-time purchase through Google Play, not a subscription. Google Play shows the price in your currency.">
         <Table {...PLANS} />
       </Section>
 
@@ -139,7 +139,7 @@ export default function PasswordManager() {
         <div className="wrap two">
           <div className="section-head">
             <p className="kicker reveal">Questions</p>
-            <h2>Good to know.</h2>
+            <h2>Common questions.</h2>
             <Details items={DETAILS} />
           </div>
           <div>

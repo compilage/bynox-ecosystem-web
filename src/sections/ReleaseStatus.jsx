@@ -32,12 +32,12 @@ export function ReleaseStatus() {
     <section className="section" id="status">
       <div className="wrap">
         <div className="section-head" style={{ maxWidth: '820px', position: 'relative' }}>
-          <div className="sec-num" aria-hidden="true">05</div>
-          <p className="kicker reveal">Release status</p>
+          <div className="sec-num" aria-hidden="true">06</div>
+          <p className="kicker reveal">Availability</p>
           <h2 className="reveal-w">
-            <Words text="One app is out. One is on the way." step={45} />
+            <Words text="One app is ready. One is on the way." step={45} />
           </h2>
-          <p className="lead reveal">BYNOX Password Manager 3.0.0 is on Google Play. BYNOX Authenticator is still being built and has no release date. Never invented versions, never fake links.</p>
+          <p className="lead reveal">BYNOX Password Manager 3.0.0 is on Google Play. BYNOX Authenticator is still being built and has no release date.</p>
         </div>
         <div className="dl-grid" data-stagger>
           <Card
@@ -58,7 +58,7 @@ export function ReleaseStatus() {
               </>
             }
           >
-            The vault is designed to run entirely on device. This website will never host or proxy vault data.
+            Your vault runs on your phone. This website never receives your vault data.
           </Card>
           <Card
             icon="zap"
@@ -83,7 +83,7 @@ export function ReleaseStatus() {
         </div>
         <div className="notice info reveal" style={{ marginTop: '1.2rem', maxWidth: '820px' }}>
           <Icon name="info" />
-          <p>This website is informational only — it does not provide cloud vault access, because there is no cloud vault.</p>
+          <p>You cannot open your vault on this website, because there is no cloud vault.</p>
         </div>
       </div>
     </section>

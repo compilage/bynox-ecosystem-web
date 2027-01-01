@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import logo from '../assets/app-icon.webp';
-import { PLAY_URL } from '../lib/links.js';
 import { toggleTheme } from '../motion/theme.js';
 import { ROUTES } from '../routes.js';
 import { Icon } from './Icon.jsx';
@@ -19,6 +18,17 @@ export function Brand() {
     </Link>
   );
 }
+
+/** A soft highlight that glides from link to link with the pointer. */
+function glide({ target, currentTarget, pointerType }) {
+  const link = target.closest('a');
+  if (!link || pointerType === 'touch') return;
+  const { style } = currentTarget;
+  style.setProperty('--x', `${link.offsetLeft}px`);
+  style.setProperty('--w', `${link.offsetWidth}px`);
+  currentTarget.dataset.glide = '';
+}
+const rest = ({ currentTarget }) => delete currentTarget.dataset.glide;
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -56,7 +66,8 @@ export function Header() {
       <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
         <div className="wrap header-inner">
           <Brand />
-          <nav className="nav-links" aria-label="Main">
+          <nav className="nav-links" aria-label="Main" onPointerOver={glide} onPointerLeave={rest}>
+            <span className="nav-glide" aria-hidden="true" />
             {LINKS.map(({ path, label }) => (
               <NavLink key={path} to={path}>
                 {label}
@@ -67,9 +78,6 @@ export function Header() {
             <Icon name="moon" className="icon ic-moon" />
             <Icon name="sun" className="icon ic-sun" />
           </button>
-          <a className="btn btn-ghost btn-sm header-cta" href={PLAY_URL}>
-            Get it on Google Play
-          </a>
           <button
             className="menu-btn"
             type="button"
@@ -91,10 +99,6 @@ export function Header() {
             {label}
           </NavLink>
         ))}
-        <a href={PLAY_URL} style={{ '--i': LINKS.length }}>
-          <Icon name="download" />
-          Get it on Google Play
-        </a>
         <p className="sheet-note">Offline-first · Privacy by design</p>
       </nav>
     </>

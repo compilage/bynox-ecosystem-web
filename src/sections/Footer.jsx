@@ -11,6 +11,13 @@ const pages = (...paths) =>
     </Link>
   ));
 
+/** Without motion Home is shorter. The switch stays where it is on the screen. */
+function toggleMotion(button, on) {
+  const { top } = button.getBoundingClientRect();
+  switchMotion(on);
+  requestAnimationFrame(() => window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' }));
+}
+
 export function Footer() {
   const moving = useCanMove();
   const systemReduced = useSystemReduced();
@@ -20,7 +27,7 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Brand />
-            <p>An offline-first security ecosystem for Android. Your Digital Life. Your Control. Your Rules.</p>
+            <p>Offline-first security apps for Android. Your Data. Your Control.</p>
           </div>
           <nav className="footer-col" aria-labelledby="footer-apps">
             <h2 id="footer-apps">Apps</h2>
@@ -45,7 +52,7 @@ export function Footer() {
           <span className="footer-legal">Google Play and Android are trademarks of Google LLC.</span>
           {/* When the system asks for less motion, the site is still already and the switch has nothing to do. */}
           {!systemReduced && (
-            <button className="footer-switch" type="button" onClick={() => switchMotion(!moving)}>
+            <button className="footer-switch" type="button" onClick={(e) => toggleMotion(e.currentTarget, !moving)}>
               {moving ? 'Turn motion off' : 'Turn motion on'}
             </button>
           )}

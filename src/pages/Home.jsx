@@ -1,11 +1,10 @@
 import { Page } from '../components/Page.jsx';
 import { Rail } from '../components/Rail.jsx';
 import { useActiveSection } from '../motion/useActiveSection.js';
+import { Apps } from '../sections/Apps.jsx';
 import { Architecture } from '../sections/Architecture.jsx';
-import { Authenticator } from '../sections/Authenticator.jsx';
 import { CallToAction } from '../sections/CallToAction.jsx';
 import { Hero } from '../sections/Hero.jsx';
-import { PasswordManager } from '../sections/PasswordManager.jsx';
 import { Philosophy } from '../sections/Philosophy.jsx';
 import { Protection } from '../sections/Protection.jsx';
 import { ReleaseStatus } from '../sections/ReleaseStatus.jsx';
@@ -23,8 +22,7 @@ export default function Home() {
       <Ticker />
       <Philosophy />
       <Architecture />
-      <PasswordManager />
-      <Authenticator />
+      <Apps />
       <Protection />
       <Security />
       <ReleaseStatus />

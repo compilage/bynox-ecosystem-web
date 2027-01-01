@@ -68,7 +68,7 @@ export default function Updates() {
         </div>
       </section>
 
-      <Section id="upgrade" kicker="From 2.x" title="Coming from an older version.">
+      <Section id="upgrade" kicker="Upgrade" title="Updating from 2.x.">
         <Facts items={UPGRADE} />
       </Section>
 

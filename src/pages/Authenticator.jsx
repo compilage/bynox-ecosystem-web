@@ -65,17 +65,17 @@ export default function Authenticator() {
         side
         id="codes"
         kicker="Live sample"
-        title="A code is a secret and a clock."
-        lead="These are real codes, worked out in your browser from the public test key in RFC 6238, the standard the app follows. They open nothing."
+        title="See a real code change."
+        lead="Made in your browser from a public test key, with the same standard as the app (RFC 6238). It opens nothing."
       >
         <CodeDemo />
       </Section>
 
-      <Section side id="progress" kicker="Progress" title="Left before release." lead="Taken from the project plan. Automatic backups are not planned for the first version.">
+      <Section side id="progress" kicker="Progress" title="What is left to build." lead="Taken from the project plan. Automatic backups are not planned for the first version.">
         <OpenList items={LEFT} />
       </Section>
 
-      <Section side id="questions" kicker="Questions" title="Good to know." extra={<Details items={DETAILS} />}>
+      <Section side id="questions" kicker="Questions" title="Common questions." extra={<Details items={DETAILS} />}>
         <Questions items={questions} />
         <p className="more"><Link to="/support">Read all questions</Link></p>
       </Section>

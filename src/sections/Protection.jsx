@@ -7,11 +7,12 @@ export function Protection() {
     <section className="section" id="protection">
       <div className="wrap">
         <div className="section-head" style={{ position: 'relative' }}>
-          <div className="sec-num" aria-hidden="true">03</div>
-          <p className="kicker reveal">How it protects you</p>
+          <div className="sec-num" aria-hidden="true">04</div>
+          <p className="kicker reveal">Protection</p>
           <h2 className="reveal-w">
-            <Words text="Designed so your vault stays with you." step={45} />
+            <Words text="What keeps your data safe." step={45} />
           </h2>
+          <p className="lead reveal">Each part works on your phone. You can try the password generator right here.</p>
         </div>
         <div className="bento" data-stagger>
           <div className="tile card glass hud dim lift reveal">
@@ -26,7 +27,7 @@ export function Protection() {
           </div>
           <div className="tile card glass hud dim lift reveal">
             <span className="card-icon"><Icon name="wifi-off" /></span>
-            <h3>Airplane-mode proof</h3>
+            <h3>Works in airplane mode</h3>
             <p>The vault works with every radio switched off. The app goes online only for purchases, updates, integrity checks and crash reports.</p>
           </div>
           <div className="tile card glass hud dim lift reveal gen-tile" id="generator">

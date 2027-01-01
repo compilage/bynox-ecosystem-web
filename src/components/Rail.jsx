@@ -2,13 +2,12 @@ import { Link } from 'react-router';
 
 const STOPS = [
   ['hero', 'Home', 'Home'],
-  ['philosophy', 'Philosophy', 'Philosophy'],
-  ['offline', 'Architecture', 'Architecture'],
-  ['vault', 'Vault', 'Password Manager'],
-  ['authenticator', 'Authenticator', 'Authenticator'],
+  ['philosophy', 'Why', 'Why BYNOX'],
+  ['offline', 'How', 'How it works'],
+  ['apps', 'Apps', 'The apps'],
   ['protection', 'Protection', 'Protection'],
   ['security', 'Security', 'Security'],
-  ['status', 'Status', 'Release status'],
+  ['status', 'Availability', 'Availability'],
 ];
 
 export function Rail({ active }) {

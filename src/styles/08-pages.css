@@ -168,12 +168,19 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 /* The app icon replaces the drawn shield in the header and footer */
 .brand-icon { border-radius: 10px; box-shadow: 0 0 20px var(--acc-glow); }
 
-/* The Lottie shield in the middle of the Home instrument */
-.cs-shield { position: absolute; inset: 0; display: grid; place-items: center; }
-.lottie { width: max(56%, 236px); filter: drop-shadow(0 0 26px var(--acc-glow)); overflow: visible; }
+/* The iris in the middle of the Home instrument */
+.cs-iris { position: absolute; inset: 0; display: grid; place-items: center; }
+.iris { width: 54%; overflow: visible; }
+.iris path { stroke-width: 0.55; stroke-linecap: round; }
+.iris-front stop { stop-color: var(--acc); }
+.iris-back stop { stop-color: var(--acc-2); }
+.iris path:first-of-type { opacity: 0.6; }
+.iris circle { fill: var(--acc); }
+.iris circle:nth-of-type(4n) { fill: var(--acc-2); }
 @media (prefers-reduced-motion: no-preference) {
-  html.js .lottie:not(.ready) { visibility: hidden; }
+  html.js .iris:not(.ready) { visibility: hidden; }
 }
+.hero h1 { font-size: clamp(2.9rem, 1rem + 6.4vw, 5.1rem); line-height: 1.04; }
 
 /* Same look as the approved headings, one level lower or higher in the outline */
 .th-node h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0; }

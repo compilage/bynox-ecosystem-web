@@ -78,23 +78,23 @@ function Side({ kind, title, items }) {
 export default function Security() {
   return (
     <Page>
-      <PageHeader kicker="Security" title="Nothing opens without you." lead="How one unlock works, what is encrypted, what is not, and where the limits are." icon="shield-check" />
+      <PageHeader kicker="Security" title="How your vault is protected." lead="What happens when you unlock, what is encrypted, and where the limits are." icon="shield-check" />
       <Section first side id="unlock" kicker="One unlock" title="What happens when you unlock.">
         <Steps first items={STEPS} />
       </Section>
-      <Section id="encrypted" kicker="Plainly" title="Not everything is encrypted." lead="BYNOX encrypts individual fields, not the whole database. These lists show which side each detail falls on.">
+      <Section id="encrypted" kicker="Encryption" title="What is encrypted, and what is not." lead="BYNOX encrypts single fields, not the whole database.">
         <div className="yn sides glass hud dim reveal">
           <Side kind="yes" title="Encrypted" items={SEALED} />
           <Side kind="no" title="Not encrypted" items={OPEN} />
         </div>
       </Section>
-      <Section id="guards" kicker="Protection" title="When something looks wrong.">
+      <Section id="guards" kicker="Protection" title="Built-in safeguards.">
         <Facts items={GUARDS} />
       </Section>
-      <Section id="network" kicker="Connections" title="What uses the internet." lead="Vault contents are never sent to a server. The Password Manager does have internet permission, and uses it for these.">
+      <Section id="network" kicker="Connections" title="What uses the internet." lead="Your vault is never sent to a server. The Password Manager goes online only for these.">
         <Facts items={NETWORK} />
       </Section>
-      <Section id="algorithms" kicker="Technical" title="The algorithms." lead="Standard ones, for readers who want to check.">
+      <Section id="algorithms" kicker="Technical" title="Encryption details." lead="For readers who want to check the algorithms.">
         <Table label="Algorithms" head={['Purpose', 'Algorithm']} rows={ALGORITHMS} />
       </Section>
       <Section id="limits" kicker="Known limits" title="What it cannot do.">

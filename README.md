@@ -20,15 +20,21 @@ Product facts come only from `BYNOX_ECOSYSTEM.md`.
 - `src/components/`: shared parts
 - `src/content/`: questions and answers, and the Free and Premium table
 - `src/motion/`: motion logic. `frame.js` is one shared loop that stops when nothing moves
-- `src/styles/00` to `07`: the approved styles, unchanged. `08-pages.css` adds the inner pages and this site's own parts
+- `src/styles/00` to `07`: the approved styles, unchanged. `08-pages.css` adds the inner pages and this site's own parts,
+  and `09-showcase.css` the app showcase and small movements
 
 To add a page, add it to `src/routes.js`, `src/main.jsx` and `src/prerender.jsx`, and wrap it in `<Page>`.
 
-## The shield on Home
+## The app showcase on Home
 
-`src/assets/bynox_lottie_onboard_1.json` is played by `src/motion/lottie.js`, a small player for simple Lottie
-files: shapes, solid fills and strokes, trim paths and eased keyframes. The file needs an `idle` marker where its
-loop starts. If a new file uses anything else, the build stops with an error.
+One drawn phone plays both apps while its stage stays in view.
+
+- `src/content/apps.js`: the text, the steps and the labels beside the phone
+- `src/components/StoryPhone.jsx`: the phone's screens, and the rows that move from one screen to the next
+- `src/motion/usePinnedSteps.js`: turns scrolling, or a tap on a tab or feature, into a step
+- `src/styles/09-showcase.css`: the layout and every transition
+
+On very low screens and with reduced motion the stage is not pinned, and its buttons change the step.
 
 ## Motion
 
