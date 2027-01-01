@@ -176,7 +176,7 @@ export function DataGate() {
 
   const { wide, high } = PHONE;
   return (
-    <svg ref={ref} className="dg" viewBox="-146 -146 426 292" fill="none" aria-hidden="true">
+    <svg ref={ref} className="gate" viewBox="-146 -146 426 292" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="dg-glow">
           <stop offset="0" />

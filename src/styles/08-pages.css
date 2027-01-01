@@ -327,11 +327,11 @@ html.still .cs-sweep { opacity: 0.4; }
   .page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 440px); margin: 0; translate: 0 -50%; }
   .page-head .lead { max-width: 29rem; }
 }
-.dg { display: block; width: 100%; height: auto; overflow: visible; }
-.dg stop { stop-color: var(--acc); }
+.gate { display: block; width: 100%; height: auto; overflow: visible; }
+.gate stop { stop-color: var(--acc); }
 .dg-glow { opacity: 0.14; }
-.dg .cs-rings { transform-box: fill-box; transform-origin: center; }
-.dg :is(.dg-calm, .dg-lit) { stroke-linecap: round; stroke-width: 1.5; }
+.gate .cs-rings { transform-box: fill-box; transform-origin: center; }
+.gate :is(.dg-calm, .dg-lit) { stroke-linecap: round; stroke-width: 1.5; }
 .dg-calm { stroke: var(--acc); opacity: 0.5; }
 .dg-lit { stroke: var(--acc); stroke-width: 2; }
 .dg-icon { width: 100%; height: 100%; color: var(--acc); }
@@ -348,7 +348,7 @@ html.still .cs-sweep { opacity: 0.4; }
 .dg-label[data-lit] text { fill: var(--acc-2); }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .dg:not(.ready) { visibility: hidden; }
+  html.js .gate:not(.ready) { visibility: hidden; }
   @keyframes dg-rise { from { translate: 0 26px; opacity: 0; } }
   @keyframes dg-leave { from { translate: -18px 0; opacity: 0; } }
   .dg-phone { animation: dg-rise 0.9s var(--spring) 0.4s backwards; }
