@@ -1,3 +1,6 @@
+// The public address, for link previews, the sitemap and search engines.
+export const SITE = 'https://bynox.compilage.com'
+
 // Every page. `nav` puts it in the top bar, which holds up to 5 links, and `icon` is for the phone menu.
 // `page` is the file in src/pages. scripts/prerender.js writes one HTML
 // file per page from this list, so every address works on a plain static host.

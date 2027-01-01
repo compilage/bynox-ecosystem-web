@@ -52,3 +52,16 @@ All motion follows the visitor's reduced-motion setting, and the footer has a sw
 `npm run build` makes finished HTML for each page, such as `dist/security/index.html`, and a `404.html`. Text
 and links show before any JavaScript loads, and direct links work on ordinary static hosting. The site expects
 to be served from the root of a domain. The one-time code demo needs HTTPS or localhost.
+
+The build also writes `sitemap.xml`, `robots.txt` and the link preview tags of each page. They use the address in
+`SITE` in `src/routes.js`. The preview image is `public/link-preview.jpg` (1200 × 630).
+
+For AI assistants it writes `llms.txt`, a short guide to the site (https://llmstxt.org), and `index.md` beside each
+`index.html`, a Markdown copy of that page. The copies come from the finished pages, so they need no work of their own.
+The guide's text is in `scripts/llms.js`: change it when a main fact changes, for example when BYNOX Authenticator is
+released.
+
+## Publishing
+
+`main` is published to https://bynox.compilage.com by `.github/workflows/deploy.yml`. Work happens on branches and
+reaches `main` through a reviewed pull request. `CLAUDE.md` has the rules.
