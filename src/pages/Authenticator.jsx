@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Details, Questions, Section } from '../components/Parts.jsx';
-import { CodesStage } from '../components/Phones.jsx';
+import { CodesPhone, PhoneStage } from '../components/Phones.jsx';
 import { BUILT, LEFT } from '../content/authenticator.js';
 import { QUESTIONS } from '../content/questions.js';
 
@@ -40,7 +40,9 @@ export default function Authenticator() {
                 ))}
               </ul>
             </div>
-            <CodesStage />
+            <PhoneStage labels={[['timer', 'Live countdown'], ['wifi-off', 'Works offline'], ['copy', 'Copy a code']]}>
+              <CodesPhone />
+            </PhoneStage>
           </div>
         </div>
       </section>

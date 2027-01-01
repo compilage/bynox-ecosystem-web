@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
-import { CodesScreen, VaultScreen } from '../components/AppScreens.jsx';
 import { Icon } from '../components/Icon.jsx';
+import { CodesPhone, VaultPhone } from '../components/Phones.jsx';
 import { Words } from '../components/Words.jsx';
 
 const APPS = [
@@ -10,8 +10,7 @@ const APPS = [
     facts: ['Works offline', 'Fills in your sign-ins', 'Finds weak passwords'],
     to: '/password-manager',
     look: 'btn-primary',
-    screen: <VaultScreen />,
-    label: 'The home screen of BYNOX Password Manager, drawn with sample data: vault health 92, and tiles for passwords, cards, folders and favourites',
+    phone: <VaultPhone />,
   },
   {
     name: 'Authenticator',
@@ -20,18 +19,15 @@ const APPS = [
     to: '/authenticator',
     look: 'btn-ghost',
     soon: true,
-    screen: <CodesScreen />,
-    label: 'The home screen of BYNOX Authenticator, drawn with sample data: a list of accounts with their sign-in codes and countdowns',
+    phone: <CodesPhone />,
   },
 ];
 
-function App({ name, job, facts, to, look, soon, screen, label }) {
+function App({ name, job, facts, to, look, soon, phone }) {
   return (
     <article className={soon ? 'duo-app soon' : 'duo-app'}>
       <div className="duo-stage seq">
-        <div className="duo-turn">
-          <div className="duo-phone" role="img" aria-label={label}>{screen}</div>
-        </div>
+        <div className="duo-turn">{phone}</div>
       </div>
       <div className="duo-copy reveal">
         <p className="duo-state">{soon ? 'In development' : 'Available'}</p>

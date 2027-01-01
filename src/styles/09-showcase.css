@@ -1,6 +1,33 @@
 /* ============================================================
-   BYNOX: Home's two apps, the availability lines and small movements
+   BYNOX: the apps' phones, Home's two apps, the availability lines and small movements
    ============================================================ */
+
+/* ---------- The phone around an app screen, on Home and on the app pages ---------- */
+
+.app-phone {
+  position: relative;
+  padding: 8px;
+  border-radius: 44px;
+  background: linear-gradient(165deg, #2A3639, #0A0F11 45%, #05080A);
+  box-shadow: var(--shadow-2), inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.app-phone::after { content: ""; position: absolute; right: -2px; top: 24%; width: 2px; height: 10%; border-radius: 0 2px 2px 0; background: #26333A; }
+:is(.soon, .ice) .app-phone::after { right: auto; left: -2px; border-radius: 2px 0 0 2px; }
+
+/* On the app pages: the labels stand beside the phone and only touch its edge. Without room for that, they go below it. */
+.showcase-stage { container-type: inline-size; }
+.stage3d { width: 264px; }
+.stage-pedestal { translate: 0 0 -60px; }
+.stage-glare { translate: 0 0 8px; }
+.stage-labels { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; transform-style: preserve-3d; pointer-events: none; }
+.fc-a { top: 12%; right: calc(100% - 16px); translate: 0 0 14px; }
+.fc-b { top: 41%; left: calc(100% - 16px); translate: 0 0 18px; }
+.fc-c { top: 70%; right: calc(100% - 16px); translate: 0 0 12px; }
+.ice .float-chip .icon { color: var(--acc-2); }
+@container (max-width: 474px) {
+  .stage-labels { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.8rem calc((100% - 100cqw) / 2) 1.4rem; }
+  .showcase-stage .stage-labels .float-chip { position: static; translate: none; animation: none; }
+}
 
 /* ---------- The apps: two halves, each with its phone ---------- */
 
@@ -11,18 +38,9 @@
 
 .duo-stage { --w: 264px; position: relative; width: var(--w); perspective: 1300px; }
 .duo-stage::before { content: ""; position: absolute; inset: -14% -34%; background: radial-gradient(closest-side, var(--light), transparent); pointer-events: none; }
-.duo-phone {
-  --lean: 13deg;
-  position: relative;
-  padding: 8px;
-  border-radius: 44px;
-  background: linear-gradient(165deg, #2A3639, #0A0F11 45%, #05080A);
-  box-shadow: var(--shadow-2), inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  transform: rotateY(var(--lean));
-}
-.soon .duo-phone { --lean: -13deg; }
-.duo-phone::after { content: ""; position: absolute; right: -2px; top: 24%; width: 2px; height: 10%; border-radius: 0 2px 2px 0; background: #26333A; }
-.soon .duo-phone::after { right: auto; left: -2px; border-radius: 2px 0 0 2px; }
+/* Beside each other the phones lean towards each other. Alone in a column each one faces the visitor. */
+.duo .app-phone { --lean: 13deg; transform: rotateY(var(--lean)); }
+.duo .soon .app-phone { --lean: -13deg; }
 
 .duo-state { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.7rem; color: var(--tone); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; }
 .duo-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -119,12 +137,12 @@
   /* The phones turn towards each other while they come into view, and to the visitor when pointed at */
   .duo-turn { transition: transform 0.9s var(--spring); transform-style: preserve-3d; }
   @supports (animation-timeline: view()) {
-    @keyframes duo-left { from { transform: translateY(60px) rotateY(38deg); } }
-    @keyframes duo-right { from { transform: translateY(60px) rotateY(-38deg); } }
-    html.js .duo-phone { animation: duo-left linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
-    html.js .soon .duo-phone { animation-name: duo-right; }
+    @keyframes duo-left { from { transform: translateY(60px) rotateY(var(--from, 38deg)); } }
+    @keyframes duo-right { from { transform: translateY(60px) rotateY(var(--from, -38deg)); } }
+    html.js .duo .app-phone { animation: duo-left linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
+    html.js .duo .soon .app-phone { animation-name: duo-right; }
   }
-  @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) and (min-width: 661px) {
     .duo-app:hover .duo-turn { transform: rotateY(-9deg) scale(1.02); }
     .duo-app.soon:hover .duo-turn { transform: rotateY(9deg) scale(1.02); }
   }
@@ -135,8 +153,8 @@
 
   /* The health ring fills when its phone is there */
   @keyframes health-fill { from { stroke-dasharray: 0 100; } }
-  html.js .duo-stage.in .health { animation: health-fill 1.4s var(--ease-out) 0.2s backwards; }
-  html.js .duo-stage:not(.in) .health { stroke-dasharray: 0 100; stroke-opacity: 0; }
+  html.js .seq.in .health { animation: health-fill 1.4s var(--ease-out) 0.2s backwards; }
+  html.js .seq:not(.in) .health { stroke-dasharray: 0 100; stroke-opacity: 0; }
 
   /* The marks fill one after the other. The next one keeps trying. */
   .run-track i::before { transition: transform 0.6s var(--spring) calc(var(--i) * 70ms + 0.2s); }
@@ -158,8 +176,9 @@
 @media (max-width: 660px) {
   .duo { grid-template-columns: minmax(0, 1fr); gap: 4.5rem; }
   .duo-stage { --w: min(246px, 72vw); }
-  .duo-phone { --lean: 8deg; padding: 7px; border-radius: 41px; }
-  .soon .duo-phone { --lean: -8deg; }
+  .stage3d { width: min(246px, 72vw); }
+  .app-phone { padding: 7px; border-radius: 41px; }
+  .duo .app-phone, .duo .soon .app-phone { --lean: 0deg; --from: 0deg; }
   .app-screen { border-radius: 34px; }
   .run { grid-template-columns: minmax(0, 1fr); }
   .run-track { order: 0; }

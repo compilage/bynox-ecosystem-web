@@ -33,12 +33,14 @@ its date first, together with the Data safety form in Play Console.
 
 To add a page, add it to `src/routes.js`, `src/main.jsx` and `src/prerender.jsx`, and wrap it in `<Page>`.
 
-## The apps on Home
+## The drawn apps
 
-Each app has one drawn phone, a few facts and a link to its page. Details belong on the app pages.
+Each app has one drawn phone, used on Home and on its own page. On Home it has a few facts and a link to the page. Details belong on the app pages.
 
 - `src/components/AppScreens.jsx`: the home screens of both apps. The Password Manager is drawn after screenshots of
   version 3.0.0, the Authenticator after its code, both with sample data. Update them when the apps change
+- `src/components/Phones.jsx`: the phones around them, and the stage on the app pages, where
+  the phone turns to face the cursor (`Stage3D.jsx`)
 - `src/styles/09-showcase.css`: the layout, and the apps' own colors for the light and the dark theme
 - `src/content/authenticator.js`: what the Authenticator can do and what is left. The Authenticator page lists it, and the
   line under "Availability" on Home counts it

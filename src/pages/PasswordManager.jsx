@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Details, Questions, Section, Steps, Table } from '../components/Parts.jsx';
-import { VaultStage } from '../components/Phones.jsx';
+import { PhoneStage, VaultPhone } from '../components/Phones.jsx';
 import { PLANS } from '../content/plans.js';
 import { QUESTIONS } from '../content/questions.js';
 import { PLAY_URL } from '../lib/links.js';
@@ -93,7 +93,9 @@ export default function PasswordManager() {
                 <Link className="btn btn-ghost" to="/#generator"><Icon name="wand-sparkles" />Try the password generator</Link>
               </div>
             </div>
-            <VaultStage />
+            <PhoneStage labels={[['wifi-off', 'Works offline'], ['lock', 'Encrypted'], ['zap', 'Autofill']]}>
+              <VaultPhone />
+            </PhoneStage>
           </div>
         </div>
       </section>
