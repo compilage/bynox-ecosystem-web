@@ -55,7 +55,7 @@ function setup(svg) {
 export function PaidOnce() {
   const ref = useDrawing(setup, 8);
   const last = ARCS.length - 1;
-  const groups = [['Free', 'No item limit', middle(0, FREE - 1)], ['Premium', 'Paid once', middle(FREE, last), 'po-premium']];
+  const groups = [['Free', 'No item limit', middle(0, FREE - 1) - 8], ['Premium', 'Paid once', middle(FREE, last) + 5, 'po-premium']];
   return (
     <svg ref={ref} className="art" viewBox="-213 -200 426 260" fill="none" aria-hidden="true">
       {ARCS.map((radius, i) => (

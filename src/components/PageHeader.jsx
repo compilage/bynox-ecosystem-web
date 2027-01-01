@@ -1,6 +1,6 @@
 import { Words } from './Words.jsx';
 
-/** The top of every inner page. `art` is the drawing beside the text, from src/art. */
+/** The top of every inner page. `art` is the drawing beside the text, or above it on phones. */
 export function PageHeader({ kicker, title, lead, art, children }) {
   return (
     <section className="page-head">

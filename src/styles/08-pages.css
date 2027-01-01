@@ -132,10 +132,6 @@ main:focus { outline: none; }
   html.js .steps li.reveal::after { scale: 1 0; transition: scale 0.8s var(--ease-out) calc(var(--d, 0ms) + 300ms); }
   html.js .steps li.reveal.in::after { scale: 1 1; }
 }
-/* A long title and the drawing need this much room. */
-@media (max-width: 1023px) {
-  .page-art { display: none; }
-}
 @media (max-width: 980px) {
   .doc { grid-template-columns: 1fr; }
   .doc-nav { display: none; }
@@ -322,8 +318,15 @@ html.still .cs-sweep { opacity: 0.4; }
 /* ============================================================
    The drawing at the top of the privacy policy
    ============================================================ */
-.page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 440px); translate: 0 -50%; pointer-events: none; }
-.page-head .page-art ~ .lead { max-width: 29rem; }
+/* Above the text on phones and tablets. A long title and the drawing need 1024px side by side. */
+.page-art { width: min(100%, 440px); margin-bottom: 1.5rem; pointer-events: none; }
+@media (max-width: 1023px) {
+  .page-head { padding-top: calc(var(--nav-h) + 12px); }
+}
+@media (min-width: 1024px) {
+  .page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 440px); margin: 0; translate: 0 -50%; }
+  .page-head .lead { max-width: 29rem; }
+}
 .dg { display: block; width: 100%; height: auto; overflow: visible; }
 .dg stop { stop-color: var(--acc); }
 .dg-glow { opacity: 0.14; }

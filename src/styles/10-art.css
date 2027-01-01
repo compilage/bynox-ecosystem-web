@@ -85,3 +85,11 @@
 .es-page { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 6; }
 .es-lens circle { stroke: var(--acc); stroke-width: 2.4; fill: var(--acc-soft); }
 .es-lens path { stroke: var(--acc); stroke-width: 6; stroke-linecap: round; }
+
+/* The drawings are smaller on phones, so their words are larger. */
+@media (max-width: 500px) {
+  .art-name, .dg-label text, .seal-label text { font-size: 15.5px; }
+  .art-note { font-size: 14px; }
+  .po-arc ~ g .art-note { font-size: 12.5px; }
+  .dg-phone text { font-size: 11.5px; }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { canMove, hasMouse } from '../motion/env.js';
+import { canMove } from '../motion/env.js';
 import { follow, sleep, wake } from '../motion/frame.js';
+import { watchPointer } from '../motion/pointer.js';
 import { Icon } from './Icon.jsx';
 
 const LINES = 7; // in each band
@@ -101,15 +102,11 @@ export function Seal() {
       eye.goal = Math.hypot(px, py) < EDGE * 2 ? 1 : 0;
     };
     const leave = () => (eye.goal = 0);
-    if (hasMouse()) {
-      head.addEventListener('pointermove', move);
-      head.addEventListener('pointerleave', leave);
-    }
+    const letGo = watchPointer(head, move, leave);
     return () => {
       watch.disconnect();
       sleep(step);
-      head.removeEventListener('pointermove', move);
-      head.removeEventListener('pointerleave', leave);
+      letGo();
     };
   }, []);
 

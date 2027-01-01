@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { canMove, hasMouse } from '../motion/env.js';
+import { canMove } from '../motion/env.js';
 import { follow, sleep, wake } from '../motion/frame.js';
+import { watchPointer } from '../motion/pointer.js';
 
 const FRAME = 1 / 65; // fast screens do not need more drawings than this
 const AROUND = 60; // how far outside the drawing the pointer still counts
@@ -67,15 +68,11 @@ export function useDrawing(setup, still) {
       goal.near = inside ? 1 : 0;
     };
     const leave = () => (goal.near = 0);
-    if (hasMouse()) {
-      head.addEventListener('pointermove', move);
-      head.addEventListener('pointerleave', leave);
-    }
+    const letGo = watchPointer(head, move, leave);
     return () => {
       watch.disconnect();
       sleep(step);
-      head.removeEventListener('pointermove', move);
-      head.removeEventListener('pointerleave', leave);
+      letGo();
     };
   }, [setup, still]);
 

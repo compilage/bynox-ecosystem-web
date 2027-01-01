@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { canMove, hasMouse } from '../motion/env.js';
+import { canMove } from '../motion/env.js';
 import { sleep, wake, watchScroll } from '../motion/frame.js';
+import { watchPointer } from '../motion/pointer.js';
 import { Icon } from './Icon.jsx';
 
 // What the app sends, each through its own opening. An angle of 0 points to the right.
@@ -164,16 +165,12 @@ export function DataGate() {
     const leave = () => (pointer = null);
     // The page can move away under a pointer that rests.
     const stop = watchScroll(leave);
-    if (hasMouse()) {
-      head.addEventListener('pointermove', move);
-      head.addEventListener('pointerleave', leave);
-    }
+    const letGo = watchPointer(head, move, leave);
     return () => {
       watch.disconnect();
       stop();
       sleep(step);
-      head.removeEventListener('pointermove', move);
-      head.removeEventListener('pointerleave', leave);
+      letGo();
     };
   }, []);
 
