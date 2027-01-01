@@ -4,11 +4,13 @@ import { Icon } from '../components/Icon.jsx';
 import { Iris } from '../components/Iris.jsx';
 import { Words } from '../components/Words.jsx';
 import { watchScroll } from '../motion/frame.js';
+import { useTurn } from '../motion/turn.js';
 import { useHeroDepth } from '../motion/useHeroDepth.js';
 
 export function Hero() {
   const ref = useRef(null);
   useHeroDepth(ref);
+  useTurn(ref, '.core-stage > .cs-rings, .iris');
 
   return (
     <section className="hero" id="hero" ref={ref}>

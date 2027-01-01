@@ -22,12 +22,6 @@ html.js .sec-num.in { opacity: 0.55; transform: none; }
 .cs-orbit.o3,
 .cs-orbit.o3 .cs-chip { animation-duration: 38s; }
 
-/* Labels sit beside the phones instead of covering the screens */
-.fc-a { top: -2%; left: auto; right: calc(100% - 84px); }
-.fc-b { top: 60%; right: auto; left: calc(100% - 76px); }
-.fc-b.ice { top: 74%; }
-.fc-c { bottom: 3%; left: auto; right: calc(100% - 84px); }
-
 /* Cards lift on hover again: the reveal was overriding it */
 html.js .reveal.settled.lift {
   transition:
@@ -44,20 +38,3 @@ html.js .reveal.settled.lift:hover { transform: translateY(-5px); }
 .nav-links a[aria-current="true"] { background: var(--acc-soft); }
 
 .dg { display: inline-block; white-space: pre; }
-
-/* Sample codes stay on one line */
-.p-code { white-space: nowrap; }
-
-@media (max-width: 660px) {
-  .fc-a { top: -16px; right: auto; left: -30px; }
-  .fc-b { display: none; }
-  .fc-c { bottom: 14px; right: auto; left: -30px; }
-}
-@media (max-width: 560px) {
-  .phone-sm .p-row { gap: 7px; padding-inline: 8px; }
-  .phone-sm .p-code { font-size: 12px; letter-spacing: 0; }
-}
-@media (min-width: 981px) and (max-width: 1140px) {
-  .float-chip .sub { display: none; }
-  .fc-b { left: calc(100% - 104px); }
-}

@@ -1,30 +1,14 @@
 import { Link } from 'react-router';
+import { Countdown } from '../art/Countdown.jsx';
+import { Blueprint } from '../blocks/Blueprint.jsx';
 import { CodeDemo } from '../components/CodeDemo.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Details, OpenList, Questions, Section } from '../components/Parts.jsx';
-import { CodesStage } from '../components/Phones.jsx';
+import { Details, Questions, Section } from '../components/Parts.jsx';
+import { CodesPhone, PhoneStage } from '../components/Phones.jsx';
+import { BUILT, LEFT } from '../content/authenticator.js';
 import { QUESTIONS } from '../content/questions.js';
-
-const BUILT = [
-  'Codes that follow RFC 6238',
-  'Adding accounts by camera, QR image or typed key',
-  'Account list, editing, ordering, favorites and trash',
-  'Encrypted issuer names, account names and secrets',
-  'Opening with fingerprint, face or the screen lock',
-  'Auto-lock after 1 minute in the background',
-  'Encrypted backups with their own password',
-];
-
-const LEFT = [
-  'Testing a release build on a real phone',
-  'Settings, protection and license pages',
-  'Dedicated biometric unlock',
-  'Company logos',
-  'Translations',
-  'Accessibility and interface polish',
-];
 
 const DETAILS = [
   ['Codes', 'TOTP, 6 or 8 digits'],
@@ -40,7 +24,7 @@ const questions = QUESTIONS.filter(({ topic }) => topic === 'authenticator');
 export default function Authenticator() {
   return (
     <Page className="tone-ice">
-      <PageHeader kicker="BYNOX Authenticator" title="Sign-in codes, made on your phone." lead="Scan a code once, then get a new sign-in number every 30 seconds. It is a separate app with its own vault and no internet permission." icon="zap">
+      <PageHeader kicker="BYNOX Authenticator" title="Sign-in codes, made on your phone." lead="Scan a code once, then get a new sign-in number every 30 seconds. It is a separate app with its own vault and no internet permission." art={<Countdown />}>
         <span className="badge badge-warn"><Icon name="clock" className="icon icon-sm" />In development</span>
       </PageHeader>
 
@@ -56,7 +40,9 @@ export default function Authenticator() {
                 ))}
               </ul>
             </div>
-            <CodesStage />
+            <PhoneStage labels={[['timer', 'Live countdown'], ['wifi-off', 'Works offline'], ['copy', 'Copy a code']]}>
+              <CodesPhone />
+            </PhoneStage>
           </div>
         </div>
       </section>
@@ -72,7 +58,7 @@ export default function Authenticator() {
       </Section>
 
       <Section side id="progress" kicker="Progress" title="What is left to build." lead="Taken from the project plan. Automatic backups are not planned for the first version.">
-        <OpenList items={LEFT} />
+        <Blueprint items={LEFT} done={BUILT.length} />
       </Section>
 
       <Section side id="questions" kicker="Questions" title="Common questions." extra={<Details items={DETAILS} />}>

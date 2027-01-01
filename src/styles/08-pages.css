@@ -24,18 +24,6 @@ main:focus { outline: none; }
 .page-head h1 { font-size: clamp(2.3rem, 1.2rem + 4vw, 3.5rem); max-width: 18ch; margin: 1.1rem 0; }
 .page-head .lead { max-width: 60ch; }
 .page-head .hero-cta { margin-top: 1.7rem; }
-.page-dial {
-  position: absolute;
-  right: -40px;
-  top: 50%;
-  width: clamp(280px, 34vw, 440px);
-  aspect-ratio: 1;
-  translate: 0 -50%;
-  opacity: 0.7;
-  pointer-events: none;
-}
-.page-dial .cs-core { scale: 0.8; }
-
 /* Long text: guides, privacy policy, terms */
 .doc { display: grid; grid-template-columns: 210px minmax(0, 68ch); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .doc-nav { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; border-left: 1px solid var(--line); }
@@ -144,12 +132,7 @@ main:focus { outline: none; }
   html.js .steps li.reveal::after { scale: 1 0; transition: scale 0.8s var(--ease-out) calc(var(--d, 0ms) + 300ms); }
   html.js .steps li.reveal.in::after { scale: 1 1; }
 }
-/* Beside a long title the drawing needs more room than the dial. */
-@media (max-width: 1023px) {
-  .page-art { display: none; }
-}
 @media (max-width: 980px) {
-  .page-dial { display: none; }
   .doc { grid-template-columns: 1fr; }
   .doc-nav { display: none; }
 }
@@ -235,13 +218,6 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 .code-demo .gen-tog[aria-pressed="true"] { background: color-mix(in srgb, var(--acc2-soft) 50%, transparent); }
 .code-value { min-height: 0; font-size: 2.2rem; font-weight: 600; color: var(--acc); }
 
-/* Plain facts on the page background */
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); }
-.bento + .facts { margin-top: clamp(2.4rem, 5vw, 3.6rem); }
-.facts > div { padding-top: 1.1rem; border-top: 1px solid var(--line); }
-.facts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.facts dt { font-weight: 600; margin-bottom: 0.35rem; }
-.facts dd { font-size: 0.93rem; color: var(--ink-2); }
 
 .two { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
 .details { margin-top: 1.6rem; }
@@ -250,9 +226,6 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 .details dd { color: var(--ink-2); }
 .more { margin-top: 1.6rem; }
 .steps + .notice { margin-top: 2.4rem; max-width: 820px; }
-/* Unfinished things as plain lines */
-.open-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); }
-.open-list li { padding: 0.95rem 0; border-top: 1px solid var(--line); color: var(--ink-2); }
 
 /* Support */
 .answers { padding-top: 0; }
@@ -272,12 +245,6 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
   .yn.sides .yn-col + .yn-col { border-top: 0; border-left: 1px solid var(--line); }
 }
 .hint { font-size: 0.86rem; color: var(--ink-3); }
-.releases { display: grid; gap: 1.6rem; }
-.release { padding: clamp(1.6rem, 3vw, 2.3rem); }
-.release header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 1.6rem; }
-.release header h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); margin-right: 0.4rem; }
-.release time { color: var(--ink-3); font-size: 0.93rem; }
-.release .more { margin-top: 0.8rem; }
 
 /* A page with little on it still fills the screen */
 .short { min-height: 72svh; display: grid; align-items: center; }
@@ -287,10 +254,11 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 .mark-yes .icon { color: var(--acc); }
 .mark-no .icon { color: var(--ink-3); }
 
-/* Real screenshots. The frame is plain on purpose, so they never look like the drawn phones */
+/* The drawn settings screens */
 .screens { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.2rem); }
-.screens img { width: 100%; border-radius: 20px; border: 1px solid var(--glass-line-strong); }
-.screens p { margin-top: 0.8rem; font-size: 0.93rem; }
+.screens-phone { width: min(264px, 100%); margin-inline: auto; }
+.screens p { margin-top: 1.3rem; font-size: 0.93rem; text-align: center; }
+.screens-caption { justify-content: center; margin-top: 2rem; }
 
 /* The menu opens before the links would wrap */
 @media (max-width: 1080px) {
@@ -300,7 +268,6 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 @media (max-width: 980px) {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .scroll-cue { display: none; } /* it would cover the caption under the instrument */
-  .facts, .facts-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .answer-group { grid-template-columns: minmax(0, 1fr); gap: 0.8rem; }
   .two { grid-template-columns: minmax(0, 1fr); }
   .two > .section-head { margin-bottom: 0; }
@@ -314,11 +281,12 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 @media (max-width: 660px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
   .gen-row label { min-width: 4.5rem; }
-  .facts, .facts-4, .open-list, .contact { grid-template-columns: minmax(0, 1fr); }
-  .facts { gap: 1.4rem; }
+  .contact { grid-template-columns: minmax(0, 1fr); }
   .table th, .table td { padding-inline: 0.9rem; }
-  .screens { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.8rem; }
-  .screens li { flex: 0 0 74%; scroll-snap-align: start; }
+  /* One whole phone in the middle. The row runs to both edges of the screen, where the next phone shows that it can be swiped. */
+  .screens { --w: min(264px, 72vw); --gutter: max(20px, 4.5vw); display: flex; gap: 1.6rem; margin: -1.5rem calc(var(--gutter) * -1) 0; padding: 1.5rem calc(50% + var(--gutter) - var(--w) / 2) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .screens::-webkit-scrollbar { display: none; }
+  .screens li { flex: 0 0 var(--w); scroll-snap-align: center; }
 }
 @media (max-width: 560px) {
   .footer-grid { grid-template-columns: 1fr; }
@@ -335,13 +303,20 @@ html.still .cs-sweep { opacity: 0.4; }
 /* ============================================================
    The drawing at the top of the privacy policy
    ============================================================ */
-.page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 440px); translate: 0 -50%; pointer-events: none; }
-.page-head .page-art ~ .lead { max-width: 29rem; }
-.dg { display: block; width: 100%; height: auto; overflow: visible; }
-.dg stop { stop-color: var(--acc); }
+/* Above the text on phones and tablets. A long title and the drawing need 1024px side by side. */
+.page-art { width: min(100%, 440px); margin-bottom: 1.5rem; pointer-events: none; }
+@media (max-width: 1023px) {
+  .page-head { padding-top: calc(var(--nav-h) + 12px); }
+}
+@media (min-width: 1024px) {
+  .page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 440px); margin: 0; translate: 0 -50%; }
+  .page-head .lead { max-width: 29rem; }
+}
+.gate { display: block; width: 100%; height: auto; overflow: visible; }
+.gate stop { stop-color: var(--acc); }
 .dg-glow { opacity: 0.14; }
-.dg .cs-rings { transform-box: fill-box; transform-origin: center; }
-.dg :is(.dg-calm, .dg-lit) { stroke-linecap: round; stroke-width: 1.5; }
+.gate .cs-rings { transform-box: fill-box; transform-origin: center; }
+.gate :is(.dg-calm, .dg-lit) { stroke-linecap: round; stroke-width: 1.5; }
 .dg-calm { stroke: var(--acc); opacity: 0.5; }
 .dg-lit { stroke: var(--acc); stroke-width: 2; }
 .dg-icon { width: 100%; height: 100%; color: var(--acc); }
@@ -358,7 +333,7 @@ html.still .cs-sweep { opacity: 0.4; }
 .dg-label[data-lit] text { fill: var(--acc-2); }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .dg:not(.ready) { visibility: hidden; }
+  html.js .gate:not(.ready) { visibility: hidden; }
   @keyframes dg-rise { from { translate: 0 26px; opacity: 0; } }
   @keyframes dg-leave { from { translate: -18px 0; opacity: 0; } }
   .dg-phone { animation: dg-rise 0.9s var(--spring) 0.4s backwards; }

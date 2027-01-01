@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { canMove, hasMouse } from '../motion/env.js';
+import { canMove } from '../motion/env.js';
 import { sleep, wake, watchScroll } from '../motion/frame.js';
+import { watchPointer } from '../motion/pointer.js';
+import { held, turning } from '../motion/turn.js';
 import { Icon } from './Icon.jsx';
 
 // What the app sends, each through its own opening. An angle of 0 points to the right.
@@ -105,10 +107,11 @@ export function DataGate() {
     const flights = VAULT.map((_, i) => ({ angle: aim(i), round: -1 }));
     let hits = [];
     let pointer = null; // its direction, while it is near
-    let time = 0;
+    let time = turning() ? 7 : 0; // finished, if another drawing turns into it
     let visible = false;
 
     const step = (dt) => {
+      if (held() && dt) return visible;
       time += dt;
       hits = hits.map(([angle, ago]) => [angle, ago + dt]).filter(([, ago]) => ago < 1.6);
 
@@ -164,22 +167,18 @@ export function DataGate() {
     const leave = () => (pointer = null);
     // The page can move away under a pointer that rests.
     const stop = watchScroll(leave);
-    if (hasMouse()) {
-      head.addEventListener('pointermove', move);
-      head.addEventListener('pointerleave', leave);
-    }
+    const letGo = watchPointer(head, move, leave);
     return () => {
       watch.disconnect();
       stop();
       sleep(step);
-      head.removeEventListener('pointermove', move);
-      head.removeEventListener('pointerleave', leave);
+      letGo();
     };
   }, []);
 
   const { wide, high } = PHONE;
   return (
-    <svg ref={ref} className="dg" viewBox="-146 -146 426 292" fill="none" aria-hidden="true">
+    <svg ref={ref} className="gate" viewBox="-146 -146 426 292" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="dg-glow">
           <stop offset="0" />

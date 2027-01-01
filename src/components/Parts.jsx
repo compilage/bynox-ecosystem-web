@@ -56,23 +56,10 @@ export function Table({ label, head, rows, first }) {
   );
 }
 
-/** Short facts as plain text on the page background. */
-export function Facts({ items, first }) {
+/** Things in order. `across` puts them side by side where there is room. */
+export function Steps({ items, first, across }) {
   return (
-    <dl className={items.length % 4 ? 'facts' : 'facts facts-4'} data-stagger={first ? undefined : ''}>
-      {items.map(([term, text]) => (
-        <div key={term}>
-          <dt>{term}</dt>
-          <dd>{text}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-export function Steps({ items, first }) {
-  return (
-    <ol className="steps" data-stagger={first ? undefined : ''}>
+    <ol className={across ? 'steps steps-across' : 'steps'} data-stagger={first ? undefined : ''}>
       {items.map(([title, text], i) => (
         <li key={title} {...(first && enter(first, 520 + i * 70))}>
           <h3>{title}</h3>
@@ -109,16 +96,5 @@ export function Questions({ items }) {
         </details>
       ))}
     </div>
-  );
-}
-
-/** Things that are not finished, as plain lines. */
-export function OpenList({ items }) {
-  return (
-    <ul className="open-list" data-stagger>
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
-    </ul>
   );
 }

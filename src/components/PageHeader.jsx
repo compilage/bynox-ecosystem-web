@@ -1,28 +1,15 @@
-import { Icon } from './Icon.jsx';
+import { useRef } from 'react';
+import { useTurn } from '../motion/turn.js';
 import { Words } from './Words.jsx';
 
-/** The top of every inner page. The dial is the home instrument with one page icon in its core. `art` replaces it with a drawing. */
-export function PageHeader({ kicker, title, lead, icon, art, children }) {
+/** The top of every inner page. `art` is the drawing beside the text, or above it on phones. */
+export function PageHeader({ kicker, title, lead, art, children }) {
+  const drawing = useRef(null);
+  useTurn(drawing, ':scope > svg');
   return (
     <section className="page-head">
       <div className="wrap">
-        {art && <div className="page-art">{art}</div>}
-        {icon && (
-          <div className="page-dial" aria-hidden="true">
-            <svg className="cs-rings" viewBox="0 0 520 520" fill="none">
-              <circle className="rr r1" cx="260" cy="260" r="236" />
-              <circle className="rr r3" cx="260" cy="260" r="156" />
-              <circle className="rs" cx="260" cy="260" r="196" />
-            </svg>
-            <div className="cs-core">
-              <div className="cs-hex">
-                <span className="hex-inner">
-                  <Icon name={icon} />
-                </span>
-              </div>
-            </div>
-          </div>
-        )}
+        <div className="page-art" ref={drawing}>{art}</div>
         <p className="kicker" data-enter>
           {kicker}
         </p>

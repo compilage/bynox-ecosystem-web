@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
-import autofill from '../assets/screens/autofill.webp';
-import languages from '../assets/screens/languages.webp';
-import pin from '../assets/screens/pin.webp';
+import { Combination } from '../art/Combination.jsx';
+import { Toolbench } from '../blocks/Toolbench.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Details, Facts, Questions, Section, Steps, Table } from '../components/Parts.jsx';
-import { VaultStage } from '../components/Phones.jsx';
+import { Details, Questions, Section, Steps, Table } from '../components/Parts.jsx';
+import { PhoneStage, VaultPhone } from '../components/Phones.jsx';
+import { SettingsPhones } from '../components/SettingsScreens.jsx';
 import { PLANS } from '../content/plans.js';
 import { QUESTIONS } from '../content/questions.js';
 import { PLAY_URL } from '../lib/links.js';
@@ -45,12 +45,6 @@ const START = [
   ['Turn on automatic backups', 'They are off at first. Choose a folder and a schedule: daily, weekly or monthly.'],
 ];
 
-const SCREENS = [
-  { src: pin, name: 'PIN unlock', alt: 'PIN setup with a number pad' },
-  { src: autofill, name: 'Autofill settings', alt: 'Autofill settings, with the service, Offer Save and Fill Protection on' },
-  { src: languages, name: 'Languages, in beta', alt: 'Language list with English, Hindi, Bhojpuri, Russian and Korean' },
-];
-
 const DETAILS = [
   ['Version', '3.0.0'],
   ['Android', '8.0 (Oreo) or later'],
@@ -68,7 +62,7 @@ export default function PasswordManager() {
         kicker="BYNOX Password Manager"
         title="Your logins and cards, on your phone."
         lead="An offline-first Android vault for the passwords and payment cards you use every day. No account, and no cloud sync."
-        icon="vault"
+        art={<Combination />}
       >
         <a className="btn btn-primary btn-lg" href={PLAY_URL}><Icon name="download" />Get it on Google Play</a>
         <Link className="btn btn-ghost btn-lg" to="#plans"><Icon name="layers" />Compare Free and Premium</Link>
@@ -91,7 +85,9 @@ export default function PasswordManager() {
                 <Link className="btn btn-ghost" to="/#generator"><Icon name="wand-sparkles" />Try the password generator</Link>
               </div>
             </div>
-            <VaultStage />
+            <PhoneStage labels={[['wifi-off', 'Works offline'], ['lock', 'Encrypted'], ['zap', 'Autofill']]}>
+              <VaultPhone />
+            </PhoneStage>
           </div>
         </div>
       </section>
@@ -106,29 +102,20 @@ export default function PasswordManager() {
             </div>
           ))}
         </div>
-        <Facts items={MORE} />
+        <Toolbench items={MORE} />
       </Section>
 
-      <section className="section-tight" id="start">
-        <div className="wrap two">
-          <div className="section-head">
-            <p className="kicker reveal">First steps</p>
-            <h2>Ready in four steps.</h2>
-            <p className="lead reveal">Moving from an old phone? Choose restore on the first setup screens instead. <Link to="/backups">How to move your vault</Link>.</p>
-          </div>
-          <Steps items={START} />
-        </div>
-      </section>
+      <Section
+        id="start"
+        kicker="First steps"
+        title="Ready in four steps."
+        lead={<>Moving from an old phone? Choose restore on the first setup screens instead. <Link to="/backups">How to move your vault</Link>.</>}
+      >
+        <Steps across items={START} />
+      </Section>
 
-      <Section id="screens" kicker="Real screens" title="See the real app." lead="Settings screens, with no vault data in them.">
-        <ul className="screens" data-stagger tabIndex={0} aria-label="App screenshots">
-          {SCREENS.map(({ src, name, alt }) => (
-            <li key={name}>
-              <img src={src} alt={alt} width="720" height="1095" loading="lazy" />
-              <p>{name}</p>
-            </li>
-          ))}
-        </ul>
+      <Section id="screens" kicker="Inside the app" title="Set it up your way." lead="Three settings screens, drawn from version 3.0.0.">
+        <SettingsPhones />
       </Section>
 
       <Section id="plans" kicker="Free and Premium" title="Free to use. Pay once for Premium." lead="Premium is a one-time purchase through Google Play, not a subscription. Google Play shows the price in your currency.">

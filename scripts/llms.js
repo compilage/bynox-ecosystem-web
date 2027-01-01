@@ -25,7 +25,7 @@ About this website:
 - The text of every page is in its HTML. Only the live samples, such as the password generator, need JavaScript. Each page also has the Markdown copy listed below. Take \`index.md\` off an address to get the page for people.
 - The design is a dark or light theme, following the visitor's system, with teal for the Password Manager and ice blue for the Authenticator.
 - Sections appear while the visitor scrolls. For a full-page screenshot, turn on reduced motion and keep a normal window size, such as 1440 × 900. Everything is then visible at once.
-- The phones on the pages are drawings with sample data. The only real app screenshots are the settings screens on the Password Manager page.
+- The phones on the pages are drawings with sample data, made after the real screens. There are no real screenshots on the site.
 - The password generator and the sample code run in the browser. Nobody can open a vault on this website.
 
 ## Pages
