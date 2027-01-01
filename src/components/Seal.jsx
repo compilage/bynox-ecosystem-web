@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { canMove } from '../motion/env.js';
 import { follow, sleep, wake } from '../motion/frame.js';
 import { watchPointer } from '../motion/pointer.js';
+import { held, turning } from '../motion/turn.js';
 import { Icon } from './Icon.jsx';
 
 const LINES = 7; // in each band
@@ -70,11 +71,12 @@ export function Seal() {
 
     const head = svg.closest('section');
     const eye = { at: 0, goalAt: 0, near: 0, goal: 0 };
-    let time = 0;
+    let time = turning() ? 3 : 0; // finished, if another drawing turns into it
     let drawn = -1;
     let visible = false;
 
     const step = (dt) => {
+      if (held() && dt) return visible;
       time += dt;
       // The shortest way round to the pointer.
       const turn = Math.atan2(Math.sin(eye.goalAt - eye.at), Math.cos(eye.goalAt - eye.at));

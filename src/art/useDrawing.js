@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { canMove } from '../motion/env.js';
 import { follow, sleep, wake } from '../motion/frame.js';
 import { watchPointer } from '../motion/pointer.js';
+import { held, turning } from '../motion/turn.js';
 
 const FRAME = 1 / 65; // fast screens do not need more drawings than this
 const AROUND = 60; // how far outside the drawing the pointer still counts
@@ -22,7 +23,7 @@ export const bell = (distance, width) => Math.exp(-((distance / width) ** 2));
 /**
  * Runs a drawing at the top of a page. `setup(svg)` returns `draw({ time, dt, x, y, near })`: the seconds since the
  * start, the pointer in the drawing's own units, and how present the pointer is, from 0 to 1.
- * It rests off screen. Without motion it is drawn once, as it looks at the second `still`.
+ * It rests off screen. When another drawing turns into it, it starts as it looks at `still`. Without motion it is drawn once, as it looks at the second `still`.
  */
 export function useDrawing(setup, still) {
   const ref = useRef(null);
@@ -43,6 +44,7 @@ export function useDrawing(setup, still) {
     let visible = false;
 
     const step = (dt) => {
+      if (held()) return visible;
       waited += dt;
       if (waited < FRAME) return visible;
       pen.dt = Math.min(waited, 0.05);
@@ -54,7 +56,10 @@ export function useDrawing(setup, still) {
       draw(pen);
       return visible;
     };
-    step(0);
+    if (turning()) {
+      pen.time = still;
+      draw(pen);
+    } else step(0);
     const watch = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) wake(step);

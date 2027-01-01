@@ -4,6 +4,11 @@
 .art { display: block; width: 100%; height: auto; overflow: visible; }
 /* Without this the browser lays text out again for each new size of the shape around it */
 .art text { text-rendering: geometricPrecision; }
+/* One drawing turns into the next (motion/turn.js). The new one is finished from the start, so it has no entrance. */
+.turn { position: absolute; inset: 0 0 auto; height: 0; z-index: 5; pointer-events: none; }
+.turn > * { position: absolute; }
+.turned :is(.dg-phone, .dg-label, .seal-core, .seal-label), .cs-rings.turned, .hero-visual:has(.turned) { animation: none; }
+.hero-visual:has(.turned) { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: no-preference) {
   html.js .art:not(.ready) { visibility: hidden; }
 }

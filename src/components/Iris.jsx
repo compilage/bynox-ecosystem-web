@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { canMove, hasMouse } from '../motion/env.js';
 import { follow, sleep, wake } from '../motion/frame.js';
+import { held, turning } from '../motion/turn.js';
 
 const LINES = 34;
 const EDGE = 97; // where the lines end, in a drawing 200 wide
@@ -43,11 +44,12 @@ export function Iris() {
     const svg = ref.current;
     if (!canMove()) return;
     const [back, front, ...dots] = svg.querySelectorAll('path, circle');
-    const now = { ...REST, grow: 0, open: 1 };
+    const now = turning() ? { ...REST, time: 3 } : { ...REST, grow: 0, open: 1 };
     let near = 0;
     let visible = false;
 
     const step = (dt) => {
+      if (held() && dt) return visible;
       now.time += dt;
       now.grow = Math.max(now.grow, 1 - (1 - Math.min(Math.max(now.time - 0.5, 0) / 1.5, 1)) ** 4);
       const breath = 0.22 + 0.16 * Math.sin(now.time * 0.7);

@@ -22,7 +22,8 @@ Product facts come only from `BYNOX_ECOSYSTEM.md`.
 - `src/art/`: the drawing at the top of each inner page. `useDrawing.js` runs them. For a new release, add its mountain
   in `Ridges.jsx`
 - `src/content/`: questions and answers, and the Free and Premium table
-- `src/motion/`: motion logic. `frame.js` is one shared loop that stops when nothing moves
+- `src/motion/`: motion logic. `frame.js` is one shared loop that stops when nothing moves, and
+  `turn.js` turns the drawing of one page into the drawing of the next
 - `src/styles/00` to `07`: the approved styles, with small changes for speed. `08-pages.css` adds the inner pages and this site's own parts,
   and `09-showcase.css` the app showcase and small movements. `10-art.css` styles the drawings
 

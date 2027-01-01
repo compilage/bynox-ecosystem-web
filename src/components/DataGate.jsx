@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { canMove } from '../motion/env.js';
 import { sleep, wake, watchScroll } from '../motion/frame.js';
 import { watchPointer } from '../motion/pointer.js';
+import { held, turning } from '../motion/turn.js';
 import { Icon } from './Icon.jsx';
 
 // What the app sends, each through its own opening. An angle of 0 points to the right.
@@ -106,10 +107,11 @@ export function DataGate() {
     const flights = VAULT.map((_, i) => ({ angle: aim(i), round: -1 }));
     let hits = [];
     let pointer = null; // its direction, while it is near
-    let time = 0;
+    let time = turning() ? 7 : 0; // finished, if another drawing turns into it
     let visible = false;
 
     const step = (dt) => {
+      if (held() && dt) return visible;
       time += dt;
       hits = hits.map(([angle, ago]) => [angle, ago + dt]).filter(([, ago]) => ago < 1.6);
 
