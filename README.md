@@ -25,7 +25,7 @@ Product facts come only from `BYNOX_ECOSYSTEM.md`.
 - `src/motion/`: motion logic. `frame.js` is one shared loop that stops when nothing moves, and
   `turn.js` turns the drawing of one page into the drawing of the next
 - `src/styles/00` to `07`: the approved styles, with small changes for speed. `08-pages.css` adds the inner pages and this site's own parts,
-  and `09-showcase.css` the app showcase and small movements. `10-art.css` styles the drawings
+  and `09-showcase.css` the apps on Home and small movements. `10-art.css` styles the drawings
 
 `src/pages/Privacy.jsx` is the privacy policy that Google Play links to. When the app collects something new, change it and
 its date first, together with the Data safety form in Play Console.
@@ -33,17 +33,17 @@ its date first, together with the Data safety form in Play Console.
 
 To add a page, add it to `src/routes.js`, `src/main.jsx` and `src/prerender.jsx`, and wrap it in `<Page>`.
 
-## The app showcase on Home
+## The apps on Home
 
-One drawn phone plays both apps while its stage stays in view.
+Each app has one drawn phone, a few facts and a link to its page. Details belong on the app pages.
 
-- `src/content/apps.js`: the text, the steps and the labels beside the phone
-- `src/components/StoryPhone.jsx`: the phone's screens, and the rows that move from one screen to the next
-- `src/motion/usePinnedSteps.js`: turns scrolling, or a tap on a tab or feature, into a step
-- `src/motion/useFittedPhone.js`: scales the drawn phone so that all of it is in view
-- `src/styles/09-showcase.css`: the layout and every transition
-
-On very low screens and with reduced motion the stage is not pinned, and its buttons change the step.
+- `src/components/AppScreens.jsx`: the home screens of both apps. The Password Manager is drawn after screenshots of
+  version 3.0.0, the Authenticator after its code, both with sample data. Update them when the apps change
+- `src/styles/09-showcase.css`: the layout, and the apps' own colors for the light and the dark theme
+- `src/content/authenticator.js`: what the Authenticator can do and what is left. The Authenticator page lists it, and the
+  line under "Availability" on Home counts it
+- `merriweather.woff2` and `roboto-slab.woff2` in `src/assets/fonts/` are the apps' fonts, cut down to basic Latin letters.
+  Text in the drawn screens can only use those
 
 ## Motion
 

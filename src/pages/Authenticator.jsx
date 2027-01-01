@@ -7,26 +7,8 @@ import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Details, Questions, Section } from '../components/Parts.jsx';
 import { CodesStage } from '../components/Phones.jsx';
+import { BUILT, LEFT } from '../content/authenticator.js';
 import { QUESTIONS } from '../content/questions.js';
-
-const BUILT = [
-  'Codes that follow RFC 6238',
-  'Adding accounts by camera, QR image or typed key',
-  'Account list, editing, ordering, favorites and trash',
-  'Encrypted issuer names, account names and secrets',
-  'Opening with fingerprint, face or the screen lock',
-  'Auto-lock after 1 minute in the background',
-  'Encrypted backups with their own password',
-];
-
-const LEFT = [
-  'Testing a release build on a real phone',
-  'Settings, protection and license pages',
-  'Dedicated biometric unlock',
-  'Company logos',
-  'Translations',
-  'Accessibility and interface polish',
-];
 
 const DETAILS = [
   ['Codes', 'TOTP, 6 or 8 digits'],

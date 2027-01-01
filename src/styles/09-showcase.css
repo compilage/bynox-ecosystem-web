@@ -1,383 +1,171 @@
 /* ============================================================
-   The app showcase on Home, and small movements for the whole site.
-   One phone plays both apps. data-step on .ap-pin and data-on on the parts
-   choose what shows; the movement between steps is all CSS transitions.
+   BYNOX: Home's two apps, the availability lines and small movements
    ============================================================ */
 
-/* ---------- Stage ---------- */
+/* ---------- The apps: two halves, each with its phone ---------- */
 
-.ap-pin {
-  --k: 0.9;
-  --pair: 0.84;
-  display: grid;
-  grid-template: "tabs tabs" auto "copy stage" minmax(0, 1fr) "foot foot" auto / minmax(0, 0.92fr) minmax(0, 1.08fr);
-  border-color: transparent;
-}
-.ap-pin::before { opacity: 0.3; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.duo-app { --tone: var(--acc); --light: var(--acc-glow); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; }
+.duo-app.soon { --tone: var(--c-warn); --light: var(--acc2-glow); grid-template-columns: auto minmax(0, 1fr); }
+.duo-app:not(.soon) .duo-copy { order: -1; }
 
-/* The edge, glow and corner marks, once in teal and once in ice. Crossfading two finished layers is much
-   lighter than changing the accent colour, which made the browser restyle everything inside. */
-.ap-frame { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 44px var(--acc-glow); }
-.ap-frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(140deg, var(--acc-line), rgba(116, 203, 232, 0.20) 42%, var(--glass-line-strong) 72%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-:is(.ap-frame, .ap-panel, .ap-label).ice { --acc: var(--acc-2); --acc-soft: var(--acc2-soft); --acc-line: var(--acc2-line); --acc-glow: var(--acc2-glow); }
-.ap-frame.ice, .ap-pin[data-app="codes"] > .ap-frame { opacity: 0; }
-.ap-pin[data-app="codes"] > .ap-frame.ice { opacity: 1; }
-.ap-short { display: none; }
-
-.ap-tabs { grid-area: tabs; display: flex; gap: 0.4rem; padding: 0.7rem 0.8rem 0; border-bottom: 1px solid var(--glass-line); }
-.ap-tab {
+.duo-stage { --w: 264px; position: relative; width: var(--w); perspective: 1300px; }
+.duo-stage::before { content: ""; position: absolute; inset: -14% -34%; background: radial-gradient(closest-side, var(--light), transparent); pointer-events: none; }
+.duo-phone {
+  --lean: 13deg;
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0 1rem 0.4rem;
-  border: 0;
-  border-radius: 10px 10px 0 0;
-  background: none;
-  color: var(--ink-2);
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.3s;
-  --line-on: var(--acc);
+  padding: 8px;
+  border-radius: 44px;
+  background: linear-gradient(165deg, #2A3639, #0A0F11 45%, #05080A);
+  box-shadow: var(--shadow-2), inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: rotateY(var(--lean));
 }
-.ap-tab:nth-child(2) { --line-on: var(--acc-2); }
-.ap-tab .icon { width: 16px; height: 16px; }
-.ap-tab:hover, .ap-tab[aria-pressed="true"] { color: var(--ink); }
-.ap-tab[aria-pressed="true"] .icon { color: var(--line-on); }
-.ap-tab::before, .ap-line { content: ""; position: absolute; left: 1rem; right: 1rem; bottom: -1px; height: 2px; border-radius: 2px; }
-.ap-tab::before { background: var(--glass-line); opacity: 0; transition: opacity 0.3s; }
-.ap-tab:hover::before { opacity: 1; }
-.ap-line { background: var(--line-on); transform: scaleX(0); transform-origin: left; will-change: transform; }
-.ap-tab[aria-pressed="true"] .ap-line { transform: none; }
+.soon .duo-phone { --lean: -13deg; }
+.duo-phone::after { content: ""; position: absolute; right: -2px; top: 24%; width: 2px; height: 10%; border-radius: 0 2px 2px 0; background: #26333A; }
+.soon .duo-phone::after { right: auto; left: -2px; border-radius: 2px 0 0 2px; }
 
-/* ---------- Text ---------- */
+.duo-state { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.7rem; color: var(--tone); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; }
+.duo-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.soon .duo-state::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.duo-copy h3 { margin-bottom: 0.5rem; font-size: clamp(1.55rem, 2.3vw, 1.95rem); line-height: 1.12; }
+.duo-job { color: var(--ink-2); }
+.duo-facts { list-style: none; margin: 1.3rem 0 1.6rem; padding: 0; }
+.duo-facts li { padding: 0.55rem 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.92rem; }
+.duo-facts li:last-child { border-bottom: 1px solid var(--line); }
+.duo-copy .btn { padding-inline: 1rem; white-space: nowrap; }
+.duo-caption { justify-content: center; margin-top: 2.4rem; }
 
-.ap-copy { grid-area: copy; display: grid; padding: clamp(1.3rem, 2.6vw, 2.4rem); padding-right: 0; }
-.ap-panel { grid-area: 1 / 1; align-self: center; min-width: 0; }
-.ap-panel:not([data-place="on"]) { visibility: hidden; opacity: 0; }
-.ap-panel .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-.ap-panel h3 { margin-bottom: 0.7rem; }
-.ap-panel > p { font-size: 0.97rem; max-width: 30rem; }
-.ap-list { list-style: none; padding: 0; margin-top: 1.3rem; max-width: 28rem; }
-.ap-list li { position: relative; padding-left: 1.1rem; }
-.ap-list li::before, .ap-list li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--glass-line-strong); }
-.ap-list li::after { background: var(--acc); transform: scaleY(0); transform-origin: top; }
-.ap-list li[data-on="true"]::after { transform: none; }
-.ap-list button { display: block; width: 100%; min-height: 40px; padding: 0.45rem 0; border: 0; background: none; text-align: left; font-weight: 600; font-size: 1rem; color: var(--ink-2); cursor: pointer; }
-.ap-list button:hover, .ap-list li[data-on="true"] button { color: var(--ink); }
-.ap-more { display: grid; grid-template-rows: 0fr; }
-.ap-more p { overflow: hidden; font-size: 0.92rem; }
-.ap-list li[data-on="true"] .ap-more { grid-template-rows: 1fr; }
-.ap-list li[data-on="true"] .ap-more p { padding-bottom: 0.6rem; }
-.ap-list li:not([data-on="true"]) .ap-more p { visibility: hidden; }
-/* With enough room every feature keeps its description, so nothing below it has to move */
-@media (min-width: 981px) and (min-height: 821px) {
-  .ap-list li .ap-more.ap-more { grid-template-rows: 1fr; }
-  .ap-list li .ap-more.ap-more p { visibility: visible; padding-bottom: 0.6rem; }
-  .ap-list li:not([data-on="true"]) .ap-more p { color: var(--ink-3); }
+/* ---------- The app screens. The colors are the apps' own, in light and dark. ---------- */
+
+.app-screen {
+  --page: #111820; --mist-a: #1A3A44; --mist-b: #22303C; --glow: 0.14;
+  --panel: #1A2630; --card-1: #223039; --card-2: #1B2731; --card: #1D2933; --edge: rgba(84, 200, 181, 0.16); --divide: rgba(255, 255, 255, 0.12);
+  --on: #EBF5F7; --off: #B2BEC3; --faint: #99A7AD; --quiet: #A4B2B8; --brand: #54C8B5; --tile: #263D45; --tile-edge: rgba(84, 200, 181, 0.12);
+  --health: #34D399; --health-rest: rgba(84, 200, 181, 0.12); --bar: #0E2131; --bar-edge: rgba(255, 255, 255, 0.16); --bar-on: rgba(84, 200, 181, 0.16);
+  --fab: #17495A; --fab-edge: rgba(84, 200, 181, 0.40); --round: rgba(144, 164, 174, 0.10); --round-edge: rgba(144, 164, 174, 0.20); --pill: rgba(84, 200, 181, 0.14); --pill-edge: rgba(84, 200, 181, 0.24); --hurry: #FFB347;
+  display: block;
+  width: 100%;
+  border-radius: 36px;
+  text-rendering: geometricPrecision;
 }
-.ap-points { display: grid; gap: 0.8rem; }
-.ap-points li { display: flex; gap: 0.7rem; padding: 0; color: var(--ink-2); font-size: 0.92rem; }
-.ap-points li::before, .ap-points li::after { display: none; }
-.ap-points b { display: block; color: var(--ink); font-size: 1rem; }
-.ap-points .icon { width: 17px; height: 17px; margin-top: 0.25rem; color: var(--acc); }
-.ap-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
-
-/* ---------- Phones ---------- */
-
-.ap-stage {
-  grid-area: stage;
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  overflow: clip;
+[data-theme="light"] .app-screen {
+  --page: #F4F8F9; --mist-a: #CFE5E4; --mist-b: #D6DFE3; --glow: 0.12;
+  --panel: #F8FBFC; --card-1: #FFFFFF; --card-2: #F2F7F8; --card: #FFFFFF; --edge: #D9E5E6; --divide: rgba(12, 28, 34, 0.10);
+  --on: #0C1C22; --off: #52636A; --faint: #5C6F76; --quiet: #64748B; --brand: #167C80; --tile: #EAF2F4; --tile-edge: #D9E5E7;
+  --health: #1F6E35; --health-rest: #DDEBEB; --bar: #F7FBFC; --bar-edge: #D2E0E2; --bar-on: #D5E8E8;
+  --fab: #3B7685; --fab-edge: rgba(26, 95, 114, 0.28); --round: #F0F4F2; --round-edge: #DCE3E3; --pill: #E5F3F4; --pill-edge: rgba(22, 124, 128, 0.20); --hurry: #9A6100;
 }
-/* Two glows, one per app. They crossfade, which is much lighter than animating the accent itself. */
-.ap-stage::before, .ap-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(58% 50% at 50% 45%, var(--acc-glow), transparent 72%); }
-.ap-stage::after { background: radial-gradient(58% 50% at 50% 45%, var(--acc2-glow), transparent 72%); opacity: 0; }
-.ap-pin[data-app="codes"] .ap-stage::before { opacity: 0; }
-.ap-pin[data-app="codes"] .ap-stage::after { opacity: 1; }
-.ap-phones { --tall: 610; position: relative; width: calc(296px * var(--k)); height: calc(var(--tall) * 1px * var(--k)); will-change: transform; }
-.ap-device { position: absolute; inset: 0; transform-style: preserve-3d; }
-.ap-device .phone { width: 296px; aspect-ratio: 296 / var(--tall); box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05); transform: scale(var(--k)); transform-origin: 0 0; }
-.ap-front { transform: rotate(1.6deg); }
-.ap-pin[data-step="1"] .ap-front { transform: rotate(-1.2deg); }
-.ap-pin[data-step="2"] .ap-front { transform: rotate(0.8deg) scale(1.02); }
-.ap-pin[data-step="3"] .ap-front { transform: rotate(-1.6deg); }
-.ap-pin[data-step="4"] .ap-front { transform: rotate(1deg) scale(1.02); }
-.ap-back { opacity: 0; visibility: hidden; transform: scale(0.74); }
-.ap-pin[data-step="5"] .ap-front { transform: translateX(calc(var(--pair) * 56%)) scale(var(--pair)) rotate(2.4deg); }
-.ap-pin[data-step="5"] .ap-back { opacity: 1; visibility: visible; transform: translateX(calc(var(--pair) * -56%)) scale(var(--pair)) rotate(-2.4deg); }
-.ap-pin .stage3d.in .ap-back .pw-main, .ap-pin .stage3d.in .ap-back .p-app > * { animation: none; }
+.app-screen text { fill: var(--on); }
+.app-screen .serif { font-family: "Merriweather", Georgia, serif; font-weight: 500; }
+.app-screen .slab { font-family: "Roboto Slab", Georgia, serif; letter-spacing: 0.02em; }
+.app-screen .digit { font-family: var(--font-mono); font-weight: 600; }
+.app-screen .mid { text-anchor: middle; }
+.app-screen .medium { font-weight: 500; }
+.app-screen .bold { font-weight: 700; }
+.app-screen .eyebrow { letter-spacing: 0.8px; }
+.app-screen .ink { fill: var(--on); }
+.app-screen .soft { fill: var(--off); }
+.app-screen .hint { fill: var(--faint); }
+.app-screen .brand { fill: var(--brand); stroke: var(--brand); }
+.app-screen text.brand { stroke: none; }
+.app-screen .quiet { fill: var(--quiet); stroke: var(--quiet); }
+.app-screen .white { fill: #FFFFFF; }
+.app-screen .gl > :not(.line) { stroke: none; }
+.app-screen .line { fill: none; }
+.app-screen .lens { fill: #05080A; }
+.app-screen .page { fill: var(--page); }
+.app-screen .mist-a { stop-color: var(--mist-a); }
+.app-screen .mist-b { stop-color: var(--mist-b); }
+.app-screen .mist-c { stop-color: color-mix(in srgb, var(--brand) calc(var(--glow) * 100%), transparent); }
+.app-screen .g1 { stop-color: var(--card-1); stop-opacity: 0.95; }
+.app-screen .g2 { stop-color: var(--card-2); stop-opacity: 0.84; }
+.app-screen .panel { fill: var(--panel); fill-opacity: 0.94; stroke: var(--edge); stroke-width: 2; }
+.app-screen .glass-card { fill: url(#as-glass); stroke: var(--edge); stroke-width: 2; }
+.app-screen .tile { fill: var(--tile); stroke: var(--tile-edge); stroke-width: 2; }
+.app-screen .mono-tile { fill: var(--tile); }
+.app-screen .chevron { fill: none; stroke: var(--quiet); stroke-width: 3.5; }
+.app-screen :is(.health-track, .health) { fill: none; stroke: var(--health-rest); stroke-width: 12.5; }
+.app-screen .health { stroke: var(--health); stroke-linecap: round; stroke-dasharray: 92 100; }
+.app-screen .nav-shade { fill: #0C1C22; fill-opacity: 0.08; }
+.app-screen .nav-bar { fill: var(--bar); stroke: var(--bar-edge); stroke-width: 2.5; }
+.app-screen .nav-on { fill: var(--bar-on); }
+.app-screen .fab { fill: var(--fab); stroke: var(--fab-edge); }
+.app-screen .solid-card { fill: var(--card); stroke: var(--edge); }
+.app-screen .round { fill: var(--round); stroke: var(--round-edge); }
+.app-screen .field { fill: var(--tile); stroke: var(--edge); }
+.app-screen .count { fill: var(--pill); stroke: var(--pill-edge); }
+.app-screen .divider { fill: none; stroke: var(--divide); }
+.app-screen :is(.ring-track, .ring-left) { fill: none; stroke: color-mix(in srgb, var(--brand) 10%, transparent); stroke-width: 3; }
+.app-screen .ring-left { stroke: var(--brand); }
+.app-screen .hurry .ring-left { stroke: var(--hurry); stroke-width: 5; }
 
-.ap-label { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, var(--glass-hi) 0%, transparent 40%), var(--bg-1); translate: 0 0 40px; top: 21%; right: calc(100% - 24px); left: auto; animation: float-y 6.5s ease-in-out infinite alternate; }
-.ap-label.ap-right { top: 66%; right: auto; left: calc(100% - 24px); animation-duration: 8s; animation-delay: -2.4s; }
-.ap-label[data-on="false"] { opacity: 0; visibility: hidden; scale: 0.86; }
-.ap-label.ap-middle { top: 2%; right: auto; left: 50%; translate: -50% 0 60px; }
-.ap-label.ap-middle.ap-right { top: auto; bottom: 3%; }
+/* ---------- Availability: two lines on one scale ---------- */
 
-/* ---------- Bottom bar: how far the story is, and what the drawing is ---------- */
-
-.ap-foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 46px; padding: 0.35rem 1.2rem; border-top: 1px solid var(--glass-line); }
-.ap-caption { margin: 0 0 0 auto; font-size: 0.6rem; }
-.ap-hint { display: none; align-items: center; gap: 0.6rem; color: var(--ink); font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
-.ap-down { position: relative; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--acc); background: var(--acc-soft); box-shadow: inset 0 0 0 1px var(--acc-line); }
-.ap-down .icon { width: 14px; height: 14px; }
-/* One bar, cut into six pieces: a single layer to move */
-.ap-bars { --piece: 24px; width: calc(var(--piece) * 6 - 4px); height: 3px; margin-left: 0.3rem; background: var(--glass-line-strong); -webkit-mask: linear-gradient(90deg, #000 calc(100% - 4px), transparent 0) 0 0 / var(--piece) 100%; mask: linear-gradient(90deg, #000 calc(100% - 4px), transparent 0) 0 0 / var(--piece) 100%; }
-.ap-bars b { display: block; height: 100%; background: linear-gradient(90deg, var(--acc) 50%, var(--acc-2) 0 83.3%, var(--acc) 0); transform: scaleX(0); transform-origin: left; will-change: transform; }
-
-/* ---------- The phone's screen ---------- */
-
-.sp-app { --screen: #56E7CB; position: relative; }
-.sp-ice, .sp-row[data-face="code"] { --screen: #8FD8E6; }
-.sp-titles { position: relative; height: 32px; }
-.sp-titles .p-appbar-t { position: absolute; left: 0; top: 6px; }
-.sp-titles .p-avatar { margin-left: auto; }
-.sp-body { position: relative; flex: 1; }
-.sp-view, .sp-row { position: absolute; left: 0; right: 0; top: 0; }
-.sp-app [data-on="false"] { opacity: 0; visibility: hidden; }
-.sp-filter { top: 43px; }
-.sp-swap { display: grid; }
-.sp-swap > * { grid-area: 1 / 1; }
-.sp-app .p-ico { color: var(--screen); border-color: color-mix(in srgb, var(--screen) 28%, transparent); background: color-mix(in srgb, var(--screen) 12%, transparent); }
-.sp-app .p-code { color: var(--screen); }
-
-.sp-row { transform: translateY(var(--y)); }
-.sp-app .p-row { height: 52px; padding-block: 0; }
-.sp-app .p-meta { gap: 2px; line-height: 1.35; }
-.sp-row[data-on="false"] { transform: translateY(var(--y)) scale(0.96); }
-.sp-faces, .sp-end { display: grid; }
-.sp-faces { flex: 1; min-width: 0; }
-.sp-faces > *, .sp-end > * { grid-area: 1 / 1; align-self: center; }
-.sp-end { justify-items: end; }
-.sp-row[data-face="login"] .sp-code, .sp-row[data-face="code"] .sp-login { opacity: 0; }
-.sp-row[data-face="login"] .sp-code { transform: translateY(10px); }
-.sp-row[data-face="code"] .sp-login { transform: translateY(-10px); }
-.sp-end .p-star, .sp-end .p-ring { display: block; }
-
-.sp-center { display: grid; gap: 8px; }
-.sp-score { position: relative; width: 138px; margin: 6px auto 14px; }
-.sp-score circle { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 6; }
-.sp-score .sp-arc { stroke: var(--screen); stroke-linecap: round; stroke-dasharray: 86 100; transform: rotate(-90deg); transform-origin: center; }
-.sp-view[data-on="false"] .sp-arc { stroke-dasharray: 2 100; }
-.sp-score span { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--font-mono); font-size: 10px; color: #8DA1A8; }
-.sp-score b { font-family: var(--font-display); font-size: 36px; line-height: 1; color: #F2F7F7; }
-.sp-count { min-width: 24px; padding: 2px 7px; border-radius: 7px; text-align: center; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #E8C15A; background: rgba(232, 193, 90, 0.12); }
-
-.sp-form { display: grid; justify-items: start; }
-.sp-site { height: 25px; display: inline-flex; align-items: center; gap: 6px; }
-.sp-site .icon { width: 11px; height: 11px; }
-.sp-field { width: 100%; height: 56px; margin-top: 10px; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); }
-.sp-field i, .sp-field b { display: block; font-style: normal; }
-.sp-field i { font-size: 9.5px; line-height: 1.3; color: #8DA1A8; }
-.sp-field b { font-size: 13px; line-height: 1.5; font-weight: 600; color: #F2F7F7; }
-.sp-form .p-label { margin-top: 14px; line-height: 16px; color: var(--screen); }
-.sp-button { width: 100%; margin-top: 73px; padding: 11px; border-radius: 12px; text-align: center; font-size: 12px; font-weight: 700; color: #04231D; background: #56E7CB; }
-.ap-pin[data-step="2"] .sp-row[data-on="true"] { border-color: color-mix(in srgb, var(--screen) 55%, transparent); background: color-mix(in srgb, var(--screen) 10%, #0B181E); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4); }
-
-.sp-scan { display: grid; justify-items: center; padding-top: 8px; }
-.sp-finder { position: relative; width: 206px; padding: 24px; overflow: hidden; border-radius: 22px; background:
-  linear-gradient(var(--screen), var(--screen)) 0 0 / 26px 2px no-repeat, linear-gradient(var(--screen), var(--screen)) 0 0 / 2px 26px no-repeat,
-  linear-gradient(var(--screen), var(--screen)) 100% 0 / 26px 2px no-repeat, linear-gradient(var(--screen), var(--screen)) 100% 0 / 2px 26px no-repeat,
-  linear-gradient(var(--screen), var(--screen)) 0 100% / 26px 2px no-repeat, linear-gradient(var(--screen), var(--screen)) 0 100% / 2px 26px no-repeat,
-  linear-gradient(var(--screen), var(--screen)) 100% 100% / 26px 2px no-repeat, linear-gradient(var(--screen), var(--screen)) 100% 100% / 2px 26px no-repeat; border-radius: 4px; }
-.sp-finder svg { width: 100%; fill: #DCEBEC; }
-.sp-finder .sp-eye { fill: none; stroke: #DCEBEC; }
-.sp-beam { position: absolute; left: 10px; right: 10px; top: 0; height: 44px; border-bottom: 1.5px solid var(--screen); background: linear-gradient(transparent, color-mix(in srgb, var(--screen) 22%, transparent)); opacity: 0; }
-
-.sp-tabs { display: grid; margin-inline: -16px; }
-.sp-tabs > * { grid-area: 1 / 1; }
-.sp-tabs .p-tab.on { color: var(--screen); }
-
-/* ---------- Pinned: the story follows the page ---------- */
-
-@media (prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 600px) {
-  html.js .ap-track { height: calc(var(--sh) + var(--steps) * 38svh); --sh: min(700px, 100svh - var(--nav-h) - 44px); }
-  html.js .ap-pin { position: sticky; top: calc(var(--nav-h) + (100svh - var(--nav-h) - var(--sh)) / 2); height: var(--sh); }
-  html.js .ap-hint { display: flex; }
-}
-@media (max-height: 820px) { .ap-pin { --k: 0.8; } }
-@media (min-width: 981px) and (max-height: 700px) {
-  html.js .ap-copy { padding-block: 0.8rem; }
-  html.js .ap-panel > p { display: none; }
-}
-@media (max-height: 700px) { .ap-pin { --k: 0.7; } .ap-list { margin-top: 0.9rem; } .ap-actions { margin-top: 1rem; } }
-
-/* Not pinned (reduced motion, motion off, a very low screen): the same stage, changed by its buttons */
-.ap-stage { min-height: calc(610px * var(--k) + 48px); }
-@media (prefers-reduced-motion: no-preference) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-width: 981px) and (min-height: 600px) {
-  html.js .ap-stage { min-height: 0; }
-}
-
-/* ---------- Movement between the steps ---------- */
+.runs { border-bottom: 1px solid var(--line); }
+.run { --tone: var(--acc); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 15.5rem; align-items: center; gap: clamp(1.4rem, 4vw, 4rem); padding: clamp(1.7rem, 3.4vw, 2.7rem) 0; border-top: 1px solid var(--line); }
+.run.soon { --tone: var(--c-warn); }
+.run-state { margin-bottom: 0.45rem; color: var(--tone); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; }
+.run h3 { font-size: clamp(1.45rem, 2.4vw, 1.95rem); line-height: 1.15; }
+.run-note { margin-top: 0.45rem; color: var(--ink-3); font-size: 0.88rem; }
+.run-track { display: flex; align-items: center; justify-content: space-between; height: 46px; }
+.run-track i { position: relative; width: 3px; height: 100%; border-radius: 2px; background: var(--ring-faint); }
+.run-track i::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--tone); transform: scaleY(0); transform-origin: bottom; }
+.run-track .on::before { transform: none; }
+.run-track .now::before { transform: scaleY(0.45); }
+.run-end { display: grid; }
+.run-end .btn { justify-content: center; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .ap-pin { transition: opacity 0.7s ease, transform 1.05s var(--spring); }
-  .ap-frame { transition: opacity 0.7s ease; }
-  html.js .ap-pin:not(.in) > .ap-frame::after { inset: -30px; opacity: 0; }
-  .ap-stage::before, .ap-stage::after { transition: opacity 0.7s ease; }
+  /* The phones turn towards each other while they come into view, and to the visitor when pointed at */
+  .duo-turn { transition: transform 0.9s var(--spring); transform-style: preserve-3d; }
+  @supports (animation-timeline: view()) {
+    @keyframes duo-left { from { transform: translateY(60px) rotateY(38deg); } }
+    @keyframes duo-right { from { transform: translateY(60px) rotateY(-38deg); } }
+    html.js .duo-phone { animation: duo-left linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
+    html.js .soon .duo-phone { animation-name: duo-right; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .duo-app:hover .duo-turn { transform: rotateY(-9deg) scale(1.02); }
+    .duo-app.soon:hover .duo-turn { transform: rotateY(9deg) scale(1.02); }
+  }
 
-  /* The hint: a dropping arrow, with two rings around it until the story has started */
-  @keyframes drop { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 2.5px; } }
-  @keyframes ring-out { from { opacity: 0.9; } to { scale: 2; opacity: 0; } }
-  @keyframes hint-in { from { translate: 0 8px; opacity: 0; } }
-  .ap-down .icon { animation: drop 1.5s ease-in-out infinite; }
-  .ap-down::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--acc); opacity: 0; }
-  .ap-hint[data-first="true"] .ap-down::after { animation: ring-out 1.8s ease-out infinite; }
-  .ap-hint-text { animation: hint-in 0.45s var(--spring); }
+  /* A new code rolls in */
+  @keyframes digit-roll { from { transform: translateY(12px); opacity: 0; } }
+  .app-screen .roll { animation: digit-roll 0.5s var(--spring) calc(var(--i) * 45ms) backwards; }
 
+  /* The health ring fills when its phone is there */
+  @keyframes health-fill { from { stroke-dasharray: 0 100; } }
+  html.js .duo-stage.in .health { animation: health-fill 1.4s var(--ease-out) 0.2s backwards; }
+  html.js .duo-stage:not(.in) .health { stroke-dasharray: 0 100; stroke-opacity: 0; }
 
-  /* A panel moves as one piece. Separate parts would each need their own layer. */
-  .ap-panel { will-change: transform, opacity; transition: opacity 0.25s ease, transform 0.8s var(--spring), visibility 0s 0.25s; }
-  .ap-panel[data-place="on"] { transition: opacity 0.45s ease 0.15s, transform 0.8s var(--spring) 0.05s, visibility 0s; }
-  .ap-panel[data-place="before"] { transform: translateY(-30px); }
-  .ap-panel[data-place="after"] { transform: translateY(30px); }
-  .ap-list button { transition: color 0.3s; }
-  .ap-list li::after { transition: transform 0.55s var(--ease-out); }
-  .ap-more p { transition: color 0.3s; }
-
-  .ap-device { will-change: transform; transition: transform 1.1s var(--spring), opacity 0.4s ease, visibility 0s 0.4s; }
-  .ap-pin[data-step="5"] .ap-back { transition-delay: 0s, 0.1s, 0s; }
-  .ap-label { transition: opacity 0.3s ease, scale 0.6s var(--spring-pop), visibility 0s 0.3s; }
-  .ap-label[data-on="true"] { transition: opacity 0.4s ease 0.35s, scale 0.6s var(--spring-pop) 0.35s, visibility 0s 0.35s; }
-  .ap-label.ap-right[data-on="true"] { transition-delay: 0.5s; }
-  .stage3d.in .ap-label { animation: float-y 6.5s ease-in-out infinite alternate; }
-
-  .sp-app [data-on] { transition: opacity 0.3s ease, visibility 0s 0.3s, transform 0.8s var(--spring), translate 0.8s var(--spring); }
-  .sp-app [data-on="true"] { transition-delay: 0.1s, 0s, 0s, 0s; }
-  .sp-titles [data-on="false"] { translate: 0 10px; }
-  .sp-view[data-on="false"] { translate: 0 14px; }
-  .sp-row.sp-row { transition: transform 0.95s var(--spring) calc(var(--n) * 45ms), opacity 0.35s ease calc(var(--n) * 45ms), visibility 0s, border-color 0.4s, background-color 0.4s; }
-  .sp-row.sp-row[data-on="false"] { transition-duration: 0.8s, 0.25s, 0s, 0.4s, 0.4s; transition-delay: 0s, 0s, 0.25s, 0s, 0s; }
-  .sp-login, .sp-code { transition: opacity 0.35s ease, transform 0.7s var(--spring); }
-  .sp-row[data-face="code"] .sp-code, .sp-row[data-face="login"] .sp-login { transition-delay: 0.22s; }
-
-  .sp-arc { transition: stroke-dasharray 1.3s var(--ease-out) 0.15s; }
-  .sp-center .p-row { transition: translate 0.8s var(--spring) calc(0.1s + var(--n) * 70ms), opacity 0.4s ease calc(0.1s + var(--n) * 70ms); }
-  .sp-center[data-on="false"] .p-row { translate: 0 20px; opacity: 0; transition-delay: 0s; }
-
-  /* The fields fill a moment after the suggestion arrives, one after the other */
-  .sp-field b { clip-path: inset(0 100% 0 0); transition: clip-path 0.2s; }
-  .sp-form[data-on="true"] .sp-field b { clip-path: inset(0); transition: clip-path 0.45s steps(6) 0.95s; }
-  .sp-form[data-on="true"] .sp-field:nth-of-type(3) b { transition: clip-path 0.55s steps(12) 1.35s; }
-  .sp-button { transition: opacity 0.4s; opacity: 0.45; }
-  .sp-form[data-on="true"] .sp-button { opacity: 1; transition-delay: 1.9s; }
-
-  /* The phone arrives with the panel. Waiting until a third of it shows would be too long where it is cut off. */
-  html.js .ap-pin .stage3d .pw-main { opacity: 1; }
-  html.js .ap-pin.in .stage3d .ap-front .pw-main { animation: phone-in 1.2s var(--spring) 0.15s backwards; }
-
-  /* One pass of the scanner, then the new account drops in */
-  @keyframes scan { from { translate: 0 -44px; opacity: 0; } 12%, 85% { opacity: 1; } to { translate: 0 206px; opacity: 0; } }
-  .sp-scan[data-on="true"] .sp-beam { animation: scan 1.5s ease-in-out 0.25s 2 alternate; }
-  .ap-pin[data-step="4"] .sp-row[data-on="true"] { transition-delay: 1.3s, 1.3s, 1.3s, 0s, 0s; }
-  .ap-pin:not([data-step="4"]) .sp-row:last-of-type[data-on="false"] { scale: 0.9; }
+  /* The marks fill one after the other. The next one keeps trying. */
+  .run-track i::before { transition: transform 0.6s var(--spring) calc(var(--i) * 70ms + 0.2s); }
+  html.js .run:not(.in) .run-track i::before { transform: scaleY(0); }
+  @keyframes run-next { 0%, 100% { transform: scaleY(0.2); } 50% { transform: scaleY(0.62); } }
+  html.js .run.in .now::before { animation: run-next 2.6s ease-in-out calc(var(--i) * 70ms + 0.8s) infinite; }
+  .offscreen .run .now::before { animation-play-state: paused !important; }
 }
 
-/* ---------- Small screens: text above, phone below ---------- */
-
-@media (max-width: 980px) {
-  .ap-pin { --k: 0.84; grid-template: "tabs" auto "copy" auto "stage" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); }
-  .ap-tabs { padding-inline: 0.5rem; justify-content: space-between; }
-  .ap-tab { padding-inline: 0.7rem; }
-  .ap-tab::before, .ap-line { left: 0.7rem; right: 0.7rem; }
-  .ap-copy { padding: 1.3rem; }
-  .ap-panel { align-self: start; }
+@media (max-width: 1220px) {
+  .duo-app, .duo-app.soon { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: 2.2rem; }
+  .duo-app:not(.soon) .duo-copy { order: 0; }
+  .duo-copy { width: 100%; max-width: 21rem; }
 }
-@media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (max-width: 980px) {
-  html.js .ap-track { --sh: min(940px, 100svh - var(--nav-h) - 16px); height: calc(var(--sh) + var(--steps) * 38svh); }
-  /* Scrolling shows one feature at a time, so the phone keeps its space */
-  html.js .ap-panel .ap-list:not(.ap-points) { display: grid; }
-  html.js .ap-list:not(.ap-points) li { grid-area: 1 / 1; }
-  html.js .ap-list:not(.ap-points) li:not([data-on="true"]) { visibility: hidden; opacity: 0; }
-  html.js .ap-list:not(.ap-points) li { transition: opacity 0.35s ease, visibility 0.35s; }
-  html.js .ap-list:not(.ap-points) .ap-more { grid-template-rows: 1fr; }
+@media (max-width: 900px) {
+  .run { grid-template-columns: minmax(0, 1fr) auto; gap: 1.3rem 1.5rem; }
+  .run-track { order: 1; grid-column: 1 / -1; height: 34px; }
 }
 @media (max-width: 660px) {
-  .ap-tab { font-size: 0.8rem; gap: 0.35rem; padding-inline: 0.35rem; }
-  .ap-tab .icon { width: 14px; height: 14px; }
-  .ap-tab::before, .ap-line { left: 0.35rem; right: 0.35rem; }
-  .ap-copy { padding: 1rem 1.1rem 0.6rem; }
-  .ap-panel .badges { margin-bottom: 0.7rem; }
-  .ap-panel .badge { font-size: 0.62rem; letter-spacing: 0.08em; }
-  .ap-panel h3 { font-size: 1.32rem; margin-bottom: 0.4rem; }
-  .ap-panel > p { font-size: 0.9rem; line-height: 1.5; }
-  .ap-list { margin-top: 0.7rem; }
-  .ap-list button { min-height: 44px; padding-block: 0.3rem; }
-  .ap-more p { font-size: 0.87rem; line-height: 1.5; }
-  .ap-points { gap: 0.45rem; }
-  .ap-points li { font-size: 0.85rem; line-height: 1.45; }
-  .ap-points b { font-size: 0.92rem; }
-  .ap-actions { margin-top: 0.8rem; gap: 0.5rem; }
-  .ap-actions .btn { padding: 0.8rem 0.9rem; font-size: 0.86rem; min-height: 44px; }
-  .ap-label { display: none; }
-  .ap-long, .ap-name { display: none; }
-  .ap-panel .badges:not(:has(> :nth-child(2))) { display: none; }
-  .ap-short { display: inline; }
-  /* A shorter phone than the real one, so it can be larger. Everything in it still fits. */
-  .ap-phones { --tall: 500; }
-  .ap-stage { min-height: calc(500px * var(--k) + 48px); }
-  .ap-pin { --pair: 0.58; }
-  .ap-back .p-row:nth-of-type(n + 7) { display: none; }
-  .ap-foot { min-height: 42px; padding-inline: 1.1rem; gap: 0.5rem; }
-  .ap-caption { white-space: nowrap; letter-spacing: 0.04em; }
-  .ap-caption .icon { display: none; }
-  .ap-hint { gap: 0.45rem; font-size: 0.78rem; }
-  .ap-bars { --piece: 13px; margin-left: 0.1rem; }
-}
-@media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (max-width: 660px) {
-  /* While pinned, the heading and one feature say enough: the phone needs the room. The status sits beside the button. */
-  html.js .ap-copy { padding-bottom: 0; }
-  html.js .ap-panel { display: grid; grid-template-columns: auto 1fr; column-gap: 0.8rem; align-items: center; }
-  html.js .ap-panel > :is(h3, ul) { grid-column: 1 / -1; }
-  html.js .ap-panel > p { display: none; }
-  html.js .ap-panel .badges { order: 2; margin: 0.7rem 0 0; }
-  html.js .ap-panel:first-child .badges { display: none; }
-  html.js .ap-panel:first-child .ap-actions { grid-column: 1 / -1; }
-  html.js .ap-actions { order: 1; flex-wrap: nowrap; gap: 0.4rem; margin-top: 0.7rem; }
-  html.js .ap-actions .btn { padding-inline: 0.75rem; font-size: 0.82rem; white-space: nowrap; }
-  html.js .ap-panel .badge { white-space: nowrap; }
-  html.js .ap-list { margin-top: 0.2rem; }
-  html.js .ap-list button { margin-bottom: -0.55rem; }
-  html.js .ap-list li[data-on="true"] .ap-more p { padding-bottom: 0.2rem; }
-  html.js .ap-points { gap: 0.35rem; margin-top: 0.5rem; }
-  html.js .ap-points :is(b, span) { display: inline; }
-  html.js .ap-points b::after { content: ": "; }
-}
-@media (max-width: 380px) {
-  .ap-points li { font-size: 0.79rem; }
-  .ap-points b { font-size: 0.82rem; }
-}
-@media (max-width: 360px) {
-  .ap-tab { font-size: 0.72rem; }
-  .ap-tab .icon, .ap-panel.ice .badge .icon { display: none; }
+  .duo { grid-template-columns: minmax(0, 1fr); gap: 4.5rem; }
+  .duo-stage { --w: min(246px, 72vw); }
+  .duo-phone { --lean: 8deg; padding: 7px; border-radius: 41px; }
+  .soon .duo-phone { --lean: -8deg; }
+  .app-screen { border-radius: 34px; }
+  .run { grid-template-columns: minmax(0, 1fr); }
+  .run-track { order: 0; }
 }
 
-/* Without JavaScript, both apps are listed and nothing hides */
-html:not(.js):not(.still) .ap-tabs { display: none; }
-html:not(.js):not(.still) .ap-copy { gap: 2.4rem; }
-html:not(.js):not(.still) .ap-panel { grid-area: auto; visibility: visible; opacity: 1; }
-html:not(.js):not(.still) .ap-panel { transform: none; }
-html:not(.js):not(.still) .ap-more { grid-template-rows: 1fr; }
-html:not(.js):not(.still) .ap-list li .ap-more p { visibility: visible; opacity: 1; }
-
-/* ============================================================
-   Small movements for the whole site
-   ============================================================ */
+/* ---------- Small movements on every page ---------- */
 
 /* The highlight behind the top links glides to the one under the pointer */
 .nav-links { position: relative; }
@@ -395,8 +183,8 @@ html:not(.js):not(.still) .ap-list li .ap-more p { visibility: visible; opacity:
   /* Buttons and links answer the pointer */
   .btn .icon { transition: translate 0.35s var(--spring-pop); }
   .btn:hover .icon { translate: 0 -2px; }
-  .more a, .dl-note a, .notice a { text-underline-offset: 0.2em; transition: text-underline-offset 0.25s var(--ease-out); }
-  :is(.more, .dl-note, .notice) a:hover { text-underline-offset: 0.36em; }
+  .more a, .notice a { text-underline-offset: 0.2em; transition: text-underline-offset 0.25s var(--ease-out); }
+  :is(.more, .notice) a:hover { text-underline-offset: 0.36em; }
   .screens img { transition: transform 0.5s var(--spring), box-shadow 0.4s; }
   .screens li:hover img { transform: translateY(-5px); box-shadow: var(--shadow-2); }
 
@@ -424,10 +212,6 @@ html:not(.js):not(.still) .ap-list li .ap-more p { visibility: visible; opacity:
   }
   .lift:hover::before { --lit: 1; }
 }
-
-/* What does not show in the showcase rests: hidden labels and the countdown of hidden codes */
-.ap-label[data-on="false"],
-.sp-row:is([data-on="false"], [data-face="login"]) .fg { animation-play-state: paused !important; }
 
 /* The phone menu lies over text, so it is solid */
 .nav-sheet.glass { background: linear-gradient(160deg, var(--glass-hi) 0%, transparent 42%), var(--bg-1); }

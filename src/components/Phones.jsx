@@ -3,7 +3,7 @@ import { Icon } from './Icon.jsx';
 import { Stage3D } from './Stage3D.jsx';
 
 /** The drawn device. Its screen shows whatever is inside. */
-export function Device({ small, label, children }) {
+function Device({ small, label, children }) {
   return (
     <div className="pw-main">
       <div className={small ? 'phone phone-sm' : 'phone'} role="img" aria-label={label}>
@@ -51,9 +51,6 @@ function Tabs({ tabs, on }) {
   );
 }
 
-export const VaultTabs = () => <Tabs on="Vault" tabs={VAULT_TABS} />;
-export const CodeTabs = () => <Tabs on="Codes" tabs={CODE_TABS} />;
-
 function Labels({ items, ice }) {
   return items.map(([icon, title, sub], i) => (
     <div key={title} className={`float-chip fc-${'abc'[i]}${ice ? ' ice' : ''}`}><Icon name={icon} /><span><b>{title}</b><span className="sub">{sub}</span></span></div>
@@ -74,7 +71,7 @@ function Stage({ children }) {
 }
 
 /** The drawn Password Manager. It shows only what version 3.0.0 has: logins, cards and folders. */
-export function VaultPhone({ label }) {
+function VaultPhone({ label }) {
   return (
     <Phone label={label} title="BYNOX Vault" search="Search your vault…">
       <div className="p-chips">
@@ -89,7 +86,7 @@ export function VaultPhone({ label }) {
       <span className="p-label">Recent</span>
       <Row icon="globe" title="shop.example.com" sub="alex.m · sign-in" />
       <Row icon="credit-card" title="Everyday card" sub="Debit · ending 1180" />
-      <VaultTabs />
+      <Tabs on="Vault" tabs={VAULT_TABS} />
     </Phone>
   );
 }
@@ -112,7 +109,7 @@ export function CodesStage() {
         <CodeRow icon="globe" name="Mail" first="482915" ice />
         <CodeRow icon="package" name="Shopping" first="077341" ring="fg-2" />
         <CodeRow icon="hard-drive" name="Cloud files" first="903872" ice ring="fg-3" />
-        <CodeTabs />
+        <Tabs on="Codes" tabs={CODE_TABS} />
       </Phone>
       <Labels ice items={[['timer', 'Live countdown', '30-second window'], ['wifi-off', 'Offline codes', 'No connection needed'], ['copy', 'Copy a code', 'Cleared after 60 seconds']]} />
     </Stage>

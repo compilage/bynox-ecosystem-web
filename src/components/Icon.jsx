@@ -1,6 +1,7 @@
 /** The outline icons used on the page, drawn once and reused through <Icon name="…" />. */
 const ICONS = {
   'chevron-down': <path d="m6 9 6 6 6-6" />,
+  'arrow-right': <path d="M5 12h14m-7-7 7 7-7 7" />,
   'check': (
     <>
       <path d="M20 6 9 17l-5-5" />

@@ -238,8 +238,6 @@ html.theme-morph body *::after {
   .showcase-stage { min-height: 440px; }
 
   .bento { grid-template-columns: 1fr 1fr; }
-  .dl-grid { grid-template-columns: 1fr; }
-  .dl-body { grid-template-columns: 1fr; }
 
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -270,5 +268,4 @@ html.theme-morph body *::after {
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
   .gen-row label { min-width: 7.5rem; }
   .header-cta { display: none; }
-  .dl-head { flex-direction: column; align-items: flex-start; }
 }
