@@ -41,22 +41,30 @@ main:focus { outline: none; }
 .doc-nav { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; border-left: 1px solid var(--line); }
 .doc-nav a {
   padding: 0.35rem 0 0.35rem 1rem;
-  margin-left: -1px;
-  border-left: 1px solid transparent;
   color: var(--ink-3);
   font-size: 0.88rem;
   text-decoration: none;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.25s, translate 0.45s var(--spring);
 }
+.doc-nav a[data-read] { color: var(--ink-2); }
 .doc-nav a:hover { color: var(--ink); }
-.doc-nav a[aria-current] { color: var(--acc); border-color: var(--acc); }
-.prose > * + * { margin-top: 1rem; }
-.prose h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); margin-top: 2.8rem; scroll-margin-top: calc(var(--nav-h) + 24px); }
-.prose h2:first-child { margin-top: 0; }
-.prose h3 { font-size: 1.12rem; margin-top: 1.8rem; }
+.doc-nav a[aria-current] { color: var(--acc); font-weight: 600; translate: 6px 0; }
+/* Fills while the visitor reads. useReadingPlace.js sets --y, the distance read so far. */
+.doc-line { position: absolute; left: -1px; top: 0; width: 2px; height: 100%; pointer-events: none; }
+.doc-line::before, .doc-line::after { content: ''; position: absolute; background: var(--acc); }
+.doc-line::before { inset: 0; background: linear-gradient(var(--acc-2), var(--acc)); transform-origin: top; transform: scaleY(var(--read, 0)); }
+.doc-line::after { left: -3px; top: -4px; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 4px var(--acc-soft), 0 0 14px var(--acc-glow); transform: translateY(var(--y, 0px)); }
+.prose > section { scroll-margin-top: calc(var(--nav-h) + 24px); }
+.prose > section + section { margin-top: 2.8rem; }
+.prose > section > * + * { margin-top: 1rem; }
+.prose h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); }
+.prose > section > h3 { font-size: 1.12rem; margin-top: 1.8rem; }
 .prose ul, .prose ol { padding-left: 1.2rem; color: var(--ink-2); }
 .prose li + li { margin-top: 0.4rem; }
 .prose li::marker { color: var(--acc); }
+/* Promises stand out by color alone */
+.prose strong { font-weight: inherit; color: var(--ink); }
+.prose .details > div { grid-template-columns: 9.5rem 1fr; }
 
 /* Tables: Free and Premium, algorithms */
 .table-wrap { overflow-x: auto; }
@@ -137,7 +145,7 @@ main:focus { outline: none; }
   html.js .steps li.reveal.in::after { scale: 1 1; }
 }
 @media (max-width: 980px) {
-  .page-dial { display: none; }
+  .page-dial, .page-art { display: none; }
   .doc { grid-template-columns: 1fr; }
   .doc-nav { display: none; }
 }
@@ -319,3 +327,25 @@ html.still *::after { animation: none !important; transition: none !important; }
 html.still [data-enter] { opacity: 1; transform: none; }
 html.still :is(.scroll-cue, .hero-dust, .cs-orbit .cs-chip, .cs-pings) { display: none; }
 html.still .cs-sweep { opacity: 0.4; }
+
+/* ============================================================
+   The fingerprint at the top of the privacy policy
+   ============================================================ */
+.page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 450px); translate: 0 -50%; pointer-events: none; }
+.page-head .page-art ~ .lead { max-width: 29rem; }
+.fp { display: block; width: 100%; height: auto; overflow: visible; }
+.fp-from { stop-color: var(--acc); }
+.fp-to { stop-color: var(--acc-2); }
+.fp-glow { opacity: 0.13; }
+.fp :is(.fp-lines, .fp-dots) { stroke-width: 2.2; stroke-linecap: round; }
+.fp-dots { stroke: var(--acc-2); }
+.fp .cs-rings { transform-box: fill-box; transform-origin: center; }
+.fp-sent path { stroke: var(--acc2-line); stroke-width: 1.4; }
+.fp-sent circle { fill: var(--bg-0); stroke: var(--acc-2); stroke-width: 1.8; }
+.fp-sent text { font: 600 13px var(--font-body); fill: var(--ink-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .fp:not(.ready) { visibility: hidden; }
+  @keyframes fp-leave { from { translate: -18px 0; opacity: 0; } }
+  .fp-sent { animation: fp-leave 0.9s var(--spring) calc(2.1s + var(--i) * 0.16s) backwards; }
+}

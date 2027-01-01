@@ -1,11 +1,12 @@
 import { Icon } from './Icon.jsx';
 import { Words } from './Words.jsx';
 
-/** The top of every inner page. The dial is the home instrument with one page icon in its core. */
-export function PageHeader({ kicker, title, lead, icon, children }) {
+/** The top of every inner page. The dial is the home instrument with one page icon in its core. `art` replaces it with a drawing. */
+export function PageHeader({ kicker, title, lead, icon, art, children }) {
   return (
     <section className="page-head">
       <div className="wrap">
+        {art && <div className="page-art">{art}</div>}
         {icon && (
           <div className="page-dial" aria-hidden="true">
             <svg className="cs-rings" viewBox="0 0 520 520" fill="none">

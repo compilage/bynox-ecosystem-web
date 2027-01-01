@@ -1,6 +1,6 @@
 // The guide for AI assistants at /llms.txt, in the format of https://llmstxt.org. Facts come from BYNOX_ECOSYSTEM.md.
 // It names no version, so that a release only has to change the Updates page.
-import { EMAIL, GITHUB_URL, PLAY_URL, PRIVACY_URL } from '../src/lib/links.js'
+import { EMAIL, GITHUB_URL, PLAY_URL } from '../src/lib/links.js'
 import { SITE } from '../src/routes.js'
 
 export const llms = (pages) => `# BYNOX
@@ -12,7 +12,7 @@ Key facts:
 - BYNOX Password Manager is a vault for passwords and payment cards on Android 8.0 or later. It is for Android only.
 - The vault stays on the phone. There is no BYNOX account and no cloud sync.
 - Sensitive fields are encrypted one by one with AES-256-GCM. The whole database is not encrypted: website names and item dates, for example, are not.
-- The Password Manager uses the internet for purchases, updates, integrity checks and crash reports, never to send the vault.
+- The Password Manager uses the internet for purchases, updates, integrity checks, crash reports and a record of app opens, never to send the vault.
 - The master password is never stored. Nobody can recover or reset it.
 - The app is free, with no item limit. Premium is a one-time purchase through Google Play, which shows the price.
 - No independent security audit has been published.
@@ -35,7 +35,6 @@ ${pages.map(({ title, url, description }) => `- [${title}](${url}): ${descriptio
 ## Links
 
 - [BYNOX Password Manager on Google Play](${PLAY_URL}): Install the app and see the price of Premium.
-- [App privacy policy](${PRIVACY_URL}): The privacy policy of the Password Manager.
 - [Compilage on GitHub](${GITHUB_URL}): The organization that makes BYNOX.
 - [Email](mailto:${EMAIL}): Support and security reports.
 - [Link preview image](${SITE}/link-preview.jpg): The picture shown when a page is shared.

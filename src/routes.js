@@ -72,6 +72,13 @@ export const ROUTES = [
     title: 'BYNOX support',
     description: 'Search answers about BYNOX Password Manager, BYNOX Authenticator and Premium, or contact us.',
   },
+  {
+    path: '/privacy',
+    page: 'Privacy',
+    label: 'Privacy policy',
+    title: 'BYNOX Password Manager privacy policy',
+    description: 'What BYNOX Password Manager and this website collect, why, who receives it, and how to reach us.',
+  },
 ]
 
 export const routeFor = (pathname) =>

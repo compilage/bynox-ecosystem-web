@@ -9,7 +9,8 @@ const INLINE = new Set(['a', 'b', 'strong', 'em', 'i', 'span', 'time', 'br', 'co
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#x27': "'" }
 const decode = (text) => text.replace(/&(amp|lt|gt|quot|#x27);/g, (_, name) => ENTITIES[name])
-const tidy = (text) => text.replace(/\s+/g, ' ').trim()
+// No space stays between a link or bold text and the mark after it.
+const tidy = (text) => text.replace(/\s+/g, ' ').replace(/(\)|\*\*) ([.,;:!?])/g, '$1$2').trim()
 
 function parse(html) {
   const root = { tag: 'root', attrs: {}, children: [] }
@@ -54,7 +55,7 @@ export function toMarkdown(html, link) {
     if (node.tag === 'b' || node.tag === 'strong') return `**${tidy(text)}** `
     return INLINE.has(node.tag) ? text : ` ${text} `
   }
-  const line = (node) => tidy(inline(node)).replace(/\) ([.,;:!?])/g, ')$1')
+  const line = (node) => tidy(inline(node))
 
   /** A list item or a fact: its heading in bold, then the rest. */
   const item = (node) => {
