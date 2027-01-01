@@ -52,3 +52,11 @@ All motion follows the visitor's reduced-motion setting, and the footer has a sw
 `npm run build` makes finished HTML for each page, such as `dist/security/index.html`, and a `404.html`. Text
 and links show before any JavaScript loads, and direct links work on ordinary static hosting. The site expects
 to be served from the root of a domain. The one-time code demo needs HTTPS or localhost.
+
+The build also writes `sitemap.xml`, `robots.txt` and the link preview tags of each page. They use the address in
+`SITE` in `src/routes.js`. The preview image is `public/link-preview.jpg` (1200 × 630).
+
+## Publishing
+
+`main` is published to https://bynox.compilage.com by `.github/workflows/deploy.yml`. Work happens on branches and
+reaches `main` through a reviewed pull request. `CLAUDE.md` has the rules.
