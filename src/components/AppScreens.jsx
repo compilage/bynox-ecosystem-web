@@ -20,15 +20,22 @@ const GLYPHS = {
   search: <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" />,
   more: <path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />,
   add: <path d="M18 13h-5v5a1 1 0 0 1-2 0v-5H6a1 1 0 0 1 0-2h5V6a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2z" />,
+  back: <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />,
+  next: <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />,
+  erase: <path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H7.07L2.4 12l4.66-7H22v14zm-11.59-2L14 13.41 17.59 17 19 15.59 15.41 12 19 8.41 17.59 7 14 10.59 10.41 7 9 8.41 12.59 12 9 15.59z" />,
+  save: <path fillRule="evenodd" d="M17 3H5a2 2 0 0 0-2 2v14c0 1.1.89 2 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm2 16H5V5h14v14zM12 12a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 6h9v4H6z" />,
+  shield: <path className="line" strokeWidth="2" d="M12 2.5L4 5.5v6c0 4.8 3.3 8.8 8 10 4.7-1.2 8-5.2 8-10v-6z" />,
+  touch: <path fillRule="evenodd" d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74a4.5 4.5 0 1 0-5 0zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6a1.5 1.5 0 0 0-3 0v10.74l-3.43-.72c-.39-.08-.77.04-1.03.3l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.09-.65-.28-1.3-.89-1.58zM17.5 22h-6.3l-3.3-3.3 4.1.85V7.5h.02V15h1.6l4.5 2.23z" />,
+  stars: <><path d="M2 15.5h20v2H2z" /><path className="line" strokeWidth="1.4" d="M4.5 7.5v5M2.3 8.75l4.4 2.5M6.7 8.75l-4.4 2.5M12 7.5v5M9.8 8.75l4.4 2.5M14.2 8.75l-4.4 2.5M19.5 7.5v5M17.3 8.75l4.4 2.5M21.7 8.75l-4.4 2.5" /></>,
 };
 
 /** An icon around the point x, y. The icons are drawn on 24 units. */
-function Glyph({ name, x, y, size, tone = 'brand' }) {
+export function Glyph({ name, x, y, size, tone = 'brand' }) {
   const scale = size / 24;
   return <g className={`gl ${tone}`} transform={`translate(${x - size / 2} ${y - size / 2}) scale(${scale})`}>{GLYPHS[name]}</g>;
 }
 
-function StatusBar({ scale }) {
+export function StatusBar({ scale }) {
   return (
     <g transform={`scale(${scale})`} className="ink">
       <text className="slab" x="38" y="47" fontSize="23">9:41</text>
@@ -40,7 +47,7 @@ function StatusBar({ scale }) {
   );
 }
 
-const Mist = ({ id, children }) => (
+export const Mist = ({ id, children }) => (
   <radialGradient id={id}><stop offset="0" className={children} /><stop offset="1" className={children} stopOpacity="0" /></radialGradient>
 );
 

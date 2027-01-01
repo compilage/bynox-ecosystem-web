@@ -1,14 +1,12 @@
 import { Link } from 'react-router';
 import { Combination } from '../art/Combination.jsx';
-import autofill from '../assets/screens/autofill.webp';
-import languages from '../assets/screens/languages.webp';
-import pin from '../assets/screens/pin.webp';
 import { Toolbench } from '../blocks/Toolbench.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Details, Questions, Section, Steps, Table } from '../components/Parts.jsx';
 import { PhoneStage, VaultPhone } from '../components/Phones.jsx';
+import { SettingsPhones } from '../components/SettingsScreens.jsx';
 import { PLANS } from '../content/plans.js';
 import { QUESTIONS } from '../content/questions.js';
 import { PLAY_URL } from '../lib/links.js';
@@ -45,12 +43,6 @@ const START = [
   ['Create a master password', 'At least 6 characters; longer is safer. It is never stored, so nobody can recover it for you.'],
   ['Choose how you unlock', 'Add a PIN if you like. Fingerprint and face unlock need Premium.'],
   ['Turn on automatic backups', 'They are off at first. Choose a folder and a schedule: daily, weekly or monthly.'],
-];
-
-const SCREENS = [
-  { src: pin, name: 'PIN unlock', alt: 'PIN setup with a number pad' },
-  { src: autofill, name: 'Autofill settings', alt: 'Autofill settings, with the service, Offer Save and Fill Protection on' },
-  { src: languages, name: 'Languages, in beta', alt: 'Language list with English, Hindi, Bhojpuri, Russian and Korean' },
 ];
 
 const DETAILS = [
@@ -122,15 +114,8 @@ export default function PasswordManager() {
         <Steps across items={START} />
       </Section>
 
-      <Section id="screens" kicker="Real screens" title="See the real app." lead="Settings screens, with no vault data in them.">
-        <ul className="screens" data-stagger tabIndex={0} aria-label="App screenshots">
-          {SCREENS.map(({ src, name, alt }) => (
-            <li key={name}>
-              <img src={src} alt={alt} width="720" height="1095" loading="lazy" />
-              <p>{name}</p>
-            </li>
-          ))}
-        </ul>
+      <Section id="screens" kicker="Inside the app" title="Set it up your way." lead="Three settings screens, drawn from version 3.0.0.">
+        <SettingsPhones />
       </Section>
 
       <Section id="plans" kicker="Free and Premium" title="Free to use. Pay once for Premium." lead="Premium is a one-time purchase through Google Play, not a subscription. Google Play shows the price in your currency.">

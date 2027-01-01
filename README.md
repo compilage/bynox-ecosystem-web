@@ -39,6 +39,7 @@ Each app has one drawn phone, used on Home and on its own page. On Home it has a
 
 - `src/components/AppScreens.jsx`: the home screens of both apps. The Password Manager is drawn after screenshots of
   version 3.0.0, the Authenticator after its code, both with sample data. Update them when the apps change
+- `src/components/SettingsScreens.jsx`: the PIN, autofill and language screens on the Password Manager page
 - `src/components/Phones.jsx`: the phones around them, and the stage on the app pages, where
   the phone turns to face the cursor (`Stage3D.jsx`)
 - `src/styles/09-showcase.css`: the layout, and the apps' own colors for the light and the dark theme

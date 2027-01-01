@@ -61,6 +61,7 @@
   --on: #EBF5F7; --off: #B2BEC3; --faint: #99A7AD; --quiet: #A4B2B8; --brand: #54C8B5; --tile: #263D45; --tile-edge: rgba(84, 200, 181, 0.12);
   --health: #34D399; --health-rest: rgba(84, 200, 181, 0.12); --bar: #0E2131; --bar-edge: rgba(255, 255, 255, 0.16); --bar-on: rgba(84, 200, 181, 0.16);
   --fab: #17495A; --fab-edge: rgba(84, 200, 181, 0.40); --round: rgba(144, 164, 174, 0.10); --round-edge: rgba(144, 164, 174, 0.20); --pill: rgba(84, 200, 181, 0.14); --pill-edge: rgba(84, 200, 181, 0.24); --hurry: #FFB347;
+  --on-brand: #111820; --good: #4DD9CB; --gold: rgba(229, 192, 106, 0.50); --gold-glow: rgba(229, 192, 106, 0.28);
   display: block;
   width: 100%;
   border-radius: 36px;
@@ -72,6 +73,7 @@
   --on: #0C1C22; --off: #52636A; --faint: #5C6F76; --quiet: #64748B; --brand: #167C80; --tile: #EAF2F4; --tile-edge: #D9E5E7;
   --health: #1F6E35; --health-rest: #DDEBEB; --bar: #F7FBFC; --bar-edge: #D2E0E2; --bar-on: #D5E8E8;
   --fab: #3B7685; --fab-edge: rgba(26, 95, 114, 0.28); --round: #F0F4F2; --round-edge: #DCE3E3; --pill: #E5F3F4; --pill-edge: rgba(22, 124, 128, 0.20); --hurry: #9A6100;
+  --on-brand: #FFFFFF; --good: #0A6B63; --gold: rgba(184, 134, 11, 0.55); --gold-glow: rgba(184, 134, 11, 0.30);
 }
 .app-screen text { fill: var(--on); }
 .app-screen .serif { font-family: "Merriweather", Georgia, serif; font-weight: 500; }
@@ -117,6 +119,37 @@
 .app-screen .ring-left { stroke: var(--brand); }
 .app-screen .hurry .ring-left { stroke: var(--hurry); stroke-width: 5; }
 
+/* The settings screens */
+.settings .bar { fill: var(--panel); fill-opacity: 0.5; }
+.settings .split { fill: none; stroke: var(--divide); stroke-width: 2; }
+.settings .sheet { fill: var(--card); stroke: var(--edge); stroke-width: 2; }
+.settings .inset { fill: var(--tile); }
+.settings .outline { fill: none; stroke: var(--brand); stroke-width: 2.2; }
+.settings .tag { fill: none; stroke: var(--pill-edge); stroke-width: 2; }
+.settings .good { fill: var(--good); }
+.settings .tile.gold { stroke: var(--gold); filter: drop-shadow(0 0 4px var(--gold-glow)); }
+.settings .solid { fill: var(--brand); }
+.settings .waiting { opacity: 0.45; }
+.settings .on-solid { fill: var(--on-brand); }
+.settings .pin-box { fill: none; stroke: var(--brand); stroke-width: 5; }
+.settings .pin-123 { fill: var(--brand); font-family: var(--font-body); font-weight: 600; letter-spacing: 0.14em; }
+.settings .pad { fill: var(--card); stroke: var(--edge); stroke-width: 2; }
+.settings .key { fill: var(--tile); stroke: var(--divide); stroke-width: 2; }
+.settings .key-on { fill: var(--brand); opacity: 0; }
+.settings :is(.dot, .radio) { fill: none; stroke: var(--quiet); stroke-width: 3; }
+.settings .dot-on { fill: var(--brand); opacity: 0; }
+.settings .ready { opacity: 0; }
+.settings .switch-rest { fill: none; stroke: var(--quiet); stroke-width: 3; }
+.settings .switch-track { fill: var(--brand); }
+.settings .switch-knob circle { fill: var(--on-brand); }
+.settings .switch-knob path { fill: none; stroke: var(--brand); stroke-width: 2.6; }
+.settings .switch-off rect { fill: none; stroke: var(--quiet); stroke-width: 3; }
+.settings .switch-off circle { fill: var(--quiet); }
+.settings .radio-on { opacity: 0; }
+.settings .radio-on.chosen { opacity: 1; }
+.settings .radio-on circle { fill: var(--card); stroke: var(--brand); stroke-width: 3; }
+.settings .radio-on .radio-dot { fill: var(--brand); stroke: none; }
+
 /* ---------- Availability: two lines on one scale ---------- */
 
 .runs { border-bottom: 1px solid var(--line); }
@@ -155,6 +188,28 @@
   @keyframes health-fill { from { stroke-dasharray: 0 100; } }
   html.js .seq.in .health { animation: health-fill 1.4s var(--ease-out) 0.2s backwards; }
   html.js .seq:not(.in) .health { stroke-dasharray: 0 100; stroke-opacity: 0; }
+
+  /* A PIN is typed, then the arrow lights up, and it starts again */
+  @keyframes pin-key { 0% { opacity: 0; } 1.5% { opacity: 0.4; } 7%, 100% { opacity: 0; } }
+  @keyframes pin-dot { 0% { opacity: 0; } 1.5%, 68% { opacity: 1; } 69%, 100% { opacity: 0; } }
+  @keyframes pin-typed { 0%, 66% { opacity: 1; } 68%, 100% { opacity: 0; } }
+  @keyframes pin-ready { 0%, 33% { opacity: 0; } 37%, 65% { opacity: 1; } 68%, 100% { opacity: 0; } }
+  html.js .in .key-on { animation: pin-key 8s linear calc(var(--i) * 0.5s + 0.9s) infinite; }
+  html.js .in .dot-on { animation: pin-dot 8s linear calc(var(--i) * 0.5s + 0.9s) infinite; }
+  html.js .in .typed { animation: pin-typed 8s linear 0.9s infinite; }
+  html.js .in .typed ~ .ready { animation: pin-ready 8s linear 0.9s infinite; }
+
+  /* The switches turn on one after the other */
+  @keyframes switch-slide { from { transform: translateX(-36px); } }
+  @keyframes switch-fill { from { opacity: 0; } }
+  html.js .in .switch-knob { animation: switch-slide 0.55s var(--spring) calc(var(--i) * 0.3s + 0.5s) backwards; }
+  html.js .in .switch-track { animation: switch-fill 0.3s ease calc(var(--i) * 0.3s + 0.5s) backwards; }
+
+  /* The choice moves down the languages */
+  @keyframes pick { 0%, 12.4% { opacity: 1; } 12.5%, 100% { opacity: 0; } }
+  @keyframes pick-apply { 0%, 12.4% { opacity: 0; } 14%, 99% { opacity: 1; } 100% { opacity: 0; } }
+  html.js .in .radio-on { animation: pick 16s linear calc(var(--i) * 2s) infinite; }
+  html.js .in .radio-on ~ .ready { animation: pick-apply 16s linear infinite; }
 
   /* The marks fill one after the other. The next one keeps trying. */
   .run-track i::before { transition: transform 0.6s var(--spring) calc(var(--i) * 70ms + 0.2s); }
@@ -204,8 +259,8 @@
   .btn:hover .icon { translate: 0 -2px; }
   .more a, .notice a { text-underline-offset: 0.2em; transition: text-underline-offset 0.25s var(--ease-out); }
   :is(.more, .notice) a:hover { text-underline-offset: 0.36em; }
-  .screens img { transition: transform 0.5s var(--spring), box-shadow 0.4s; }
-  .screens li:hover img { transform: translateY(-5px); box-shadow: var(--shadow-2); }
+  .screens-phone { transition: transform 0.5s var(--spring); }
+  .screens li:hover .screens-phone { transform: translateY(-5px); }
 
   /* Answers open and close smoothly where the browser can do it */
   .faq details { interpolate-size: allow-keywords; }

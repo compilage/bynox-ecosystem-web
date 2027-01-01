@@ -254,10 +254,11 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
 .mark-yes .icon { color: var(--acc); }
 .mark-no .icon { color: var(--ink-3); }
 
-/* Real screenshots. The frame is plain on purpose, so they never look like the drawn phones */
+/* The drawn settings screens */
 .screens { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.2rem); }
-.screens img { width: 100%; border-radius: 20px; border: 1px solid var(--glass-line-strong); }
-.screens p { margin-top: 0.8rem; font-size: 0.93rem; }
+.screens-phone { width: min(264px, 100%); margin-inline: auto; }
+.screens p { margin-top: 1.3rem; font-size: 0.93rem; text-align: center; }
+.screens-caption { justify-content: center; margin-top: 2rem; }
 
 /* The menu opens before the links would wrap */
 @media (max-width: 1080px) {
@@ -282,8 +283,10 @@ html.js [data-stagger] > :not(.reveal) { opacity: 0; }
   .gen-row label { min-width: 4.5rem; }
   .contact { grid-template-columns: minmax(0, 1fr); }
   .table th, .table td { padding-inline: 0.9rem; }
-  .screens { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.8rem; }
-  .screens li { flex: 0 0 74%; scroll-snap-align: start; }
+  /* One whole phone in the middle. The row runs to both edges of the screen, where the next phone shows that it can be swiped. */
+  .screens { --w: min(264px, 72vw); --gutter: max(20px, 4.5vw); display: flex; gap: 1.6rem; margin: -1.5rem calc(var(--gutter) * -1) 0; padding: 1.5rem calc(50% + var(--gutter) - var(--w) / 2) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .screens::-webkit-scrollbar { display: none; }
+  .screens li { flex: 0 0 var(--w); scroll-snap-align: center; }
 }
 @media (max-width: 560px) {
   .footer-grid { grid-template-columns: 1fr; }

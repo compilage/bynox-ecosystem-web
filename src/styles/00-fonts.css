@@ -22,7 +22,7 @@
   src: url(../assets/fonts/jetbrains-mono.woff2) format("woff2");
 }
 
-/* The fonts of the BYNOX apps, only for their drawn screens. Basic Latin letters only. */
+/* The fonts of the BYNOX apps, only for their drawn screens. Basic Latin letters, and the letters of "Русский". */
 @font-face {
   font-family: "Merriweather";
   font-style: normal;
