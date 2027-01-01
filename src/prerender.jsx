@@ -11,6 +11,7 @@ import Pricing from './pages/Pricing.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Security from './pages/Security.jsx'
 import Support from './pages/Support.jsx'
+import Terms from './pages/Terms.jsx'
 import Updates from './pages/Updates.jsx'
 
 const pages = {
@@ -23,6 +24,7 @@ const pages = {
   '/updates': Updates,
   '/support': Support,
   '/privacy': Privacy,
+  '/terms': Terms,
   '*': NotFound,
 }
 

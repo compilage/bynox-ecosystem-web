@@ -144,8 +144,12 @@ main:focus { outline: none; }
   html.js .steps li.reveal::after { scale: 1 0; transition: scale 0.8s var(--ease-out) calc(var(--d, 0ms) + 300ms); }
   html.js .steps li.reveal.in::after { scale: 1 1; }
 }
+/* Beside a long title the drawing needs more room than the dial. */
+@media (max-width: 1023px) {
+  .page-art { display: none; }
+}
 @media (max-width: 980px) {
-  .page-dial, .page-art { display: none; }
+  .page-dial { display: none; }
   .doc { grid-template-columns: 1fr; }
   .doc-nav { display: none; }
 }
@@ -359,4 +363,26 @@ html.still .cs-sweep { opacity: 0.4; }
   @keyframes dg-leave { from { translate: -18px 0; opacity: 0; } }
   .dg-phone { animation: dg-rise 0.9s var(--spring) 0.4s backwards; }
   .dg-label { animation: dg-leave 0.9s var(--spring) calc(1.2s + var(--i) * 0.14s) backwards; }
+}
+
+/* ============================================================
+   The seal at the top of the terms
+   ============================================================ */
+.seal { display: block; width: 100%; height: auto; overflow: visible; }
+.seal-yours { --side: var(--acc-2); }
+.seal-ours { --side: var(--acc); }
+.seal .cs-rings { transform-box: fill-box; transform-origin: center; }
+.seal-edge { stroke: var(--line); }
+.seal-band { stroke: var(--side); stroke-width: 9; stroke-linejoin: round; opacity: 0.75; }
+.seal-label path { stroke: var(--side); stroke-width: 1.4; opacity: 0.6; }
+.seal-label circle { fill: var(--bg-0); stroke: var(--side); stroke-width: 1.8; }
+.seal-label text { font: 600 13px var(--font-body); fill: var(--ink-2); }
+.seal-core circle { fill: var(--bg-1); stroke: var(--acc); stroke-width: 1.4; }
+.seal-icon { width: 100%; height: 100%; color: var(--acc); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .seal:not(.ready) { visibility: hidden; }
+  @keyframes seal-press { from { scale: 1.5; opacity: 0; } }
+  .seal-core { animation: seal-press 0.7s var(--spring) 1.5s backwards; }
+  .seal-label { animation: dg-leave 0.9s var(--spring) calc(1.7s + var(--i) * 0.14s) backwards; }
 }

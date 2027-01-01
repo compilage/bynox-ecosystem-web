@@ -33,6 +33,7 @@ export function Footer() {
             <h2 id="footer-apps">Apps</h2>
             {pages('/password-manager', '/authenticator')}
             <a href={PLAY_URL}>Google Play</a>
+            {pages('/privacy', '/terms')}
           </nav>
           <nav className="footer-col" aria-labelledby="footer-learn">
             <h2 id="footer-learn">Learn</h2>
@@ -42,7 +43,6 @@ export function Footer() {
             <h2 id="footer-help">Help and contact</h2>
             {pages('/support')}
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            {pages('/privacy')}
             <a href={COMPILAGE_URL}>Compilage</a>
             <a href={GITHUB_URL}>GitHub</a>
           </nav>

@@ -27,6 +27,7 @@ const loaders = {
   '/updates': () => import('./pages/Updates.jsx'),
   '/support': () => import('./pages/Support.jsx'),
   '/privacy': () => import('./pages/Privacy.jsx'),
+  '/terms': () => import('./pages/Terms.jsx'),
   '*': () => import('./pages/NotFound.jsx'),
 }
 
