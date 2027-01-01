@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Brand } from '../components/Header.jsx';
-import { COMPILAGE_URL, EMAIL, GITHUB_URL, PLAY_URL, PRIVACY_URL } from '../lib/links.js';
+import { COMPILAGE_URL, EMAIL, GITHUB_URL, PLAY_URL } from '../lib/links.js';
 import { switchMotion, useCanMove, useSystemReduced } from '../motion/env.js';
 import { ROUTES } from '../routes.js';
 
@@ -42,7 +42,7 @@ export function Footer() {
             <h2 id="footer-help">Help and contact</h2>
             {pages('/support')}
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a href={PRIVACY_URL}>App privacy policy</a>
+            {pages('/privacy')}
             <a href={COMPILAGE_URL}>Compilage</a>
             <a href={GITHUB_URL}>GitHub</a>
           </nav>

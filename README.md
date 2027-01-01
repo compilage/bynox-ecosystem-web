@@ -23,6 +23,9 @@ Product facts come only from `BYNOX_ECOSYSTEM.md`.
 - `src/styles/00` to `07`: the approved styles, with small changes for speed. `08-pages.css` adds the inner pages and this site's own parts,
   and `09-showcase.css` the app showcase and small movements
 
+`src/pages/Privacy.jsx` is the privacy policy that Google Play links to. When the app collects something new, change it and
+its date first, together with the Data safety form in Play Console.
+
 To add a page, add it to `src/routes.js`, `src/main.jsx` and `src/prerender.jsx`, and wrap it in `<Page>`.
 
 ## The app showcase on Home

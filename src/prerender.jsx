@@ -8,6 +8,7 @@ import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import PasswordManager from './pages/PasswordManager.jsx'
 import Pricing from './pages/Pricing.jsx'
+import Privacy from './pages/Privacy.jsx'
 import Security from './pages/Security.jsx'
 import Support from './pages/Support.jsx'
 import Updates from './pages/Updates.jsx'
@@ -21,6 +22,7 @@ const pages = {
   '/pricing': Pricing,
   '/updates': Updates,
   '/support': Support,
+  '/privacy': Privacy,
   '*': NotFound,
 }
 

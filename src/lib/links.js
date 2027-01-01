@@ -1,5 +1,4 @@
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.satya.bpm'
-export const PRIVACY_URL = 'https://byte-password-manager-e2ee1.web.app/privacy.html'
 export const EMAIL = 'compilage.dev@gmail.com'
 export const GITHUB_URL = 'https://github.com/compilage'
 export const COMPILAGE_URL = 'https://compilage.com'

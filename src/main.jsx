@@ -26,6 +26,7 @@ const loaders = {
   '/pricing': () => import('./pages/Pricing.jsx'),
   '/updates': () => import('./pages/Updates.jsx'),
   '/support': () => import('./pages/Support.jsx'),
+  '/privacy': () => import('./pages/Privacy.jsx'),
   '*': () => import('./pages/NotFound.jsx'),
 }
 

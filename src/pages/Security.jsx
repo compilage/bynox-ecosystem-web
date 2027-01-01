@@ -56,10 +56,11 @@ const LIMITS = [
 ];
 
 const NETWORK = [
-  ['Purchases', 'Google Play Billing, and checking that a purchase is real.'],
+  ['Purchases', 'Google Play Billing, and a check on our server that a purchase is real. The server receives your IP address.'],
   ['Updates', 'New versions from Google Play.'],
   ['Integrity', 'Firebase App Check with Play Integrity confirms that the app is genuine.'],
   ['Crash reports', 'Firebase Crashlytics, including technical details such as the encryption version.'],
+  ['App opens', 'The same service records when the app is opened, with the phone model, Android and app version, and connection type.'],
 ];
 
 function Side({ kind, title, items }) {
@@ -93,6 +94,7 @@ export default function Security() {
       </Section>
       <Section id="network" kicker="Connections" title="What uses the internet." lead="Your vault is never sent to a server. The Password Manager goes online only for these.">
         <Facts items={NETWORK} />
+        <p className="more"><Link to="/privacy">Read the privacy policy</Link></p>
       </Section>
       <Section id="algorithms" kicker="Technical" title="Encryption details." lead="For readers who want to check the algorithms.">
         <Table label="Algorithms" head={['Purpose', 'Algorithm']} rows={ALGORITHMS} />

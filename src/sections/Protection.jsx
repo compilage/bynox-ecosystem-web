@@ -28,7 +28,7 @@ export function Protection() {
           <div className="tile card glass hud dim lift reveal">
             <span className="card-icon"><Icon name="wifi-off" /></span>
             <h3>Works in airplane mode</h3>
-            <p>The vault works with every radio switched off. The app goes online only for purchases, updates, integrity checks and crash reports.</p>
+            <p>The vault works with every radio switched off. The app goes online only for purchases, updates, integrity checks, crash reports and a record of app opens.</p>
           </div>
           <div className="tile card glass hud dim lift reveal gen-tile" id="generator">
             <span className="card-icon"><Icon name="wand-sparkles" /></span>
