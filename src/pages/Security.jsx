@@ -1,9 +1,12 @@
 import { Link } from 'react-router';
 import { SealedFields } from '../art/SealedFields.jsx';
+import { Connections } from '../blocks/Connections.jsx';
+import { Limits, Reactions } from '../blocks/Reactions.jsx';
+import { UnlockChain } from '../blocks/UnlockChain.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Facts, Section, Steps, Table } from '../components/Parts.jsx';
+import { Section, Table } from '../components/Parts.jsx';
 
 const STEPS = [
   ['You type your master password', 'It is never stored. That also means nobody can recover it for you, including us.'],
@@ -33,12 +36,12 @@ const OPEN = [
 ];
 
 const GUARDS = [
-  ['Wrong PINs', 'Five wrong attempts turn the PIN off. Each one is counted before it is checked, so closing the app does not reset the count.'],
-  ['New fingerprints', 'Adding a fingerprint or face to the phone cancels biometric unlock (Premium) until you set it up again.'],
-  ['Regular check', 'The app asks for the master password again every 7 days, or on a schedule from 8 hours to 15 days.'],
-  ['Screen capture', 'Screenshots and screen recording are blocked.'],
-  ['Overlays', 'Taps are rejected while another window covers the app.'],
-  ['Phone backups', 'Android’s own cloud backup and device transfer are turned off for all app data.'],
+  ['Five wrong PINs', 'The PIN turns off.', 'Each attempt is counted before it is checked, so closing the app does not reset the count.'],
+  ['A new fingerprint or face on the phone', 'Biometric unlock stops.', 'It stays off until you set it up again (Premium).'],
+  ['Seven days since the last master password', 'The app asks for it again.', 'You can choose a schedule from 8 hours to 15 days.'],
+  ['A screenshot or screen recording', 'It is blocked.', ''],
+  ['Another window over the app', 'Taps are rejected.', ''],
+  ['Android’s own cloud backup or device transfer', 'The app is left out.', 'Both are turned off for all app data.'],
 ];
 
 const ALGORITHMS = [
@@ -57,11 +60,11 @@ const LIMITS = [
 ];
 
 const NETWORK = [
-  ['Purchases', 'Google Play Billing, and a check on our server that a purchase is real. The server receives your IP address.'],
-  ['Updates', 'New versions from Google Play.'],
-  ['Integrity', 'Firebase App Check with Play Integrity confirms that the app is genuine.'],
-  ['Crash reports', 'Firebase Crashlytics, including technical details such as the encryption version.'],
-  ['App opens', 'The same service records when the app is opened, with the phone model, Android and app version, and connection type.'],
+  ['Purchases', 'Google Play and our server', 'Google Play takes the payment, and our server checks that the purchase is real. It receives your IP address.'],
+  ['Updates', 'Google Play', 'New versions of the app.'],
+  ['Integrity', 'Google Firebase and Google Play', 'Firebase App Check with Play Integrity confirms that the app is genuine.'],
+  ['Crash reports', 'Google Firebase', 'Sent by Firebase Crashlytics, including technical details such as the encryption version.'],
+  ['App opens', 'Google Firebase', 'The same service records when the app is opened, with the phone model, Android and app version, and connection type.'],
 ];
 
 function Side({ kind, title, items }) {
@@ -81,9 +84,7 @@ export default function Security() {
   return (
     <Page>
       <PageHeader kicker="Security" title="How your vault is protected." lead="What happens when you unlock, what is encrypted, and where the limits are." art={<SealedFields />} />
-      <Section first side id="unlock" kicker="One unlock" title="What happens when you unlock.">
-        <Steps first items={STEPS} />
-      </Section>
+      <UnlockChain steps={STEPS} />
       <Section id="encrypted" kicker="Encryption" title="What is encrypted, and what is not." lead="BYNOX encrypts single fields, not the whole database.">
         <div className="yn sides glass hud dim reveal">
           <Side kind="yes" title="Encrypted" items={SEALED} />
@@ -91,17 +92,17 @@ export default function Security() {
         </div>
       </Section>
       <Section id="guards" kicker="Protection" title="Built-in safeguards.">
-        <Facts items={GUARDS} />
+        <Reactions items={GUARDS} />
       </Section>
       <Section id="network" kicker="Connections" title="What uses the internet." lead="Your vault is never sent to a server. The Password Manager goes online only for these.">
-        <Facts items={NETWORK} />
+        <Connections items={NETWORK} />
         <p className="more"><Link to="/privacy">Read the privacy policy</Link></p>
       </Section>
       <Section id="algorithms" kicker="Technical" title="Encryption details." lead="For readers who want to check the algorithms.">
         <Table label="Algorithms" head={['Purpose', 'Algorithm']} rows={ALGORITHMS} />
       </Section>
       <Section id="limits" kicker="Known limits" title="What it cannot do.">
-        <Facts items={LIMITS} />
+        <Limits items={LIMITS} />
         <p className="more"><Link to="/support#report">Report a security problem</Link></p>
       </Section>
     </Page>

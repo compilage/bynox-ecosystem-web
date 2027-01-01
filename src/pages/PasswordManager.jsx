@@ -3,10 +3,11 @@ import { Combination } from '../art/Combination.jsx';
 import autofill from '../assets/screens/autofill.webp';
 import languages from '../assets/screens/languages.webp';
 import pin from '../assets/screens/pin.webp';
+import { Toolbench } from '../blocks/Toolbench.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Details, Facts, Questions, Section, Steps, Table } from '../components/Parts.jsx';
+import { Details, Questions, Section, Steps, Table } from '../components/Parts.jsx';
 import { VaultStage } from '../components/Phones.jsx';
 import { PLANS } from '../content/plans.js';
 import { QUESTIONS } from '../content/questions.js';
@@ -107,19 +108,17 @@ export default function PasswordManager() {
             </div>
           ))}
         </div>
-        <Facts items={MORE} />
+        <Toolbench items={MORE} />
       </Section>
 
-      <section className="section-tight" id="start">
-        <div className="wrap two">
-          <div className="section-head">
-            <p className="kicker reveal">First steps</p>
-            <h2>Ready in four steps.</h2>
-            <p className="lead reveal">Moving from an old phone? Choose restore on the first setup screens instead. <Link to="/backups">How to move your vault</Link>.</p>
-          </div>
-          <Steps items={START} />
-        </div>
-      </section>
+      <Section
+        id="start"
+        kicker="First steps"
+        title="Ready in four steps."
+        lead={<>Moving from an old phone? Choose restore on the first setup screens instead. <Link to="/backups">How to move your vault</Link>.</>}
+      >
+        <Steps across items={START} />
+      </Section>
 
       <Section id="screens" kicker="Real screens" title="See the real app." lead="Settings screens, with no vault data in them.">
         <ul className="screens" data-stagger tabIndex={0} aria-label="App screenshots">

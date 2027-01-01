@@ -18,6 +18,7 @@ Product facts come only from `BYNOX_ECOSYSTEM.md`.
 - `src/pages/`: one file per page
 - `src/sections/`: the parts of Home, plus the background and footer
 - `src/components/`: shared parts
+- `src/blocks/`: sections with a layout of their own, such as the backup calendar and the unlock steps
 - `src/art/`: the drawing at the top of each inner page. `useDrawing.js` runs them. For a new release, add its mountain
   in `Ridges.jsx`
 - `src/content/`: questions and answers, and the Free and Premium table

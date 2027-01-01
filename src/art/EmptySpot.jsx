@@ -1,4 +1,4 @@
-import { round, useDrawing } from './useDrawing.js';
+import { put, round, useDrawing } from './useDrawing.js';
 
 const GAP = 20;
 const LENS = 46;
@@ -26,9 +26,9 @@ function setup(svg) {
       const cross = `M${round(px - size)} ${round(py)}h${round(size * 2)}M${round(px)} ${round(py - size)}v${round(size * 2)}`;
       if (power) { if (Math.hypot(px - cx, py - cy) < LENS - 4) big += cross; } else calm += cross;
     }
-    far.setAttribute('d', calm);
-    close.setAttribute('d', big);
-    lens.setAttribute('transform', `translate(${round(cx)} ${round(cy)})`);
+    put(far, 'd', calm);
+    put(close, 'd', big);
+    put(lens, 'transform', `translate(${round(cx)} ${round(cy)})`);
   };
 }
 

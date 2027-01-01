@@ -1,6 +1,6 @@
 import { totp } from '../lib/totp.js';
 import { canMove } from '../motion/env.js';
-import { chance, clamp, round, useDrawing } from './useDrawing.js';
+import { chance, clamp, put, round, useDrawing } from './useDrawing.js';
 
 const PERIOD = 30;
 const START = 92; // where the rays begin
@@ -38,12 +38,12 @@ function setup(svg) {
       if (rest > 0.02) full += line(START, START + 7 + (LENGTH - 7 + reach) * rest);
       if (Math.floor(gone) === i) {
         const tip = START + 7 + (LENGTH - 7 + reach) * rest;
-        spark.setAttribute('cx', round(c * tip));
-        spark.setAttribute('cy', round(s * tip));
+        put(spark, 'cx', round(c * tip));
+        put(spark, 'cy', round(s * tip));
       }
     }
-    spent.setAttribute('d', empty);
-    lit.setAttribute('d', full);
+    put(spent, 'd', empty);
+    put(lit, 'd', full);
 
     const settled = Math.min(gone, time);
     digits.forEach((digit, i) => {

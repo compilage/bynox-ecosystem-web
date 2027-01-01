@@ -10,6 +10,10 @@ export const round = (value) => Math.round(value * 10) / 10;
 export const clamp = (value) => Math.min(Math.max(value, 0), 1);
 export const smooth = (value) => clamp(value) ** 2 * (3 - 2 * clamp(value));
 export const easeOut = (value) => 1 - (1 - clamp(value)) ** 3;
+/** Sets an attribute only when it changes. The browser would lay the drawing out again for the same value too. */
+export const put = (el, name, value) => {
+  if (el.getAttribute(name) !== String(value)) el.setAttribute(name, value);
+};
 /** The same "random" number from 0 to 1 for the same n. */
 export const chance = (n) => Math.abs(Math.sin(n * 127.1 + 11.7) * 43758.5453) % 1;
 /** 1 in the middle, and down to 0 at about twice the width. */

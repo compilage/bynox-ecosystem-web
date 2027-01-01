@@ -1,5 +1,5 @@
 import { Icon } from '../components/Icon.jsx';
-import { chance, easeOut, round, useDrawing } from './useDrawing.js';
+import { chance, easeOut, put, round, useDrawing } from './useDrawing.js';
 
 const RINGS = [[50, 14], [74, 20], [98, 26], [122, 32]]; // radius, characters
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789#%*+=?@';
@@ -28,7 +28,7 @@ function setup(svg) {
       const passed = cycle * steps;
       const angle = ((way * (passed + steps * easeOut(now / lands(r)))) / count) * 360;
       const depth = near * (4 - r) * 0.011;
-      ring.setAttribute('transform', `translate(${round(x * depth)} ${round(y * depth)}) rotate(${round(angle % 360)})`);
+      put(ring, 'transform', `translate(${round(x * depth)} ${round(y * depth)}) rotate(${round(angle % 360)})`);
 
       const landed = now > lands(r) - 0.25;
       const index = landed ? (((-way * (passed + steps)) % count) + count) % count : null;

@@ -1,4 +1,4 @@
-import { bell, easeOut, round, useDrawing } from './useDrawing.js';
+import { bell, easeOut, put, round, useDrawing } from './useDrawing.js';
 
 // The releases, placed by their dates in 2026. Add the next one here and move the others to the left.
 const PEAKS = [
@@ -49,13 +49,13 @@ function setup(svg) {
         } else down = false;
       }
     }
-    path.setAttribute('d', d);
+    put(path, 'd', d);
     labels.forEach((label, i) => {
       // Above everything that is as wide as the text.
       const middle = Math.round(PEAKS[i].x / STEP);
       const top = Math.min(...highest.subarray(middle - 7, middle + 8));
-      label.setAttribute('transform', `translate(${PEAKS[i].x} ${round(top - 9)})`);
-      label.setAttribute('opacity', round(grown[i]));
+      put(label, 'transform', `translate(${PEAKS[i].x} ${round(top - 9)})`);
+      put(label, 'opacity', round(grown[i]));
     });
   };
 }

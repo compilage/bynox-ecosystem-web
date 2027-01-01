@@ -1,10 +1,11 @@
 import { Link } from 'react-router';
 import { Countdown } from '../art/Countdown.jsx';
+import { Blueprint } from '../blocks/Blueprint.jsx';
 import { CodeDemo } from '../components/CodeDemo.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Details, OpenList, Questions, Section } from '../components/Parts.jsx';
+import { Details, Questions, Section } from '../components/Parts.jsx';
 import { CodesStage } from '../components/Phones.jsx';
 import { QUESTIONS } from '../content/questions.js';
 
@@ -73,7 +74,7 @@ export default function Authenticator() {
       </Section>
 
       <Section side id="progress" kicker="Progress" title="What is left to build." lead="Taken from the project plan. Automatic backups are not planned for the first version.">
-        <OpenList items={LEFT} />
+        <Blueprint items={LEFT} done={BUILT.length} />
       </Section>
 
       <Section side id="questions" kicker="Questions" title="Common questions." extra={<Details items={DETAILS} />}>

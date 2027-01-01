@@ -1,6 +1,6 @@
 import { Icon } from '../components/Icon.jsx';
 import { follow } from '../motion/frame.js';
-import { chance, easeOut, round, useDrawing } from './useDrawing.js';
+import { chance, easeOut, put, round, useDrawing } from './useDrawing.js';
 
 const SIZE = 31;
 const SIGNS = '0123456789abcdef';
@@ -49,10 +49,10 @@ function setup(svg) {
       cell.px = still ? (dx / length) * push : follow(cell.px ?? 0, (dx / length) * push, 9, dt);
       cell.py = still ? (dy / length) * push : follow(cell.py ?? 0, (dy / length) * push, 9, dt);
       const grown = easeOut((time - 0.25 - cell.far * 0.22) / 0.7);
-      cell.el.setAttribute('transform', `translate(${round(cell.x + cell.px)} ${round(cell.y + cell.py)}) scale(${(grown * (1 + cell.open * 0.14)).toFixed(3)})`);
+      put(cell.el, 'transform', `translate(${round(cell.x + cell.px)} ${round(cell.y + cell.py)}) scale(${(grown * (1 + cell.open * 0.14)).toFixed(3)})`);
       cell.el.toggleAttribute('data-open', cell.open > 0.5);
-      cell.text.setAttribute('opacity', round(1 - cell.open));
-      cell.icon.setAttribute('opacity', round(cell.open));
+      put(cell.text, 'opacity', round(1 - cell.open));
+      put(cell.icon, 'opacity', round(cell.open));
     });
     if (time > noise) {
       noise = time + 0.09;
@@ -61,10 +61,10 @@ function setup(svg) {
     }
 
     height = height === null || still ? target.y : follow(height, target.y, 8, dt);
-    wire.setAttribute('d', `M${round(target.x)} ${round(height)}H148`);
-    wire.setAttribute('opacity', ready ? 1 : 0);
-    label.setAttribute('transform', `translate(158 ${round(height)})`);
-    label.setAttribute('opacity', ready ? 1 : 0);
+    put(wire, 'd', `M${round(target.x)} ${round(height)}H148`);
+    put(wire, 'opacity', ready ? 1 : 0);
+    put(label, 'transform', `translate(158 ${round(height)})`);
+    put(label, 'opacity', ready ? 1 : 0);
     if (name.textContent !== target.field[0]) name.textContent = target.field[0];
   };
 }

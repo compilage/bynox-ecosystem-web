@@ -1,4 +1,4 @@
-import { bell, clamp, round, smooth, useDrawing } from './useDrawing.js';
+import { bell, clamp, put, round, smooth, useDrawing } from './useDrawing.js';
 
 const GAP = 12.4;
 const HOLD = 3.4; // seconds for each sign
@@ -58,8 +58,8 @@ function setup(svg) {
       if (size > 0.28) strong += circle(px, py, r);
       else calm += circle(px, py, r);
     }
-    small.setAttribute('d', calm);
-    big.setAttribute('d', strong);
+    put(small, 'd', calm);
+    put(big, 'd', strong);
     const second = answer ? wave > 0.5 : wave < 0.5 && turn > 0;
     labels[0].toggleAttribute('data-lit', !second);
     labels[1].toggleAttribute('data-lit', second);

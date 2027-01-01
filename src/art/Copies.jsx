@@ -1,4 +1,4 @@
-import { clamp, easeOut, round, smooth, useDrawing } from './useDrawing.js';
+import { clamp, easeOut, put, round, smooth, useDrawing } from './useDrawing.js';
 
 const HALF = 62; // half the side of a plate
 const GAP = 60; // between two plates
@@ -38,23 +38,23 @@ function setup(svg) {
     plates.forEach(([el, side, face, marks], i) => {
       const level = levels[i] - (i ? 0 : (1 - easeOut(time / 0.8)) * 0.3);
       const edge = i ? 3 : 9;
-      el.setAttribute('opacity', round(shown[i]));
-      side.setAttribute('d', outline(level, edge));
-      face.setAttribute('d', outline(level));
+      put(el, 'opacity', round(shown[i]));
+      put(side, 'd', outline(level, edge));
+      put(face, 'd', outline(level));
       const line = ([a, b], [d, e]) => `M${a} ${b}L${d} ${e}`;
-      marks.setAttribute('d', i
+      put(marks, 'd', i
         ? GRID.flatMap((u) => GRID.map((v) => `M${at(u, v, level).join(' ')}h0`)).join('')
         : ROWS.map((v, n) => line(at(-0.68, v, 0), at(-0.5, v, 0)) + line(at(-0.3, v, 0), at(n % 2 ? 0.35 : 0.68, v, 0))).join(''));
     });
 
     const top = Math.max(0, ...levels.filter((_, i) => shown[i] > 0.05 && i < 3));
-    posts.setAttribute('d', [[-1, 1], [1, -1], [1, 1]].map(([u, v]) => { const [a, b] = at(u, v, 0); return `M${a} ${b}L${a} ${at(u, v, top)[1]}`; }).join(''));
+    put(posts, 'd', [[-1, 1], [1, -1], [1, 1]].map(([u, v]) => { const [a, b] = at(u, v, 0); return `M${a} ${b}L${a} ${at(u, v, top)[1]}`; }).join(''));
 
     labels.forEach((label, i) => {
       const [edge, height] = at(1, -1, i);
-      label.setAttribute('opacity', i === 0 ? shown[0] : round(smooth((since - (i - 1) * CYCLE - MOVE * 0.7) * 2)));
-      label.setAttribute('transform', `translate(0 ${height})`);
-      wires[i].setAttribute('d', `M${round(edge + 6)} 0H142`);
+      put(label, 'opacity', i === 0 ? shown[0] : round(smooth((since - (i - 1) * CYCLE - MOVE * 0.7) * 2)));
+      put(label, 'transform', `translate(0 ${height})`);
+      put(wires[i], 'd', `M${round(edge + 6)} 0H142`);
     });
   };
 }

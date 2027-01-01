@@ -2,6 +2,8 @@
    The drawings at the top of the inner pages (src/art)
    ============================================================ */
 .art { display: block; width: 100%; height: auto; overflow: visible; }
+/* Without this the browser lays text out again for each new size of the shape around it */
+.art text { text-rendering: geometricPrecision; }
 @media (prefers-reduced-motion: no-preference) {
   html.js .art:not(.ready) { visibility: hidden; }
 }

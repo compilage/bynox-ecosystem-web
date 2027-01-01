@@ -1,9 +1,10 @@
 import { Link } from 'react-router';
 import { Copies } from '../art/Copies.jsx';
+import { BackupCalendar } from '../blocks/BackupCalendar.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Facts, Section, Steps, Table } from '../components/Parts.jsx';
+import { Details, Section, Steps, Table } from '../components/Parts.jsx';
 
 const MOVE = [
   ['Back up the old phone', 'Save a backup to a folder, or share the file. Copy it to the new phone any way you like.'],
@@ -41,8 +42,11 @@ export default function Backups() {
           <p>Restoring replaces the vault on that phone. It does not merge. The app keeps a safety copy of the replaced vault for 7 days.</p>
         </div>
       </Section>
-      <Section id="automatic" kicker="On a schedule" title="Automatic backups.">
-        <Facts items={SCHEDULE} />
+      <Section id="automatic" kicker="On a schedule" title="Automatic backups." lead="Choose how often, and see what would happen.">
+        <div className="schedule">
+          <BackupCalendar />
+          <Details items={SCHEDULE} />
+        </div>
       </Section>
       <Section id="formats" kicker="Files" title="Two file formats." lead="The master password, biometric data and purchase status are never in a backup.">
         <Table label="File formats" head={['Property', '.json', '.bynox']} rows={FORMATS} />
