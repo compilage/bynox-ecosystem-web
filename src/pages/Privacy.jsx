@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Fingerprint } from '../components/Fingerprint.jsx';
+import { DataGate } from '../components/DataGate.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
 import { Details, Table } from '../components/Parts.jsx';
@@ -134,7 +134,7 @@ function Contents() {
 export default function Privacy() {
   return (
     <Page>
-      <PageHeader kicker="BYNOX Password Manager" title="Privacy policy" lead="What the app and this website collect, why, and what you can ask us to do with it." art={<Fingerprint />}>
+      <PageHeader kicker="BYNOX Password Manager" title="Privacy policy" lead="What the app and this website collect, why, and what you can ask us to do with it." art={<DataGate />}>
         <p className="hint">Last updated <time dateTime={UPDATED[0]}>{UPDATED[1]}</time></p>
       </PageHeader>
       <div className="section-tight answers">

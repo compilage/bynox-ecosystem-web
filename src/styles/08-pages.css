@@ -329,23 +329,34 @@ html.still :is(.scroll-cue, .hero-dust, .cs-orbit .cs-chip, .cs-pings) { display
 html.still .cs-sweep { opacity: 0.4; }
 
 /* ============================================================
-   The fingerprint at the top of the privacy policy
+   The drawing at the top of the privacy policy
    ============================================================ */
-.page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 450px); translate: 0 -50%; pointer-events: none; }
+.page-art { position: absolute; right: clamp(20px, 4.5vw, 44px); top: 50%; width: clamp(380px, 31vw, 440px); translate: 0 -50%; pointer-events: none; }
 .page-head .page-art ~ .lead { max-width: 29rem; }
-.fp { display: block; width: 100%; height: auto; overflow: visible; }
-.fp-from { stop-color: var(--acc); }
-.fp-to { stop-color: var(--acc-2); }
-.fp-glow { opacity: 0.13; }
-.fp :is(.fp-lines, .fp-dots) { stroke-width: 2.2; stroke-linecap: round; }
-.fp-dots { stroke: var(--acc-2); }
-.fp .cs-rings { transform-box: fill-box; transform-origin: center; }
-.fp-sent path { stroke: var(--acc2-line); stroke-width: 1.4; }
-.fp-sent circle { fill: var(--bg-0); stroke: var(--acc-2); stroke-width: 1.8; }
-.fp-sent text { font: 600 13px var(--font-body); fill: var(--ink-2); }
+.dg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg stop { stop-color: var(--acc); }
+.dg-glow { opacity: 0.14; }
+.dg .cs-rings { transform-box: fill-box; transform-origin: center; }
+.dg :is(.dg-calm, .dg-lit) { stroke-linecap: round; stroke-width: 1.5; }
+.dg-calm { stroke: var(--acc); opacity: 0.5; }
+.dg-lit { stroke: var(--acc); stroke-width: 2; }
+.dg-icon { width: 100%; height: 100%; color: var(--acc); }
+.dg-piece rect { fill: var(--bg-1); stroke: var(--acc); stroke-width: 1.4; }
+.dg-phone rect { fill: var(--bg-1); stroke: var(--acc); stroke-width: 1.8; }
+.dg-phone path { stroke: var(--ring); stroke-width: 3; stroke-linecap: round; }
+.dg-phone text { font: 600 10px var(--font-display); fill: var(--ink); }
+.dg-signal path { stroke: var(--acc-2); stroke-width: 2.4; stroke-linecap: round; opacity: 0.45; }
+.dg-signal circle { fill: var(--acc-2); }
+.dg-label path { stroke: var(--acc2-line); stroke-width: 1.4; }
+.dg-label circle { fill: var(--bg-0); stroke: var(--acc-2); stroke-width: 1.8; transition: fill 0.3s; }
+.dg-label text { font: 600 13px var(--font-body); fill: var(--ink-2); transition: fill 0.3s; }
+.dg-label[data-lit] circle { fill: var(--acc-2); }
+.dg-label[data-lit] text { fill: var(--acc-2); }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js .fp:not(.ready) { visibility: hidden; }
-  @keyframes fp-leave { from { translate: -18px 0; opacity: 0; } }
-  .fp-sent { animation: fp-leave 0.9s var(--spring) calc(2.1s + var(--i) * 0.16s) backwards; }
+  html.js .dg:not(.ready) { visibility: hidden; }
+  @keyframes dg-rise { from { translate: 0 26px; opacity: 0; } }
+  @keyframes dg-leave { from { translate: -18px 0; opacity: 0; } }
+  .dg-phone { animation: dg-rise 0.9s var(--spring) 0.4s backwards; }
+  .dg-label { animation: dg-leave 0.9s var(--spring) calc(1.2s + var(--i) * 0.14s) backwards; }
 }
