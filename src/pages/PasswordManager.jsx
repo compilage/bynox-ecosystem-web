@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Combination } from '../art/Combination.jsx';
 import autofill from '../assets/screens/autofill.webp';
 import languages from '../assets/screens/languages.webp';
 import pin from '../assets/screens/pin.webp';
@@ -68,7 +69,7 @@ export default function PasswordManager() {
         kicker="BYNOX Password Manager"
         title="Your logins and cards, on your phone."
         lead="An offline-first Android vault for the passwords and payment cards you use every day. No account, and no cloud sync."
-        icon="vault"
+        art={<Combination />}
       >
         <a className="btn btn-primary btn-lg" href={PLAY_URL}><Icon name="download" />Get it on Google Play</a>
         <Link className="btn btn-ghost btn-lg" to="#plans"><Icon name="layers" />Compare Free and Premium</Link>

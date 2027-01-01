@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Ridges } from '../art/Ridges.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
@@ -45,7 +46,7 @@ const UPGRADE = [
 export default function Updates() {
   return (
     <Page>
-      <PageHeader kicker="Updates" title="Version 3.0.0 is here." lead="BYNOX Password Manager was rebuilt from the encryption up. If you come from 2.x, your vault moves over the first time you unlock it with the master password." icon="clock" />
+      <PageHeader kicker="Updates" title="Version 3.0.0 is here." lead="BYNOX Password Manager was rebuilt from the encryption up. If you come from 2.x, your vault moves over the first time you unlock it with the master password." art={<Ridges />} />
 
       <section className="section-tight" id="latest">
         <div className="wrap releases">

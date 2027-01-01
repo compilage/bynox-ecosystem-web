@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Copies } from '../art/Copies.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
@@ -32,7 +33,7 @@ const SCHEDULE = [
 export default function Backups() {
   return (
     <Page>
-      <PageHeader kicker="Backups" title="Encrypted backups you keep yourself." lead="Without a cloud, a backup is how your vault survives a lost phone. It is one encrypted file, kept wherever you decide to keep it." icon="database" />
+      <PageHeader kicker="Backups" title="Encrypted backups you keep yourself." lead="Without a cloud, a backup is how your vault survives a lost phone. It is one encrypted file, kept wherever you decide to keep it." art={<Copies />} />
       <Section first side id="move" kicker="New phone" title="Moving to a new phone.">
         <Steps first items={MOVE} />
         <div className="notice reveal">

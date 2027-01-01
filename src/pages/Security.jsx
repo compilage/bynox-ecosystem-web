@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { SealedFields } from '../art/SealedFields.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
@@ -79,7 +80,7 @@ function Side({ kind, title, items }) {
 export default function Security() {
   return (
     <Page>
-      <PageHeader kicker="Security" title="How your vault is protected." lead="What happens when you unlock, what is encrypted, and where the limits are." icon="shield-check" />
+      <PageHeader kicker="Security" title="How your vault is protected." lead="What happens when you unlock, what is encrypted, and where the limits are." art={<SealedFields />} />
       <Section first side id="unlock" kicker="One unlock" title="What happens when you unlock.">
         <Steps first items={STEPS} />
       </Section>

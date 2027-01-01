@@ -1,0 +1,87 @@
+/* ============================================================
+   The drawings at the top of the inner pages (src/art)
+   ============================================================ */
+.art { display: block; width: 100%; height: auto; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .art:not(.ready) { visibility: hidden; }
+}
+/* A short text still leaves room for the whole drawing. */
+@media (min-width: 1024px) {
+  .page-head:has(.art) .wrap { min-height: clamp(260px, 21.5vw, 304px); align-content: center; }
+}
+.art-line { stroke: var(--line); }
+.art-wire { stroke: var(--acc-line); stroke-width: 1.4; }
+.art-name { font: 600 13px var(--font-body); fill: var(--ink); }
+.art-note { font: 500 11.5px var(--font-body); fill: var(--ink-2); }
+.art-icon { width: 100%; height: 100%; color: var(--acc); }
+.art-plate { fill: var(--bg-1); stroke: var(--glass-line-strong); }
+
+/* Password Manager */
+.cb-ring text { font: 500 12px var(--font-mono); fill: var(--ink-3); text-anchor: middle; transition: fill 0.3s; }
+.cb-ring [data-on] { fill: var(--acc); font-weight: 700; }
+.cb-slot { stroke: var(--acc); stroke-width: 1.5; fill: var(--acc-soft); }
+.cb-wire { stroke: var(--acc); stroke-width: 1.5; }
+.cb-field { fill: var(--acc-soft); stroke: var(--acc-line); }
+.cb-dot { fill: var(--ink-3); opacity: 0.35; transition: fill 0.25s, opacity 0.25s; }
+.cb-dot[data-on] { fill: var(--acc); opacity: 1; }
+.cb-done { opacity: 0; translate: -6px 0; transition: opacity 0.3s, translate 0.4s var(--spring); }
+.cb-done path { stroke: var(--acc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cb-card[data-on] .cb-done { opacity: 1; translate: 0 0; }
+
+/* Authenticator */
+.cd-spent { stroke: var(--ring); stroke-width: 2.4; stroke-linecap: round; }
+.cd-lit { stroke: var(--acc); stroke-width: 3.4; stroke-linecap: round; }
+.cd-spark { fill: var(--ink); }
+.cd-digit { font: 700 31px var(--font-mono); fill: var(--ink); }
+.cd-digit[data-turning] { fill: var(--acc); }
+.cd-left { font-family: var(--font-mono); fill: var(--acc); }
+
+/* Security */
+.sf-cell path { fill: var(--bg-1); stroke: var(--acc-line); stroke-width: 1.3; stroke-linejoin: round; transition: stroke 0.25s; }
+.sf-cell text { font: 500 11px var(--font-mono); fill: var(--ink-2); }
+.sf-cell[data-open] > path { stroke: var(--acc); stroke-width: 2; }
+
+/* Backups */
+.cp-plate { --tone: var(--acc); }
+.cp-copy { --tone: var(--acc-2); }
+.cp-plate path { stroke-linejoin: round; stroke-linecap: round; }
+.cp-side { fill: var(--bg-2); stroke: var(--tone); stroke-width: 1; }
+.cp-face { fill: var(--bg-1); stroke: var(--tone); stroke-width: 1.5; }
+.cp-marks { stroke: var(--tone); stroke-width: 3.2; opacity: 0.75; }
+.cp-posts { stroke: var(--ring); stroke-dasharray: 2 5; }
+
+/* Pricing */
+.po-arc { --tone: var(--acc); }
+.po-more { --tone: var(--acc-2); }
+.po-base { stroke: var(--ring-faint); stroke-width: 2; }
+.po-lit { stroke: var(--tone); opacity: 0.8; }
+.po-light { fill: var(--ink); stroke: var(--tone); stroke-width: 1.5; }
+.po-premium text { fill: var(--ink-3); transition: fill 0.5s; }
+.po-premium[data-on] .art-name { fill: var(--ink); }
+.po-premium[data-on] .art-note { fill: var(--acc-2); }
+.po-back { fill: var(--c-warn); opacity: 0.45; }
+.po-face { fill: var(--bg-1); stroke: var(--c-warn); stroke-width: 2; }
+.po-mark { font: 700 15px var(--font-body); fill: var(--c-warn); }
+
+/* Updates */
+.rg-lines { stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.rg-high { stop-color: var(--acc); }
+.rg-middle { stop-color: var(--acc-2); stop-opacity: 0.85; }
+.rg-low { stop-color: var(--acc-2); stop-opacity: 0.25; }
+.rg-name { font: 700 15px var(--font-display); fill: var(--ink); }
+
+/* Support */
+.an-bubble { stroke: var(--acc-line); stroke-width: 1.5; fill: var(--acc-soft); }
+.an-small { fill: var(--ring); }
+.an-big { fill: var(--acc); }
+.an-label circle { fill: var(--bg-0); stroke: var(--acc); stroke-width: 1.8; transition: fill 0.3s; }
+.an-label text { fill: var(--ink-3); transition: fill 0.3s; }
+.an-label[data-lit] circle { fill: var(--acc); }
+.an-label[data-lit] text { fill: var(--ink); }
+
+/* Page not found */
+.es-far { stroke: var(--ring); stroke-width: 1.2; }
+.es-close { stroke: var(--acc); stroke-width: 1.8; stroke-linecap: round; }
+.es-page { stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 5 6; }
+.es-lens circle { stroke: var(--acc); stroke-width: 2.4; fill: var(--acc-soft); }
+.es-lens path { stroke: var(--acc); stroke-width: 6; stroke-linecap: round; }

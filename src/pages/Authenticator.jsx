@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Countdown } from '../art/Countdown.jsx';
 import { CodeDemo } from '../components/CodeDemo.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
@@ -40,7 +41,7 @@ const questions = QUESTIONS.filter(({ topic }) => topic === 'authenticator');
 export default function Authenticator() {
   return (
     <Page className="tone-ice">
-      <PageHeader kicker="BYNOX Authenticator" title="Sign-in codes, made on your phone." lead="Scan a code once, then get a new sign-in number every 30 seconds. It is a separate app with its own vault and no internet permission." icon="zap">
+      <PageHeader kicker="BYNOX Authenticator" title="Sign-in codes, made on your phone." lead="Scan a code once, then get a new sign-in number every 30 seconds. It is a separate app with its own vault and no internet permission." art={<Countdown />}>
         <span className="badge badge-warn"><Icon name="clock" className="icon icon-sm" />In development</span>
       </PageHeader>
 

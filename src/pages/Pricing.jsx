@@ -1,3 +1,4 @@
+import { PaidOnce } from '../art/PaidOnce.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
@@ -11,7 +12,7 @@ const questions = QUESTIONS.filter(({ topic }) => topic === 'premium');
 export default function Pricing() {
   return (
     <Page>
-      <PageHeader kicker="Pricing" title="Free and Premium." lead="BYNOX Password Manager is free to use, with no item limit. Premium is a one-time purchase through Google Play, not a subscription." icon="credit-card">
+      <PageHeader kicker="Pricing" title="Free and Premium." lead="BYNOX Password Manager is free to use, with no item limit. Premium is a one-time purchase through Google Play, not a subscription." art={<PaidOnce />}>
         <a className="btn btn-primary btn-lg" href={PLAY_URL}><Icon name="download" />Get it on Google Play</a>
       </PageHeader>
       <Section first id="plans" kicker="Side by side" title="What each one includes.">

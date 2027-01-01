@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { Answers } from '../art/Answers.jsx';
 import { Icon } from '../components/Icon.jsx';
 import { Page } from '../components/Page.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
@@ -25,7 +26,7 @@ export default function Support() {
 
   return (
     <Page>
-      <PageHeader kicker="Support" title="How can we help?" lead="Search the answers, or write to us." icon="info" />
+      <PageHeader kicker="Support" title="How can we help?" lead="Search the answers, or write to us." art={<Answers />} />
 
       <section className="section-tight answers" id="answers">
         <div className="wrap">
