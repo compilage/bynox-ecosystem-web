@@ -1,10 +1,8 @@
 import { Link } from 'react-router';
 import { DataGate } from '../components/DataGate.jsx';
-import { Page } from '../components/Page.jsx';
-import { PageHeader } from '../components/PageHeader.jsx';
+import { LongText } from '../components/LongText.jsx';
 import { Details, Table } from '../components/Parts.jsx';
 import { EMAIL, PLAY_URL } from '../lib/links.js';
-import { useReadingPlace } from '../motion/useReadingPlace.js';
 
 // Google Play links to this page as the app's privacy policy, and its Data safety form must say the same.
 // Change the date whenever the meaning changes.
@@ -116,40 +114,14 @@ const SECTIONS = [
   )],
 ];
 
-const IDS = SECTIONS.map(([id]) => id);
-
-/** The list beside the text. It follows the reading, so it is kept apart and the text never renders again. */
-function Contents() {
-  const [list, active] = useReadingPlace(IDS);
-  return (
-    <nav className="doc-nav" aria-label="On this page" ref={list}>
-      <span className="doc-line"></span>
-      {SECTIONS.map(([id, title], i) => (
-        <Link key={id} to={`#${id}`} aria-current={i === active ? 'true' : undefined} data-read={i < active ? '' : undefined}>{title}</Link>
-      ))}
-    </nav>
-  );
-}
-
 export default function Privacy() {
   return (
-    <Page>
-      <PageHeader kicker="BYNOX Password Manager" title="Privacy policy" lead="What the app and this website collect, why, and what you can ask us to do with it." art={<DataGate />}>
-        <p className="hint">Last updated <time dateTime={UPDATED[0]}>{UPDATED[1]}</time></p>
-      </PageHeader>
-      <div className="section-tight answers">
-        <div className="wrap doc" data-enter="" style={{ '--d': 420 }}>
-          <Contents />
-          <div className="prose">
-            {SECTIONS.map(([id, title, body]) => (
-              <section key={id} id={id}>
-                <h2>{title}</h2>
-                {body}
-              </section>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Page>
+    <LongText
+      title="Privacy policy"
+      lead="What the app and this website collect, why, and what you can ask us to do with it."
+      art={<DataGate />}
+      updated={UPDATED}
+      sections={SECTIONS}
+    />
   );
 }

@@ -25,6 +25,7 @@ Product facts come only from `BYNOX_ECOSYSTEM.md`.
 
 `src/pages/Privacy.jsx` is the privacy policy that Google Play links to. When the app collects something new, change it and
 its date first, together with the Data safety form in Play Console.
+`src/pages/Terms.jsx` holds the terms. The app opens both pages, and its offline copies must say the same.
 
 To add a page, add it to `src/routes.js`, `src/main.jsx` and `src/prerender.jsx`, and wrap it in `<Page>`.
 

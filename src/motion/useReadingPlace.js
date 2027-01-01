@@ -32,8 +32,9 @@ export function useReadingPlace(ids) {
   }, [ids, hash, key]);
 
   useEffect(() => {
-    const line = list.current.querySelector('.doc-line');
-    const links = [...list.current.querySelectorAll('a')];
+    const nav = list.current;
+    const line = nav.querySelector('.doc-line');
+    const links = [...nav.querySelectorAll('a')];
     const sections = ids.map((id) => document.getElementById(id));
     let goals = []; // the scroll position that each link leads to
     let starts = []; // the one from which its section is marked
@@ -71,7 +72,7 @@ export function useReadingPlace(ids) {
       now = now === null || !canMove() ? goal : follow(now, goal, 12, dt);
       if (Math.abs(goal - now) < 0.1) now = goal;
       line.style.setProperty('--y', `${now.toFixed(1)}px`);
-      line.style.setProperty('--read', (now / (list.current.offsetHeight || 1)).toFixed(4));
+      line.style.setProperty('--read', (now / (nav.offsetHeight || 1)).toFixed(4));
       setActive(index);
       return now !== goal;
     };
